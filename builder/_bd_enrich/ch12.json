@@ -1,0 +1,19 @@
+{
+  "329": {"mem": "Lambda 架构 = 批量处理层 + 流处理层（+ 服务层），兼顾全量准确与实时低延迟。", "en": "Lambda architecture Lambda 架构；batch layer 批处理层；speed layer 流处理层", "eg": "离线批处理算全量历史，流处理补实时增量，查询时合并两层结果。", "rel": "Lambda 架构 vs 流处理架构、Kappa 架构"},
+  "330": {"mem": "Flink 组件栈自下而上：物理部署层 → Runtime 核心层 → API&Libraries 层。", "en": "Runtime 运行时；API 应用程序接口；Libraries 类库；stack 栈", "eg": "Flink 代码经 API 层编写，转成 JobGraph 交给 Runtime 核心层调度执行，底层资源由部署层提供。", "rel": "Flink 架构、JobManager/TaskManager"},
+  "331": {"mem": "流处理架构状态放计算节点本地（有状态计算），不需要集中全局状态数据库。", "en": "global state 全局状态；local state 本地状态；stateful computation 有状态计算", "eg": "Flink 把每个 key 的计数值作为算子状态保存在本地，故障时靠 checkpoint 恢复。", "rel": "传统架构中心化数据库 vs 流处理本地状态"},
+  "332": {"mem": "数据处理架构三阶段：传统（中心化数据库）→ 分层 Lambda → 流处理架构。", "en": "data architecture 数据架构；Lambda architecture；stream processing 流处理", "eg": "企业从传统数仓起步，先引入 Lambda 做实时，再演进到纯流处理。", "rel": "企业数据架构三种典型形式"},
+  "333": {"mem": "Flink 应用场景三类：事件驱动型、数据分析型、数据流水线型（无数据存储型）。", "en": "event-driven 事件驱动；data analytics 数据分析；data pipeline 数据流水线", "eg": "反欺诈告警是事件驱动，实时报表是数据分析，索引同步是数据流水线。", "rel": "Flink 典型用例、连续处理"},
+  "334": {"mem": "企业数据架构三种典型：传统数据处理架构、Lambda 架构、流处理架构（无循环处理架构）。", "en": "enterprise data architecture 企业数据架构；traditional 传统；stream 流", "eg": "没有「循环处理架构」这一分类，属干扰项。", "rel": "数据架构演进三阶段"},
+  "335": {"mem": "Flink 四大优势：高吞吐低延迟高性能、流批一体、支持有状态计算、独立内存管理。", "en": "throughput 吞吐量；latency 延迟；batch and stream 流批一体；memory management 内存管理", "eg": "Flink 自管内存，无需依赖 JVM 堆，状态计算容错且吞吐与延迟兼顾。", "rel": "Flink vs Spark Streaming vs Storm"},
+  "336": {"mem": "Flink 场景：事件驱动型、数据分析型、数据流水线型（无「正反馈应用」）。", "en": "event-driven 事件驱动；data analytics 数据分析；data pipeline 数据流水线", "eg": "正反馈应用不是 Flink 的分类；其余三项都是。", "rel": "Flink 三类应用场景"},
+  "337": {"mem": "Flink 组件栈三层：物理部署层、Runtime 核心层、API&Libraries 层（无「算法库层」）。", "en": "physical deployment 物理部署；Runtime 运行时；libraries 类库", "eg": "算法库不是独立的一层，而是 API&Libraries 层中的内容。", "rel": "Flink 分层架构"},
+  "338": {"mem": "Flink 运行时两大组件：JobManager 与 TaskManager；JobTracker/TaskTracker 属 Hadoop MapReduce 1.0。", "en": "JobManager 作业管理器；TaskManager 任务管理器；JobTracker Hadoop 主控", "eg": "JobManager 负责调度与检查点协调，TaskManager 负责实际任务执行。", "rel": "Flink 集群架构、资源调度"},
+  "339": {"mem": "Flink 编程模型：SQL、Table API、DataStream API/DataSet API，支持有状态数据流处理。", "en": "Table API 表 API；DataStream API 数据流 API；DataSet API 数据集 API；stateful 有状态的", "eg": "高层用 SQL/Table API，中层 DataStream API 写流作业，DataSet API 处理批量数据。", "rel": "Flink 分层 API 体系"},
+  "340": {"mem": "Flink 理想：Storm 低延迟但吞吐差、故障状态难恢复；Spark Streaming 高吞吐但微批牺牲低延迟；Flink 兼顾高吞吐、低延迟、流批一体、容错状态管理。", "en": "Dataflow 数据流模型；throughput 吞吐；latency 延迟；state management 状态管理", "eg": "Flink 实现 Google Dataflow 模型，毫秒级延迟且能精确恢复计算状态。", "rel": "流框架对比、Flink 架构"},
+  "341": {"mem": "同时达到高吞吐、低延迟、高性能的流处理框架是 Flink。", "en": "Flink 弗林克；high throughput 高吞吐；low latency 低延迟", "eg": "Storm 吞吐不足，Spark Streaming 只有秒级延迟，MapReduce 是批处理，应选 Flink。", "rel": "流处理框架特性对比"},
+  "342": {"mem": "Spark Streaming 是微批处理、秒级延迟；Flink 才能毫秒级，该项把两者说反了。", "en": "micro-batch 微批；second-level 秒级；millisecond-level 毫秒级", "eg": "称 Spark Streaming 毫秒、Flink 秒级，与事实相反，故选该项。", "rel": "Spark Streaming 与 Flink 延迟差异"},
+  "343": {"mem": "事件驱动型应用：反欺诈、异常检测、基于规则的报警；实时数据即席分析属数据分析型。", "en": "event-driven 事件驱动；fraud detection 反欺诈；anomaly detection 异常检测；ad-hoc 即席", "eg": "实时即席分析是用户对实时数据做探索查询，属于数据分析型应用。", "rel": "Flink 三类应用场景举例"},
+  "344": {"mem": "数据分析型应用：产品更新实验评估、实时数据即席分析、大规模图分析；基于规则的报警属事件驱动。", "en": "data analytics 数据分析；experiment evaluation 实验评估；graph analysis 图分析", "eg": "基于规则的报警由事件触发，归事件驱动型，不属数据分析型。", "rel": "Flink 应用场景分类"},
+  "345": {"mem": "数据流水线应用：实时查询索引构建（数据持续从某系统流向另一系统并做转换加载）；报警属事件驱动，其余两项属数据分析。", "en": "data pipeline 数据流水线；index building 索引构建；ETL 抽取转换加载", "eg": "日志实时写入 Elasticsearch 建索引，就是典型的 Flink 数据流水线应用。", "rel": "Flink 数据流水线场景"}
+}

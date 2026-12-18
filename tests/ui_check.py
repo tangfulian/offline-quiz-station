@@ -16,13 +16,14 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 COURSES = [
     ('data-mining-ml.html', 391),
-    ('bigdata.html', 423),
+    ('bigdata-theory.html', 345),
+    ('bigdata-lab.html', 78),
     ('data-collection.html', 315),
     ('computer-network.html', 550),
 ]
 LABELS = ('**记忆点**', '**英文**', '**例子**', '**延伸**')
 # computer-network 只有个别题带增强解析；其余三门应每题都有四块
-ALL_ENRICHED = {'data-mining-ml.html', 'bigdata.html', 'data-collection.html'}
+ALL_ENRICHED = {'data-mining-ml.html', 'bigdata-theory.html', 'bigdata-lab.html', 'data-collection.html'}
 
 
 def main():
@@ -43,7 +44,7 @@ def main():
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
 
-        # 1) 四个课程页：加载无报错、题量一致、增强解析四块各出现一次且不被乱序改写
+        # 1) 五个课程页：加载无报错、题量一致、增强解析四块各出现一次且不被乱序改写
         for fname, expect_n in COURSES:
             ctx = browser.new_context(viewport={'width': 1280, 'height': 900})
             pg = ctx.new_page()
@@ -73,7 +74,7 @@ def main():
             check(r['badLabels'] == 0, '%s 有 %s 处增强标签数量异常' % (fname, r['badLabels']))
             check(r['labelBroken'] == 0, '%s 乱序换算丢失了增强标签' % fname)
             # 大数据原理的增强解析刻意不写独立选项字母：乱序后应整行保持不变
-            if fname == 'bigdata.html':
+            if fname in ('bigdata-theory.html', 'bigdata-lab.html'):
                 check(r['remapped'] == 0, '%s 有 %s 行增强解析被乱序改写' % (fname, r['remapped']))
             check(not errs, '%s 控制台报错：%s' % (fname, errs[:2]))
             ctx.close()
@@ -146,7 +147,7 @@ def main():
         pg.on('pageerror', lambda e: errs.append(str(e)))
         pg.goto((ROOT / 'index.html').resolve().as_uri())
         pg.wait_for_timeout(300)
-        check(pg.locator('a.course').count() == 4, '首页课程卡数量不为 4')
+        check(pg.locator('a.course').count() == 5, '首页题库卡片数量不为 5')
         pg.keyboard.press('/')
         check(pg.evaluate('document.activeElement.id') == 'q', '/ 未聚焦首页搜索框')
         pg.keyboard.type('网络')
@@ -154,11 +155,11 @@ def main():
         check(pg.locator('a.course:visible').count() == 1, '首页筛选「网络」应只剩 1 门')
         pg.keyboard.press('Escape')
         pg.wait_for_timeout(120)
-        check(pg.locator('a.course:visible').count() == 4, 'Esc 后首页筛选未还原')
+        check(pg.locator('a.course:visible').count() == 5, 'Esc 后首页筛选未还原')
         check(not errs, '首页控制台报错：%s' % errs[:2])
         ctx.close()
 
-        # 4) 移动端 390px：四门课无页面级横向溢出
+        # 4) 移动端 390px：五个课程页无页面级横向溢出
         for fname, _ in COURSES:
             ctx = browser.new_context(viewport={'width': 390, 'height': 844})
             pg = ctx.new_page()
@@ -173,7 +174,7 @@ def main():
     if fails:
         print('\n界面检查失败 %d 项' % len(fails))
         return 1
-    print('\n界面检查全部通过：四个课程页 + 首页 + 移动端 390px。')
+    print('\n界面检查全部通过：五个课程页 + 首页 + 移动端 390px。')
     return 0
 
 

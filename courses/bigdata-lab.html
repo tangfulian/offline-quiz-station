@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#0f1419">
+<title>大数据原理实验原理题库 · 大数据专业复习资料 · 大三上复习科目</title>
+<meta name="keywords" content="大数据专业复习资料,大三上复习科目,大数据原理实验原理题库,离线刷题,刷题网站">
+<meta name="description" content="大数据原理实验原理题库｜大数据专业复习资料 · 大三上复习科目｜78 道题在线刷题：答案册、选项乱序、顺序刷题、全卷作答、随机抽卷、错题本，单文件离线可用。">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:#f4f6f8;color:#222;padding:16px;max-width:900px;margin:0 auto}
+header{margin-bottom:20px}
+h1{font-size:22px;margin-bottom:12px}
+.tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+.tab{padding:10px 16px;border:none;background:#e8edf3;border-radius:8px;cursor:pointer;font-size:15px}
+.tab.active{background:#2563eb;color:white}
+.panel{display:none}
+.panel.active{display:block}
+.search-area{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+input[type="text"],input[type="number"]{flex:1;min-width:160px;padding:10px;border:1px solid #ccc;border-radius:8px;font-size:15px}
+button{padding:10px 14px;border:none;border-radius:8px;background:#2563eb;color:white;cursor:pointer;font-size:15px}
+button.secondary{background:#6b7280}
+button.danger{background:#dc2626}
+.card{background:white;border-radius:10px;padding:18px;box-shadow:0 2px 8px #00000014;margin-bottom:14px}
+.q-num{color:#2563eb;font-weight:bold;margin-bottom:6px}
+.q-title{font-size:16px;margin-bottom:10px;line-height:1.6}
+.opt{padding:6px 0;line-height:1.5}
+.ans{margin-top:10px;padding:10px;background:#ecfdf5;border-radius:8px;color:#047857;white-space:pre-line}
+.explain{margin-top:10px;padding:10px;background:#eff6ff;border-radius:8px;color:#1e40af;white-space:pre-line;line-height:1.6;max-height:420px;overflow:auto}
+.hidden{display:none}
+.nav-row{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap;align-items:center}
+.info-text{color:#555;margin:8px 0}
+.modal-wrap{position:fixed;inset:0;background:rgba(0,0,0,0.4);display:none;align-items:center;justify-content:center;padding:16px;z-index:99}
+.modal{background:#fff;border-radius:12px;width:100%;max-width:640px;max-height:80vh;overflow:hidden;display:flex;flex-direction:column}
+.modal-head{padding:14px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center}
+.modal-body{padding:14px;overflow-y:auto}
+.item-link{display:inline-block;padding:6px 10px;margin:4px;background:#f0f4f9;border-radius:6px;cursor:pointer;font-size:14px}
+.item-link:hover{background:#dce7f8}
+.item-link.wrong{background:#fee2e2}
+
+/* ---------- 全卷作答 ---------- */
+.paper-bar{position:sticky;top:0;z-index:40;background:#fff;border-radius:10px;
+  box-shadow:0 2px 10px #0000001f;padding:12px;margin-bottom:14px;
+  display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.paper-bar .stat{font-weight:bold;color:#2563eb;margin-right:auto}
+.paper-bar input{flex:0 0 110px;min-width:110px}
+.paper-nav{display:flex;flex-wrap:wrap;gap:5px;background:#fff;border-radius:10px;
+  padding:12px;margin-bottom:14px;max-height:220px;overflow:auto}
+.paper-nav span{width:34px;height:28px;line-height:28px;text-align:center;border-radius:6px;
+  background:#eef2f7;font-size:12px;cursor:pointer;user-select:none}
+.paper-nav span.done{background:#dbeafe;color:#1d4ed8}
+.paper-nav span.right{background:#bbf7d0;color:#047857}
+.paper-nav span.wrong{background:#fecaca;color:#b91c1c}
+.paper-nav span.manual{background:#fde68a;color:#92400e}
+.paper-nav.hidden{display:none}
+.paper-filter{display:flex;gap:8px;flex-wrap:wrap;flex-basis:100%;margin-top:8px}
+.chip{padding:8px 14px;border-radius:999px;background:#eef2f7;color:#374151;font-size:14px;
+  border:2px solid transparent;cursor:pointer;font-weight:bold}
+.chip:hover{background:#e2e8f0}
+.chip.on{border-color:#2563eb;background:#e6f0ff;color:#1d4ed8}
+.q-card.hidden{display:none}
+.paper-filter.hidden{display:none}
+.quota{display:flex;gap:14px;flex-wrap:wrap;flex-basis:100%;align-items:center;font-size:14px;color:#374151}
+.quota label{display:flex;align-items:center;gap:6px;font-weight:bold}
+.quota input{width:74px;min-width:74px;flex:0 0 74px;padding:6px 8px;text-align:center}
+.quota.hidden{display:none}
+.sec-title{font-weight:bold;color:#1d4ed8;margin:24px 0 12px;padding-left:10px;
+  border-left:4px solid #2563eb;font-size:17px}
+.orig{font-size:12px;color:#9ca3af;font-weight:normal}
+.mini{font-size:12px;padding:3px 10px;border-radius:6px;background:#fef2f2;color:#b91c1c;
+  border:1px solid #fecaca;margin-left:auto;cursor:pointer;font-weight:normal}
+.mini:hover{background:#fee2e2}
+.q-card{scroll-margin-top:175px}
+.q-card .q-num{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.badge{font-size:12px;padding:1px 8px;border-radius:999px;background:#e5e7eb;color:#374151;font-weight:normal}
+.badge.right{background:#d1fae5;color:#047857}
+.badge.wrong{background:#fee2e2;color:#b91c1c}
+.badge.manual{background:#fef3c7;color:#92400e}
+.opt-line{display:block;padding:7px 10px;border-radius:8px;cursor:pointer;line-height:1.55}
+.opt-line:hover{background:#f5f8fc}
+.opt-line input{margin-right:8px}
+.opt-line.picked{background:#e6f0ff}
+.blank-input,.short-input{width:100%;margin-top:8px;padding:10px;border:1px solid #ccc;
+  border-radius:8px;font-size:15px;font-family:inherit}
+.short-input{min-height:70px;resize:vertical}
+.result-line{margin-top:8px;font-size:14px;color:#555}
+.mine{color:#b91c1c;font-weight:bold}
+.legend{font-size:13px;color:#555;margin:6px 0 0}
+.disabled-look{opacity:.9}
+
+</style>
+<style id="dark">
+:root{color-scheme:dark}
+body{background:#0f1419;color:#e3e9f0}
+header h1{color:#e3e9f0}
+.info-text,.legend{color:#93a1b3}
+.tab{background:#1b2430;color:#c3cedb}
+.tab:hover{background:#223042}
+.tab.active{background:#2d6cdf;color:#fff}
+.card{background:#161d26;border:1px solid #222c38;box-shadow:0 2px 10px #00000066}
+.q-num{color:#7fb2ff}
+.q-title{color:#e3e9f0}
+.opt{color:#cfd9e5}
+.ans{background:#123024;color:#7ee2ac}
+.explain{background:#132436;color:#a9c7ef}
+input,textarea{background:#0d1319;color:#e3e9f0;border-color:#2a3441}
+input::placeholder,textarea::placeholder{color:#6b7889}
+.paper-bar{background:#161d26;border:1px solid #222c38;box-shadow:0 2px 10px #00000066}
+.paper-bar .stat{color:#7fb2ff}
+.paper-nav{background:#161d26;border:1px solid #222c38}
+.paper-nav span{background:#1e2733;color:#a9b6c6}
+.paper-nav span.done{background:#1d3a63;color:#9cc7ff}
+.paper-nav span.right{background:#12352a;color:#6fe0a8}
+.paper-nav span.wrong{background:#3a1a1a;color:#ff9b9b}
+.paper-nav span.manual{background:#3a3216;color:#f2c14e}
+.badge{background:#243040;color:#b9c6d6}
+.badge.right{background:#12352a;color:#6fe0a8}
+.badge.wrong{background:#3a1a1a;color:#ff9b9b}
+.badge.manual{background:#3a3216;color:#f2c14e}
+.opt-line:hover{background:#1b2430}
+.opt-line.picked{background:#1d2c42}
+.blank-input,.short-input{background:#0d1319;color:#e3e9f0}
+.chip{background:#1e2733;color:#b9c6d6}
+.chip:hover{background:#263243}
+.chip.on{border-color:#2d6cdf;background:#1d2c42;color:#9cc7ff}
+.sec-title{color:#7fb2ff;border-left-color:#2d6cdf}
+.orig{color:#6c7a8c}
+.mini{background:#2a1618;color:#ff9b9b;border-color:#4a2326}
+.mini:hover{background:#3a1d20}
+.modal{background:#161d26}
+.modal-head{border-bottom-color:#222c38}
+.item-link{background:#1e2733;color:#c3cedb}
+.item-link:hover{background:#263243}
+.item-link.wrong{background:#3a1a1a;color:#ff9b9b}
+.result-line{color:#a9b6c6}
+.mine{color:#ff9b9b}
+button.secondary{background:#3a4655}
+button.danger{background:#b33a3a}
+th{background:#1b2430;color:#b9c6d6;border-bottom-color:#2a3441}
+td{border-bottom-color:#222c38}
+.q-card.disabled-look{opacity:1}
+</style>
+<script>try{if(localStorage.getItem("theme_v1")==="light")document.documentElement.dataset.theme="light";}catch(e){}</script><style id="dark">
+:root{color-scheme:dark}
+.xtag{color:#f2c66d;font-weight:700;letter-spacing:.4px}
+body{background:#0f1419;color:#e3e9f0}
+header h1{color:#e3e9f0}
+.info-text,.legend{color:#93a1b3}
+.tab{background:#1b2430;color:#c3cedb}
+.tab:hover{background:#223042}
+.tab.active{background:#2d6cdf;color:#fff}
+.card{background:#161d26;border:1px solid #222c38;box-shadow:0 2px 10px #00000066}
+.q-num{color:#7fb2ff}
+.q-title{color:#e3e9f0;white-space:pre-wrap;overflow-x:auto}
+.q-title table.mdt{border-collapse:collapse;margin:8px 0;font-size:13px;white-space:normal;color:#cfe0f5}
+.q-title table.mdt th,.q-title table.mdt td{border:1px solid #2a3441;padding:4px 9px;text-align:left;white-space:normal}
+.q-title table.mdt thead th{background:#1b2430;color:#e3e9f0;font-weight:600}
+.q-title table.mdt tbody tr:nth-child(even){background:#0f1a26}
+.opt{color:#cfd9e5}
+.ans{background:#123024;color:#7ee2ac}
+.explain{background:#132436;color:#a9c7ef;overflow-x:auto;line-height:1.66;white-space:pre-wrap}
+input,textarea{background:#0d1319;color:#e3e9f0;border-color:#2a3441}
+input::placeholder,textarea::placeholder{color:#6b7889}
+.paper-bar{background:#161d26;border:1px solid #222c38;box-shadow:0 2px 10px #00000066}
+.paper-bar .stat{color:#7fb2ff}
+.paper-nav{background:#161d26;border:1px solid #222c38}
+.paper-nav span{background:#1e2733;color:#a9b6c6}
+.paper-nav span.done{background:#1d3a63;color:#9cc7ff}
+.paper-nav span.right{background:#12352a;color:#6fe0a8}
+.paper-nav span.wrong{background:#3a1a1a;color:#ff9b9b}
+.paper-nav span.manual{background:#3a3216;color:#f2c14e}
+.badge{background:#243040;color:#b9c6d6}
+.badge.right{background:#12352a;color:#6fe0a8}
+.badge.wrong{background:#3a1a1a;color:#ff9b9b}
+.badge.manual{background:#3a3216;color:#f2c14e}
+.opt-line:hover{background:#1b2430}
+.opt-line.picked{background:#1d2c42}
+.blank-input,.short-input{background:#0d1319;color:#e3e9f0}
+.chip{background:#1e2733;color:#b9c6d6}
+.chip:hover{background:#263243}
+.chip.on{border-color:#2d6cdf;background:#1d2c42;color:#9cc7ff}
+.sec-title{color:#7fb2ff;border-left-color:#2d6cdf}
+.orig{color:#6c7a8c}
+.mini{background:#2a1618;color:#ff9b9b;border-color:#4a2326}
+.mini:hover{background:#3a1d20}
+.modal{background:#161d26}
+.modal-head{border-bottom-color:#222c38}
+.item-link{background:#1e2733;color:#c3cedb}
+.item-link:hover{background:#263243}
+.item-link.wrong{background:#3a1a1a;color:#ff9b9b}
+.result-line{color:#a9b6c6}
+.mine{color:#ff9b9b}
+button.secondary{background:#3a4655}
+button.danger{background:#b33a3a}
+th{background:#1b2430;color:#b9c6d6;border-bottom-color:#2a3441}
+td{border-bottom-color:#222c38}
+.q-card.disabled-look{opacity:1}
+.mathwarn{color:#f2c14e;font-size:12px;margin:6px 0 2px}
+code.tex{font-family:Consolas,"Courier New",monospace;font-size:.9em;background:rgba(125,140,160,.18);border:1px solid rgba(125,140,160,.35);border-radius:4px;padding:1px 5px;white-space:normal;word-break:break-all}
+.qimg{display:block;max-width:100%;margin:8px 0;border-radius:6px;background:#fff;padding:4px}
+/* 交卷后才写入结果的状态徽章，空的时候不占位（否则题号后会出现一条小横杠） */
+.badge.js-badge:empty,.badge.js-ebadge:empty{display:none}
+/* 刷题范围切换条 */
+.scope-bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 16px;padding:10px 12px;background:#161d26;border:1px solid #222c38;border-radius:10px}
+.scope-bar .scope-title{font-size:13px;color:#93a1b3;margin-right:2px}
+.scope-btn{padding:7px 8px;border:1px solid #2a3441;background:#1b2430;color:#c3cedb;border-radius:8px;cursor:pointer;font-size:14px;white-space:nowrap}
+.scope-btn:hover{background:#223042}
+.scope-btn.active{background:#2d6cdf;border-color:#2d6cdf;color:#fff}
+.scope-btn b{font-weight:600;margin-left:3px;opacity:.85}
+.scope-btn.active b{opacity:1}
+.scope-hint{flex:1 1 100%;font-size:12px;color:#6c7a8c;line-height:1.6}
+/* 解析里的表格与代码块（精讲稿大量使用） */
+.explain table.mdt{border-collapse:collapse;margin:8px 0;font-size:13px;white-space:normal;color:#cfe0f5}
+.explain table.mdt th,.explain table.mdt td{border:1px solid #2a3441;padding:4px 9px;text-align:left;vertical-align:top}
+.explain table.mdt thead th{background:#1b2430;color:#e3e9f0;font-weight:600}
+.explain table.mdt tbody tr:nth-child(even){background:#0f1a26}
+.explain pre.mdc{background:#0d1319;border:1px solid #2a3441;border-radius:6px;padding:9px 10px;margin:8px 0;overflow:auto;white-space:pre;font-family:Consolas,"Courier New",monospace;font-size:12.5px;line-height:1.55;color:#cfe3ff}
+.explain pre.mdc:empty{display:none}
+/* 行内公式：matplotlib 渲染的 SVG，黑字透明底，深色主题反色 */
+img.eq{vertical-align:middle;margin:0 2px;max-height:2.8em;filter:invert(1)}
+html[data-theme="light"] img.eq{filter:none}
+@media print{img.eq{filter:none}}
+i.gm{font-family:"Cambria Math","Times New Roman",serif;font-style:italic;padding:0 1px}
+/* 键盘可达性与动效偏好 */
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,
+.tab:focus-visible,.scope-btn:focus-visible,.opt-line:focus-within{outline:2px solid #7fb2ff;outline-offset:2px}
+html[data-theme="light"] button:focus-visible,html[data-theme="light"] a:focus-visible,
+html[data-theme="light"] input:focus-visible,html[data-theme="light"] select:focus-visible,
+html[data-theme="light"] textarea:focus-visible,html[data-theme="light"] .tab:focus-visible,
+html[data-theme="light"] .scope-btn:focus-visible,html[data-theme="light"] .opt-line:focus-within{outline-color:#2563eb}
+#markWrongBtn.on{background:#7a4a12;color:#ffd48a}
+.kbd-hint{font-size:12px;color:#6c7a8c;margin:2px 0 10px}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+@media (max-width:600px){
+  .kbd-hint{display:none}
+}
+</style><style id="book">
+/* 全题与全题答案 */
+#panel-book .paper-bar{position:static}
+#panel-book .paper-bar input{flex:1 1 200px;min-width:160px}
+#panel-book select{background:#0d1319;color:#e3e9f0;border:1px solid #2a3441;border-radius:8px;padding:9px 10px;font-size:14px}
+.ab-sec{margin:20px 0 12px;padding:8px 12px;font-size:16px;font-weight:600;color:#8fb8ff;
+  background:#1b2430;border-left:3px solid #2d6cdf;border-radius:0 8px 8px 0;cursor:pointer;user-select:none}
+.ab-sec .ab-count{font-size:12px;font-weight:400;color:#6c7a8c;margin-left:10px}
+.ab-sec.folded{opacity:.6}
+.ab-item{background:#161d26;border:1px solid #222c38;border-radius:10px;padding:14px 16px;margin-bottom:12px;scroll-margin-top:14px}
+.ab-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+.ab-no{background:#2d6cdf;color:#fff;border-radius:6px;padding:2px 9px;font-size:13px;font-weight:600}
+.ab-q{white-space:pre-wrap;overflow-x:auto;line-height:1.68;color:#e3e9f0;margin-bottom:8px}
+.ab-q table.mdt,.ab-explain table.mdt{border-collapse:collapse;margin:8px 0;font-size:13px;white-space:normal;color:#cfe0f5}
+.ab-q table.mdt th,.ab-q table.mdt td,.ab-explain table.mdt th,.ab-explain table.mdt td{border:1px solid #2a3441;padding:4px 9px;text-align:left;vertical-align:top}
+.ab-q table.mdt thead th,.ab-explain table.mdt thead th{background:#1b2430;color:#e3e9f0;font-weight:600}
+.ab-opts{margin:2px 0 4px}
+.ab-opt{padding:3px 0;line-height:1.55;color:#cfd9e5}
+.ab-opt.ok{color:#7ee2ac;font-weight:600}
+.ab-opt.ok::after{content:"  ✔";font-size:12px}
+.ab-ans{margin-top:10px;padding:9px 12px;border-radius:8px;background:#123024;color:#7ee2ac;
+  white-space:pre-wrap;line-height:1.62;overflow-x:auto}
+.ab-ans b{color:#a7f0c4;margin-right:2px}
+.ab-exp-btn{margin-left:auto;padding:3px 11px;font-size:12px;border-radius:999px;background:#1b2430;
+  color:#8fb8ff;border:1px solid #2a3441;cursor:pointer;line-height:1.5}
+.ab-exp-btn:hover{background:#223042}
+.ab-exp-btn.on{background:#2d6cdf;border-color:#2d6cdf;color:#fff}
+.ab-explain{margin-top:10px;padding:9px 12px;border-radius:8px;background:#132436;
+  color:#a9c7ef;line-height:1.66;white-space:pre-wrap;overflow-x:auto}
+.ab-explain[hidden]{display:none}
+.ab-jump{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 12px}
+.ab-jump span{min-width:27px;height:24px;line-height:24px;text-align:center;padding:0 5px;border-radius:6px;
+  background:#1b2430;color:#9cc7ff;font-size:12px;cursor:pointer;user-select:none}
+.ab-jump span:hover{background:#263243}
+.ab-switch{display:inline-flex;align-items:center;gap:5px;padding:8px 10px;border:1px solid #2a3441;
+  border-radius:8px;background:#1b2430;color:#c3cedb;font-size:14px;cursor:pointer;user-select:none;white-space:nowrap;flex:0 0 auto}
+.ab-switch input{accent-color:#2d6cdf;cursor:pointer;flex:0 0 auto!important;width:15px!important;min-width:0!important;height:15px;padding:0!important;margin:0}
+/* 遮答案自测：答案块与正确项变灰遮住，点题卡揭开（position:relative 给遮罩提示定位用） */
+.ab-ans{position:relative}
+/* 答案配图属于答案内容：遮答案自测时一并隐藏，揭晓后显示 */
+#bookWrap.masked .ab-item:not(.revealed) img.ai{display:none}
+#bookWrap.masked .ab-item:not(.revealed) .ab-ans{background:#1b2430;color:transparent}
+#bookWrap.masked .ab-item:not(.revealed) .ab-ans b{color:transparent}
+#bookWrap.masked .ab-item:not(.revealed) .ab-ans::after{content:"点击题卡揭开答案";position:absolute;
+  left:12px;top:50%;transform:translateY(-50%);color:#8a97a8;font-size:14px}
+#bookWrap.masked .ab-item:not(.revealed) .ab-opt.ok{color:#cfd9e5;font-weight:400}
+#bookWrap.masked .ab-item:not(.revealed) .ab-opt.ok::after{content:""}
+#bookWrap.masked .ab-item:not(.revealed) .ab-exp-btn{visibility:hidden}
+#bookWrap.masked .ab-item{cursor:pointer}
+#bookWrap.masked .ab-item.revealed{box-shadow:0 0 0 1px #2d6cdf inset}
+mark{background:#f2c14e;color:#1a1a1a;border-radius:3px;padding:0 2px}
+.ab-explain pre.mdc{background:#0d1319;border:1px solid #2a3441;border-radius:6px;padding:9px 10px;margin:8px 0;overflow:auto;white-space:pre;font-family:Consolas,"Courier New",monospace;font-size:12.5px;line-height:1.55;color:#cfe3ff}
+.ab-empty{color:#93a1b3;padding:24px 4px}
+.ab-top{position:fixed;right:26px;bottom:26px;z-index:60;width:44px;height:44px;border-radius:50%;
+  border:none;background:#2d6cdf;color:#fff;font-size:20px;line-height:1;display:none;
+  box-shadow:0 4px 14px #00000080;cursor:pointer}
+.ab-top:hover{background:#3b7cf0}
+@media print{
+  body{background:#fff;color:#000;max-width:none}
+  .tabs,.paper-bar,#panel-book .info-text,.modal-wrap,.scope-bar,.ab-top{display:none!important}
+  .panel:not(.active){display:none!important}
+  .ab-item{border:1px solid #bbb;background:#fff;color:#000;box-shadow:none;break-inside:avoid}
+  .ab-q,.ab-opt,.ab-explain{color:#000}
+  .xtag{color:#000}
+  .ab-sec{color:#000;background:#eee;border-left-color:#666}
+  .ab-ans{background:#f2f2f2;color:#000;border:1px solid #bbb}
+  .ab-jump,.ab-exp-btn{display:none!important}
+  .ab-explain{margin-top:8px;padding:0;background:none;border:0}
+  /* 打印时强制露出答案：遮答案自测只用于屏幕 */
+  #bookWrap.masked .ab-item .ab-ans{background:#f2f2f2!important;color:#000!important}
+  #bookWrap.masked .ab-item .ab-ans b{color:#000!important}
+  #bookWrap.masked .ab-item .ab-ans::after{content:none!important;display:none!important}
+  #bookWrap.masked .ab-item .ab-opt.ok{color:#000!important;font-weight:700}
+  #bookWrap.masked .ab-item .ab-opt.ok::after{content:"  ✔"!important}
+  mark{background:none;color:#000;text-decoration:underline}
+}
+/* 窄屏：标签单行横向滑动，工具栏收起次要按钮，首屏留给题目 */
+@media (max-width:600px){
+  body{padding:12px}
+  header{margin-bottom:12px}
+  header h1{font-size:19px;margin-bottom:8px}
+  #bankInfo{font-size:12px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto;padding:8px 12px;font-size:14px}
+  #panel-book .paper-bar{gap:6px;padding:10px}
+  #panel-book .paper-bar .stat{flex:0 0 auto;font-size:14px;margin-right:0}
+  #panel-book .paper-bar input{flex:1 1 100%;min-width:0}
+  #bookExpandBtn,#bookFoldBtn{display:none}
+  #panel-book .info-text{display:none}
+  /* 手机的竖向空间最金贵：范围说明整段收掉，范围按钮改为单行横滑 */
+  .scope-hint{display:none}
+  .scope-bar{flex-wrap:nowrap;overflow-x:auto;padding:9px 10px;margin-bottom:12px}
+  .scope-title{flex:0 0 auto}
+  .scope-btn{flex:0 0 auto}
+  .ab-switch{flex:0 0 auto}
+  /* 手机上 157 个胶囊能铺十几行，把题目挤出首屏；限两行内滚，触摸滚动足够自然 */
+  .ab-jump{max-height:56px;overflow-y:auto;scrollbar-width:thin}
+  .ab-jump span{min-width:24px;height:22px;line-height:22px;font-size:11px}
+  .ab-q,.ab-opt,.ab-ans,.ab-explain{font-size:15px}
+}
+/* 宽屏：答案册放宽到 1040 并整体居中，其余面板保持 900 的聚焦宽度 */
+@media (min-width:1160px){
+  body{max-width:1040px}
+  .panel{max-width:900px;margin-left:auto;margin-right:auto}
+  #panel-book{max-width:1040px}
+}
+</style><style id="ui">
+header{position:relative}
+.theme-btn{position:absolute;right:0;top:2px;padding:6px 12px;font-size:13px;border-radius:8px;
+  background:#1b2430;color:#c3cedb;border:1px solid #2a3441;cursor:pointer}
+.theme-btn:hover{background:#223042}
+.home-link{display:inline-block;margin-bottom:4px;font-size:13px;color:#93a1b3;
+  text-decoration:none;border-bottom:1px solid transparent}
+.home-link:hover{color:#7fb2ff;border-bottom-color:#2d6cdf}
+.course-tags{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px}
+.tag{font-size:12px;line-height:1.5;padding:2px 10px;border-radius:999px;
+  background:#1c2a44;color:#a9c7ff;border:1px solid #2b4470;white-space:nowrap}
+@media print{.course-tags{display:none}}
+</style><style id="light">
+html[data-theme="light"]{color-scheme:light}
+html[data-theme="light"] .xtag{color:#a3611a}
+html[data-theme="light"] .tag{background:#eef4ff;color:#1d4ed8;border-color:#bfd4fb}
+html[data-theme="light"] body{background:#f4f6f8;color:#1f2937}
+html[data-theme="light"] header h1{color:#111827}
+html[data-theme="light"] .info-text,html[data-theme="light"] .legend{color:#4b5563}
+html[data-theme="light"] .tab{background:#e8edf3;color:#374151}
+html[data-theme="light"] .tab:hover{background:#dde5ef}
+html[data-theme="light"] .tab.active{background:#2563eb;color:#fff}
+html[data-theme="light"] .theme-btn{background:#fff;color:#374151;border-color:#d1d5db}
+html[data-theme="light"] .theme-btn:hover{background:#f3f4f6}
+html[data-theme="light"] .card,html[data-theme="light"] .ab-item{background:#fff;border-color:#e2e8f0;box-shadow:0 2px 8px #00000012}
+html[data-theme="light"] .q-num,html[data-theme="light"] .paper-bar .stat{color:#2563eb}
+html[data-theme="light"] .q-title,html[data-theme="light"] .ab-q{color:#1f2937}
+html[data-theme="light"] .q-title table.mdt,html[data-theme="light"] .ab-q table.mdt,html[data-theme="light"] .ab-explain table.mdt{color:#1f2937}
+html[data-theme="light"] .q-title table.mdt th,html[data-theme="light"] .q-title table.mdt td,
+html[data-theme="light"] .ab-q table.mdt th,html[data-theme="light"] .ab-q table.mdt td,
+html[data-theme="light"] .ab-explain table.mdt th,html[data-theme="light"] .ab-explain table.mdt td{border-color:#d1d5db}
+html[data-theme="light"] table.mdt thead th{background:#f3f4f6;color:#111827}
+html[data-theme="light"] table.mdt tbody tr:nth-child(even){background:#f9fafb}
+html[data-theme="light"] .opt,html[data-theme="light"] .ab-opt{color:#374151}
+html[data-theme="light"] .ans,html[data-theme="light"] .ab-ans{background:#ecfdf5;color:#047857}
+html[data-theme="light"] .ab-ans b{color:#065f46}
+html[data-theme="light"] .explain,html[data-theme="light"] .ab-explain{background:#eff6ff;color:#1e40af}
+html[data-theme="light"] .ab-explain pre.mdc,html[data-theme="light"] .explain pre.mdc{background:#fff;border-color:#dbeafe;color:#1e3a8a}
+html[data-theme="light"] .ab-opt.ok{color:#047857}
+html[data-theme="light"] .home-link{color:#6b7280}
+html[data-theme="light"] .home-link:hover{color:#2563eb;border-bottom-color:#2563eb}
+html[data-theme="light"] .ab-sec{background:#e8edf3;color:#1d4ed8;border-left-color:#2563eb}
+html[data-theme="light"] .ab-sec .ab-count{color:#6b7280}
+html[data-theme="light"] .ab-jump span{background:#eef2f7;color:#1d4ed8}
+html[data-theme="light"] .ab-jump span:hover{background:#e0e7f5}
+html[data-theme="light"] .ab-exp-btn{background:#eef2f7;color:#1d4ed8;border-color:#d1d5db}
+html[data-theme="light"] .ab-exp-btn:hover{background:#e0e7f5}
+html[data-theme="light"] .ab-exp-btn.on{background:#2563eb;border-color:#2563eb;color:#fff}
+html[data-theme="light"] .ab-switch{background:#fff;color:#374151;border-color:#d1d5db}
+html[data-theme="light"] #panel-book select,html[data-theme="light"] input,html[data-theme="light"] textarea{background:#fff;color:#1f2937;border-color:#d1d5db}
+html[data-theme="light"] input::placeholder,html[data-theme="light"] textarea::placeholder{color:#9ca3af}
+html[data-theme="light"] .paper-bar,html[data-theme="light"] .paper-nav{background:#fff;border-color:#e2e8f0}
+html[data-theme="light"] .paper-nav span{background:#eef2f7;color:#4b5563}
+html[data-theme="light"] .badge{background:#e5e7eb;color:#374151}
+html[data-theme="light"] .badge.right,html[data-theme="light"] .paper-nav span.right{background:#bbf7d0;color:#047857}
+html[data-theme="light"] .badge.wrong,html[data-theme="light"] .paper-nav span.wrong{background:#fecaca;color:#b91c1c}
+html[data-theme="light"] .badge.manual,html[data-theme="light"] .paper-nav span.manual{background:#fde68a;color:#92400e}
+html[data-theme="light"] .chip{background:#eef2f7;color:#374151}
+html[data-theme="light"] .chip.on{border-color:#2563eb;background:#e6f0ff;color:#1d4ed8}
+html[data-theme="light"] button.secondary{background:#6b7280;color:#fff}
+html[data-theme="light"] .orig{color:#9ca3af}
+html[data-theme="light"] .ab-top{background:#2563eb}
+html[data-theme="light"] .item-link{background:#eef2f7;color:#374151}
+html[data-theme="light"] .modal{background:#fff}
+html[data-theme="light"] .modal-head{border-bottom-color:#e5e7eb}
+html[data-theme="light"] .result-line{color:#4b5563}
+html[data-theme="light"] .mine{color:#b91c1c}
+html[data-theme="light"] mark{background:#fde68a;color:#111827}
+html[data-theme="light"] .ab-empty{color:#6b7280}
+#bookWrap.masked .ab-item:not(.revealed) .ab-ans{background:#1b2430}
+html[data-theme="light"] #bookWrap.masked .ab-item:not(.revealed) .ab-ans{background:#e5e7eb}
+html[data-theme="light"] #bookWrap.masked .ab-item:not(.revealed) .ab-ans::after{color:#6b7280}
+html[data-theme="light"] #bookWrap.masked .ab-item:not(.revealed) .ab-opt.ok{color:#374151}
+html[data-theme="light"] .scope-bar{background:#fff;border-color:#e2e8f0}
+html[data-theme="light"] .scope-title{color:#6b7280}
+html[data-theme="light"] .scope-btn{background:#f3f4f6;border-color:#d1d5db;color:#374151}
+html[data-theme="light"] .scope-btn:hover{background:#e5e7eb}
+html[data-theme="light"] .scope-btn.active{background:#2563eb;border-color:#2563eb;color:#fff}
+html[data-theme="light"] .scope-hint{color:#6b7280}
+</style>
+<style id="optshuf">
+.opt-bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.opt-sw{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid #2a3441;border-radius:8px;background:#161d26;color:#c3cedb;font-size:14px;cursor:pointer;user-select:none;white-space:nowrap}
+.opt-sw input{accent-color:#2d6cdf;width:15px;height:15px;margin:0;padding:0;flex:0 0 auto}
+.opt-tip{font-size:12px;color:#6c7a8c;line-height:1.5;flex:1 1 220px}
+html[data-theme="light"] .opt-sw{background:#fff;border-color:#d1d5db;color:#374151}
+html[data-theme="light"] .opt-tip{color:#6b7280}
+@media (max-width:600px){.opt-bar{margin-bottom:10px}.opt-tip{display:none}.opt-sw{padding:6px 9px;font-size:13px}}
+</style>
+</head>
+<body>
+
+<header>
+<a class="home-link" href="../index.html">← 全部课程</a>
+<h1>📚 大数据原理实验原理题库</h1><button class="theme-btn" id="themeBtn" type="button">☀ 浅色</button>
+<div class="info-text" id="bankInfo"></div>
+<div class="course-tags" aria-label="内容标签"><span class="tag">大数据专业复习资料</span><span class="tag">大三上复习科目</span></div>
+</header>
+
+<div class="opt-bar" id="optBar">
+<label class="opt-sw" for="shuffleOpt"><input type="checkbox" id="shuffleOpt" checked> 🔀 选择题选项乱序</label>
+<span class="opt-tip">开启后：单选题 / 多选题的选项在每次打开页面时随机重排，答案册、刷题、全卷、抽卷、错题本里的作答记录、标准答案与解析字母同步换算（答案册打印时临时还原原序）；判断题、填空题、简答题保持原序。题面本身拿 A/B/C/D 当对象名的个别题（如 CDMA 站点、主机 A/主机 B、A 班/B 班）不参与乱序，避免字母歧义。</span>
+</div>
+<div class="tabs">
+<button class="tab active" data-tab="book" id="tabBook">📕 全题与全题答案</button>
+<button class="tab" data-tab="practice">📖 顺序刷题</button>
+<button class="tab" data-tab="paper">📄 全卷作答</button>
+<button class="tab" data-tab="exam">🎲 随机抽卷</button>
+<button class="tab" data-tab="wrong" id="tabWrong">❌ 错题本</button>
+</div>
+
+<div class="panel" id="panel-practice">
+<div class="nav-row">
+<button id="prevBtn">上一题</button>
+<button id="toggleAnsBtn">显示答案 &amp; 解析</button>
+<button id="nextBtn">下一题</button>
+<button class="secondary" id="markWrongBtn">标记错题</button>
+<button class="secondary" id="openCatalogBtn">打开目录</button>
+</div>
+<div class="nav-row">
+<input id="jumpInput" placeholder="输入题号 / 序号跳转">
+<button id="jumpBtn">跳转</button>
+</div>
+<div class="info-text" id="practiceInfo"></div>
+<div class="info-text kbd-hint">快捷键：← → 切题 · S 显示/隐藏答案 · W 标记错题 · / 聚焦跳转框 · Enter 跳转</div>
+<div id="practiceCard"></div>
+</div>
+
+<div class="panel" id="panel-paper">
+<div class="paper-bar">
+  <div class="stat" id="paperStat">已答 0 / 0</div>
+  <input id="paperJump" placeholder="题号">
+  <button id="paperJumpBtn">定位</button>
+  <button class="secondary" id="paperNavBtn">题号导航</button>
+  <button class="secondary" id="paperResetBtn">清空重做</button>
+  <button id="paperSubmitBtn">交卷</button>
+  <div class="paper-filter hidden" id="paperFilter"></div>
+</div>
+<div class="info-text hidden" id="paperSummary"></div>
+<div class="paper-nav hidden" id="paperNav"></div>
+<div id="paperWrap"></div>
+</div>
+
+<div class="panel" id="panel-exam">
+<div class="paper-bar">
+  <div class="stat" id="examStat">未抽卷</div>
+  <button id="examDrawBtn">开始抽卷</button>
+  <button id="examSubmitBtn" class="secondary" disabled>交卷</button>
+  <div class="quota" id="quotaRow">
+    <label>单选 <input id="qSingle" type="number" value="20" min="0"></label>
+    <label>多选 <input id="qMulti" type="number" value="0" min="0"></label>
+    <label>判断 <input id="qJudge" type="number" value="0" min="0"></label>
+    <label>填空 <input id="qBlank" type="number" value="10" min="0"></label>
+    <label>简答 <input id="qShort" type="number" value="3" min="0"></label>
+    <label>计算 <input id="qCalc" type="number" value="0" min="0"></label>
+  </div>
+  <div class="paper-filter hidden" id="examFilter"></div>
+</div>
+<div class="info-text hidden" id="examSummary"></div>
+<div id="examWrap"></div>
+</div>
+
+<div class="panel" id="panel-wrong">
+<div class="paper-bar">
+  <div class="stat" id="wrongStat">错题本：0 题</div>
+  <button id="wrongPaperBtn" disabled>用错题本组卷</button>
+  <button class="secondary" id="wrongClearBtn">清空错题本</button>
+</div>
+<div id="wrongWrap"></div>
+</div>
+
+<div class="panel active" id="panel-book">
+<div class="paper-bar">
+  <div class="stat" id="bookStat">共 0 题</div>
+  <select id="bookType"><option value="all">全部题型</option></select>
+  <input id="bookSearch" type="text" placeholder="筛选题干 / 答案 / 题号">
+  <label class="ab-switch"><input type="checkbox" id="bookMask"> 遮答案自测</label>
+  <button class="secondary" id="bookExpandBtn">展开解析</button>
+  <button class="secondary" id="bookFoldBtn">收起解析</button>
+  <button class="secondary" id="bookPrintBtn">打印</button>
+</div>
+<div class="info-text">题干与标准答案直接显示，解析默认收起；点分节标题可折叠整节，搜索框输入题号可直接定位，勾「遮答案自测」后点题卡揭晓。</div>
+<div id="bookWrap"></div>
+<button class="ab-top" id="bookTopBtn" title="回到顶部">↑</button>
+</div>
+
+<!-- 目录弹窗 -->
+<div class="modal-wrap" id="catalogModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="题库目录">
+        <div class="modal-head">
+            <span>题库目录</span>
+            <button id="closeCatalogBtn" class="danger">关闭</button>
+        </div>
+        <div class="modal-body" id="catalogBody"></div>
+    </div>
+</div>
+
+<script>
+const bank = [{"number":"1","no":"1","orig_no":"1","type":"(填空题, 1 分)","title":"Hadoop 伪分布式配置中，默认文件系统地址由 core-site.xml 中的 ____属性指定。","options":[],"right_answer":"fs.defaultFS","explain":"core-site.xml 的 fs.defaultFS 指定 Hadoop 默认文件系统地址，伪分布式下写成 hdfs://localhost:9000。\n**记忆点**：core-site.xml 管「默认文件系统」，只要看到 default 就想到 core-site（不是 hdfs-site）\n**英文**：core-site.xml 核心站点配置；fs.defaultFS = default FileSystem 默认文件系统 URI\n**例子**：伪分布式写 hdfs://localhost:9000，端口 9000 是 NameNode RPC；本机模式写 file:///\n**延伸**：hdfs-site.xml（副本数 dfs.replication）、mapred-site.xml、yarn-site.xml","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"2","no":"2","orig_no":"2","type":"(填空题, 1 分)","title":"将 HDFS 文件复制到 Linux 本地，hdfs dfs 的子命令可写为 ____。","options":[],"right_answer":"-get","explain":"hdfs dfs -get 把 HDFS 文件复制到本地，与 -put 方向相反。\n**记忆点**：方向反着记：-put 本地上传、-get 下载到本地、-copyFromLocal/-copyToLocal 同义\n**英文**：get 取回；put 放置。hdfs dfs -get <HDFS 路径> <本地路径>\n**例子**：hdfs dfs -get /data/a.txt ./ 把 HDFS 上的 a.txt 拉到当前目录\n**延伸**：-put、-copyToLocal、-moveToLocal（跨文件系统时用）、-cat 直接看内容","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"3","no":"3","orig_no":"3","type":"(填空题, 1 分)","title":"HBase 中用于唯一定位表中一行的标识称为 ____。","options":[],"right_answer":"行键","explain":"HBase 用行键（row key）唯一标识一行，按行键字典序存储。\n**记忆点**：HBase 三级定位：表 → 行键 → 列族:列限定符，唯一标识一行的是「行键」\n**英文**：row key 行键（row 行）；HBase 按行键字典序排序存储，没有二级索引\n**例子**：put 'student','95001','info:name','Li' 里的 95001 就是行键\n**延伸**：列族 column family、列限定符 qualifier、时间戳 timestamp（版本）、Region 按行键切分","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"4","no":"4","orig_no":"4","type":"(填空题, 1 分)","title":"读取 Redis 哈希 student.22002 中的 Sage 字段，命令为 ____student.22002 Sage。","options":[],"right_answer":"HGET","explain":"HGET 读取哈希中指定字段的值；HGETALL 取全部字段。\n**记忆点**：H 开头是 Hash：HGET 读哈希单字段、HGETALL 读全部；GET 只读字符串\n**英文**：HGET = Hash GET；哈希在 Redis 里叫 hash（散列），一个键下挂多组 field-value\n**例子**：HSET student.22002 Sage 20 写入，再用 HGET student.22002 Sage 取回 20\n**延伸**：HSET、HGETALL、HDEL、HKEYS；字符串用 SET/GET，列表用 LPUSH/LRANGE","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"5","no":"5","orig_no":"5","type":"(填空题, 1 分)","title":"MapReduce 词频统计中，Mapper 每读到一次单词 Hadoop，输出 (Hadoop, ____)。","options":[],"right_answer":"1","explain":"MapReduce 词频中 Mapper 每遇到一个单词就输出 (word, 1)。\n**记忆点**：Mapper 只会「拆」，输出一律 (词, 1)；合并求和是 Reducer 的活\n**英文**：Mapper 映射器（map 映射）；键值对 key-value；中间结果 intermediate output\n**例子**：一行 \"Hadoop Spark\" → 输出 (Hadoop,1)(Spark,1)，同一个词出几次就是几个 1\n**延伸**：Reducer 归约器、Combiner 本地合并、Shuffle 按 key 分组、partition 分区","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"6","no":"6","orig_no":"6","type":"(填空题, 1 分)","title":"Hive 建表时，指定 CSV 字段分隔符可写成 FIELDS TERMINATED BY '____'。","options":[],"right_answer":",","explain":"Hive 建表用 FIELDS TERMINATED BY 指定字段分隔符，CSV 常用逗号。\n**记忆点**：CSV 就是逗号分隔，所以 TERMINATED BY 后面填 ','；制表符填 '\\t'\n**英文**：FIELDS TERMINATED BY 字段终止符；row format 行格式；delimited 分隔的\n**例子**：CREATE TABLE t(a string) ROW FORMAT DELIMITED FIELDS TERMINATED BY ',' 读逗号分隔文件\n**延伸**：LINES TERMINATED BY 行分隔符、COLLECTION ITEMS TERMINATED BY（数组）、SERDE","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"7","no":"7","orig_no":"7","type":"(填空题, 1 分)","title":"在 spark-shell 中，自动创建的 SparkContext 对象变量名是 ____。","options":[],"right_answer":"sc","explain":"spark-shell 启动时自动创建 SparkContext，变量名固定为 sc。\n**记忆点**：spark-shell 送两个现成变量：sc（SparkContext）和 spark（SparkSession），小写固定\n**英文**：SparkContext 是 Spark 的入口上下文；shell 即交互式解释器\n**例子**：在 spark-shell 里直接敲 sc.textFile(\"/data/a.txt\") 就能用，不用自己 new\n**延伸**：spark.sql(...) 走 SparkSession；Spark 2.0 后推荐 SparkSession.builder 创建","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"8","no":"8","orig_no":"8","type":"(填空题, 1 分)","title":"Spark RDD 中，获取第一个元素的操作是 ____。","options":[],"right_answer":"first()","explain":"RDD 的 first() 返回第一个元素，是行动操作，会触发计算。\n**记忆点**：first() 是行动操作，取第一行就返回；take(n) 取前 n 条，都是「算」不是「记」\n**英文**：first 第一个；action 行动操作；transformation 转换操作（惰性，不立刻算）\n**例子**：rdd.first() 返回首个元素；rdd.take(3) 返回前三条数组\n**延伸**：collect（全拉回 Driver，小心 OOM）、count、reduce、foreach","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"9","no":"9","orig_no":"9","type":"(填空题, 1 分)","title":"按实验 09，在 Flink 安装目录下启动本地集群的脚本是 ____。","options":[],"right_answer":"bin/start-cluster.sh","explain":"Flink 自带脚本 bin/start-cluster.sh 启动本地集群。\n**记忆点**：Flink 启停脚本在 bin/：start-cluster.sh 起、stop-cluster.sh 停，Hadoop 的在 sbin/\n**英文**：cluster 集群；start 启动。Flink 的 bin/ 放客户端脚本，Hadoop 的 sbin/ 放服务脚本\n**例子**：cd $FLINK_HOME && bin/start-cluster.sh，然后在 8081 看到 TaskManager\n**延伸**：start-local.sh（旧版）、stop-cluster.sh、flink run 提交作业、jps 查进程","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"10","no":"10","orig_no":"10","type":"(填空题, 1 分)","title":"在 Flink 批处理词频程序的 (word, 1) 中，单词在位置 0，次数在位置 ____。","options":[],"right_answer":"1","explain":"二元组 (word, 1) 中下标 0 是单词、下标 1 是次数，分组求和用下标 1。\n**记忆点**：下标从 0 数：0 是单词，1 是次数；groupBy(0) 按词分组、sum(1) 求和\n**英文**：tuple 元组（二元组 pair）；index 下标；groupBy 按…分组\n**例子**：pairs.groupBy(0).sum(1) 得到 (word, 总次数)\n**延伸**：reduceByKey（Scala 里更常用）、KeyedStream.sum(1)、Flink DataSet 的 groupBy","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"11","no":"11","orig_no":"11","type":"(填空题, 1 分)","title":"按实验 01，配置 HDFS 副本数的文件名是 ____。","options":[],"right_answer":"hdfs-site.xml","explain":"副本数由 hdfs-site.xml 中的 dfs.replication 配置。\n**记忆点**：副本数归 hdfs-site（HDFS 自己的参数），文件系统地址归 core-site——别对调\n**英文**：replication 副本数；hdfs-site.xml 存 HDFS 专属参数\n**例子**：<property><name>dfs.replication</name><value>3</value></property>\n**延伸**：dfs.blocksize 块大小、dfs.namenode.name.dir 元数据目录、dfs.datanode.data.dir 数据目录","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"12","no":"12","orig_no":"12","type":"(填空题, 1 分)","title":"用 hdfs dfs -mkdir 创建多级目录时，允许同时创建缺失父目录的选项是 ____。","options":[],"right_answer":"-p","explain":"-mkdir -p 会连同缺失的父目录一起创建。\n**记忆点**：-p 就是 parents：父目录不存在也一起建，和 Linux mkdir -p 一模一样\n**英文**：-p = parents，连带父目录创建；mkdir 建目录\n**例子**：hdfs dfs -mkdir -p /data/input/2026 即使 /data 不存在也能一次建成三级\n**延伸**：-mkdir 单级、-ls 查看、-rm -r 递归删除、-rm -r -skipTrash 跳过回收站","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"13","no":"13","orig_no":"13","type":"(填空题, 1 分)","title":"在 hbase-site.xml 中，指定 HBase 在 HDFS 上的存储位置的属性是 ____。","options":[],"right_answer":"hbase.rootdir","explain":"hbase.rootdir 指定 HBase 在 HDFS 上的根目录。\n**记忆点**：root 就是「根」：hbase.rootdir 指定 HBase 在 HDFS 上的家目录\n**英文**：rootdir 根目录；hbase-site.xml 是 HBase 主配置文件\n**例子**：hbase.rootdir 常写 hdfs://localhost:9000/hbase，伪分布式必须与 core-site 的地址一致\n**延伸**：hbase.zookeeper.quorum（ZooKeeper 地址）、hbase.cluster.distributed=true 开启分布式","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"14","no":"14","orig_no":"14","type":"(填空题, 1 分)","title":"MongoDB Shell 向集合写入一个文档的方法是 ____。","options":[],"right_answer":"insertOne()","explain":"MongoDB 插入单个文档用 insertOne()，批量用 insertMany()。\n**记忆点**：单条 insertOne、批量 insertMany——看结尾有没有 Many\n**英文**：insert 插入；One/Many 指一条还是多条；document 文档（MongoDB 的一行）\n**例子**：db.student.insertOne({sid:7, name:\"Li\"}) 插入一个文档\n**延伸**：insertMany([...]) 批量、updateOne/updateMany、deleteOne/deleteMany、find","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"15","no":"15","orig_no":"15","type":"(填空题, 1 分)","title":"MapReduce 的 WordCount 作业中，Reducer 对同一单词的一组次数执行 ____运算。","options":[],"right_answer":"求和","explain":"Reducer 把同一单词得到的一组 1 求和，得到总次数。\n**记忆点**：WordCount 的 Reducer 只做一件事：把一组 1 加起来\n**英文**：sum 求和；Reducer 归约；aggregate 聚合\n**例子**：键 Hadoop 收到 [1,1,1] → 输出 (Hadoop,3)\n**延伸**：Combiner 先在 Map 端做一次同样的求和以减网络传输、Shuffle、partitioner","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"16","no":"16","orig_no":"16","type":"(填空题, 1 分)","title":"Hive 中要按 city 对记录分组并计算各组数量，可用 ____city 子句。","options":[],"right_answer":"GROUP BY","explain":"GROUP BY city 按城市分组，再配合 COUNT 统计各组数量。\n**记忆点**：分组就 GROUP BY，计数配 COUNT(*)；分组后再筛条件用 HAVING 不用 WHERE\n**英文**：GROUP BY 按…分组；COUNT 计数；HAVING 分组后过滤\n**例子**：SELECT city, COUNT(*) FROM t GROUP BY city;\n**延伸**：ORDER BY 排序、DISTINCT 去重、WHERE（分组前过滤）与 HAVING（分组后）的区别","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"17","no":"17","orig_no":"17","type":"(填空题, 1 分)","title":"Spark 用 sc.textFile 显式读取本机的 /tmp/a.txt 时，完整 URI 是 ____。","options":[],"right_answer":"file:///tmp/a.txt","explain":"Spark 读本地路径要显式写 file:///，否则会按 HDFS 路径解析。\n**记忆点**：读本地一定要写 file:///（三个斜杠），否则 Spark 当 HDFS 路径去找\n**英文**：textFile 读文本文件成 RDD；URI 统一资源标识符，file:// 表示本地文件系统\n**例子**：sc.textFile(\"file:///tmp/a.txt\")；只写 /tmp/a.txt 在集群模式下会被当成 HDFS 路径\n**延伸**：saveAsTextFile 输出（会生成 part-00000 目录）、wholeTextFiles、hadoop 默认文件系统 fs.defaultFS","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"18","no":"18","orig_no":"18","type":"(填空题, 1 分)","title":"Spark 应用打成 JAR 后，常用 ____命令提交运行。","options":[],"right_answer":"spark-submit","explain":"spark-submit 用于向集群提交打包好的 Spark 应用。\n**记忆点**：提交就一条命令 spark-submit：--class 指主类、--master 指跑在哪（local/yarn）\n**英文**：submit 提交；application 应用；driver 驱动器进程\n**例子**：spark-submit --class lab.WordCount --master local[2] wc.jar\n**延伸**：--master（local/yarn）、--executor-memory、spark-shell（交互）、flink run（Flink 对应命令）","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"19","no":"19","orig_no":"19","type":"(填空题, 1 分)","title":"按实验 09，可在 flink-conf.yaml 中用 ____指定 Java 安装路径。","options":[],"right_answer":"env.java.home","explain":"flink-conf.yaml 中 env.java.home 指定 Java 安装路径。\n**记忆点**：flink-conf.yaml 里一切 key 都是点分小写：env.java.home 指定 JDK 路径\n**英文**：env 环境；java.home 即 JAVA_HOME；yaml 配置文件格式（缩进敏感）\n**例子**：env.java.home: /opt/module/jdk1.8.0_212，改完要重启集群才生效\n**延伸**：jobmanager.rpc.address 主节点地址、taskmanager.numberOfTaskSlots 槽位数、parallelism.default","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"20","no":"20","orig_no":"20","type":"(填空题, 1 分)","title":"实验 09 的 Flink 词频示例中，指定结果输出路径的参数名是 ____。","options":[],"right_answer":"--output","explain":"Flink 词频示例用 --output 指定结果输出路径。\n**记忆点**：示例程序的参数都长成 --key value：输入 --input、输出 --output\n**英文**：output 输出；ParameterTool.fromArgs 解析命令行参数\n**例子**：--input file:///tmp/words.txt --output file:///tmp/out\n**延伸**：--input、ParameterTool、flink run -c 主类、saveAsTextFile 输出目录不能已存在","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"21","no":"21","orig_no":"21","type":"(填空题, 1 分)","title":"Hadoop 伪分布式配置中，指定 DataNode 数据块存储目录的属性是 ____。","options":[],"right_answer":"dfs.datanode.data.dir","explain":"DataNode 的数据块存储目录由 dfs.datanode.data.dir 指定。\n**记忆点**：data.dir 存「数据块」；name.dir 存「元数据」——DataNode 放块，NameNode 放账本\n**英文**：data 数据；dir 目录；DataNode 数据节点（真正存块）\n**例子**：dfs.datanode.data.dir 常写 /opt/module/hadoop/data/tmp/dfs/data\n**延伸**：dfs.namenode.name.dir、dfs.replication 副本数、VERSION 文件里的 clusterID 必须与 NameNode 一致","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"22","no":"22","orig_no":"22","type":"(填空题, 1 分)","title":"在 HDFS 中创建零字节文件，可用 hdfs dfs ____/data/empty.txt。","options":[],"right_answer":"-touchz","explain":"-touchz 创建零字节文件，类似 Linux 的 touch。\n**记忆点**：多一个 z 就是 zero：-touchz 建零字节文件，-touch 在 HDFS 里不认\n**英文**：touchz 里的 z 表示 zero-byte；touch 触碰（Linux 更新时间戳/建空文件）\n**例子**：hdfs dfs -touchz /data/empty.txt，建好后 -ls 显示大小为 0\n**延伸**：-put 传空文件也行、-stat 看文件信息、-du -h 看占用","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"23","no":"23","orig_no":"23","type":"(填空题, 1 分)","title":"删除一张仍处于启用状态的 HBase 表前，应先用 ____命令禁用该表。","options":[],"right_answer":"disable","explain":"HBase 删除表前必须先 disable，避免表仍在使用时被删。\n**记忆点**：HBase 删表必须两步：先 disable 下线，再 drop 删除；直接 drop 会报错\n**英文**：disable 禁用；drop 删除；表处于 enabled 状态时不允许删除\n**例子**：disable 'teacher' 然后 drop 'teacher'\n**延伸**：enable 重新启用、is_enabled 查看状态、truncate（清空数据保留表结构）","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"24","no":"24","orig_no":"24","type":"(填空题, 1 分)","title":"Redis 中，读取字符串键 course.001.name 的命令是 ____course.001.name。","options":[],"right_answer":"GET","explain":"GET 读取字符串键的值；HGET 用于哈希类型。\n**记忆点**：字符串用 GET、哈希用 HGET——键是什么类型，就用哪个前缀的命令\n**英文**：GET 取；string 字符串类型；Redis 的键有类型，命令必须与类型匹配\n**例子**：SET course.001.name BigData 写入，GET course.001.name 读回\n**延伸**：SET/GET/DEL/EXPIRE（字符串）、HGET/HSET（哈希）、LPUSH/LRANGE（列表）、SADD/SMEMBERS（集合）","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"25","no":"25","orig_no":"25","type":"(填空题, 1 分)","title":"若 MapReduce 作业已打包为 JAR，可用 hadoop ____子命令提交它。","options":[],"right_answer":"jar","explain":"hadoop jar 提交打包成 JAR 的 MapReduce 作业。\n**记忆点**：跑 JAR 用 hadoop jar，后面跟 jar 包名和主类，再跟输入输出\n**英文**：jar Java Archive，Java 打包文件；hadoop jar 是提交 MR 作业的传统方式\n**例子**：hadoop jar wc.jar lab.WordCount /in /out\n**延伸**：yarn jar（新版等价）、hadoop classpath、spark-submit（Spark 的提交方式）","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"26","no":"26","orig_no":"26","type":"(填空题, 1 分)","title":"Hive 外部表建表语句中，可用 ____子句指定数据目录。","options":[],"right_answer":"LOCATION","explain":"外部表用 LOCATION 指向已有数据目录，删表不删数据。\n**记忆点**：外部表靠 LOCATION 指路：数据在 HDFS 原地不动，删表只删元数据\n**英文**：LOCATION 位置；external 外部的；Hive 外部表 = 元数据 + 已有 HDFS 目录\n**例子**：CREATE EXTERNAL TABLE t(a string) LOCATION '/data/ext'；删表后 /data/ext 数据仍在\n**延伸**：EXTERNAL 关键字、MANAGED TABLE（内部表删表删数据）、PARTITIONED BY、LOAD DATA","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"27","no":"27","orig_no":"27","type":"(填空题, 1 分)","title":"Hive 词频示例中，可用 ____函数把 split 得到的单词数组展开成多行。","options":[],"right_answer":"explode","explain":"explode 把 split 得到的数组展开成多行，常与 lateral view 搭配。\n**记忆点**：explode 就是「炸开」：一行数组炸成多行，常配 lateral view\n**英文**：explode 爆炸/展开；array 数组；lateral view 侧视图（把炸开结果并回主表）\n**例子**：SELECT word FROM t LATERAL VIEW explode(split(line,' ')) tmp AS word\n**延伸**：split 切分、collect_list 反向聚成数组、posexplode（带下标）、Hive UDTF","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"28","no":"28","orig_no":"28","type":"(填空题, 1 分)","title":"Spark 中，为复用 RDD 并在计算后保留其分区，可调用 ____请求缓存。","options":[],"right_answer":"cache()","explain":"cache() 把 RDD 缓存在内存中，后续复用避免重复计算。\n**记忆点**：cache() 是「算完留着」：第一次触发计算后把分区留在内存\n**英文**：cache 缓存；persist 持久化（可指定级别）；lazy 惰性——cache 本身不触发计算\n**例子**：rdd.cache() 之后再 count 两次，第二次不再重算 HDFS\n**延伸**：persist(StorageLevel.MEMORY_AND_DISK)、unpersist 释放、checkpoint（截断血缘）","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"29","no":"29","orig_no":"29","type":"(填空题, 1 分)","title":"按实验 09，Flink 本地集群 Web 界面的默认端口号是 ____。","options":[],"right_answer":"8081","explain":"Flink 本地集群的 Web UI 默认监听 8081 端口。\n**记忆点**：Flink 的 Web 是 8081，Hadoop（YARN）是 8088，Spark 是 4040——三个端口别混\n**英文**：Web UI 网页界面；JobManager 作业管理器（Flink 主节点）\n**例子**：浏览器访问 http://localhost:8081 可看到 Running Jobs 与 TaskManagers\n**延伸**：8088 YARN ResourceManager、18081（Flink 高可用备用端口）、9870 HDFS NameNode Web","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"30","no":"30","orig_no":"30","type":"(填空题, 1 分)","title":"Flink 实验代码用 ____类的 fromArgs(args) 解析命令行参数。","options":[],"right_answer":"ParameterTool","explain":"Flink 用 ParameterTool.fromArgs(args) 解析 --key value 形式的参数。\n**记忆点**：Flink 解析参数认 ParameterTool：fromArgs(args) 一次拿到全部 --key value\n**英文**：ParameterTool 参数工具类；args 命令行参数数组；fromArgs 从参数构造\n**例子**：ParameterTool p = ParameterTool.fromArgs(args); String in = p.get(\"input\");\n**延伸**：getRequired、has、toMap；Scala 里同样用 ParameterTool（org.apache.flink.api.java.utils）","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"31","no":"31","orig_no":"31","type":"(单选题, 1 分)","title":"单 DataNode 实验环境中，若每个块只保留一个副本，dfs.replication 应设为多少?（  ）","options":["A. 0","B. 1","C. 2","D. 3"],"right_answer":"B","explain":"单 DataNode 且只留一个副本时，dfs.replication 设为 1。\n**记忆点**：一个 DataNode 存不了多副本，副本数只能填 1；填 3 会一直报副本不足\n**英文**：replication 复制/副本；replica 副本；under-replicated 副本不足（告警状态）\n**例子**：单机伪分布式把 dfs.replication 设为 1，否则 -put 后 -ls 会看到副本因子 3 但实际只有 1 份\n**延伸**：dfs.replication.min（最小副本数）、安全模式 safemode、hdfs fsck 查副本","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"32","no":"32","orig_no":"32","type":"(单选题, 1 分)","title":"要查看 HDFS 中 /data 下所有层级的目录项，选哪条命令?（  ）","options":["A. hdfs dfs -du -h /data","B. hdfs dfs -ls /data","C. hdfs dfs -ls -R /data","D. hdfs dfs -get /data ./"],"right_answer":"C","explain":"-ls -R 递归列出目录下所有层级的条目。\n**记忆点**：要「所有层级」就加 -R（recursive），-ls 默认只看一层\n**英文**：recursive 递归的；-R 递归选项；ls 列出\n**例子**：hdfs dfs -ls -R /data 会连子目录里的文件一起列出\n**延伸**：-ls 单层、-du -h -s 汇总大小、-count、-find（新版支持）","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"33","no":"33","orig_no":"33","type":"(单选题, 1 分)","title":"HBase 列标识 info:city 中，哪个部分是列族名?（  ）","options":["A. info","B. city","C. info:city","D. 行键"],"right_answer":"A","explain":"列标识 info:city 中冒号前是列族 info，冒号后是列限定符 city。\n**记忆点**：冒号前是列族、冒号后是列限定符：info:city 中 info 是列族\n**英文**：column family 列族；qualifier 限定符；namespace 命名空间\n**例子**：put 'student','95001','info:city','Daqing' → 列族 info、列 city\n**延伸**：列族建表时就要定好（create 't','info'）、版本数 VERSIONS、TTL","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"34","no":"34","orig_no":"34","type":"(单选题, 1 分)","title":"Redis 中要一次读取哈希键 student.22002 的全部字段和值，应使用哪个命令?（  ）","options":["A. HSET","B. SET","C. HGET","D. HGETALL"],"right_answer":"D","explain":"HGETALL 一次返回哈希的全部字段和值。\n**记忆点**：ALL 就是全部：HGETALL 拿哈希所有字段和值\n**英文**：ALL 全部；hash 哈希；field 字段\n**例子**：HGETALL student.22002 返回 Sage、Sname 等所有字段\n**延伸**：HKEYS 只取字段名、HVALS 只取值、HGET 取单个、HLEN 字段数","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"35","no":"35","orig_no":"35","type":"(单选题, 1 分)","title":"已选中 MySQL 数据库，要查看 person 表的字段定义，选哪条语句?（  ）","options":["A. SHOW DATABASES;","B. DESCRIBE person;","C. SELECT * FROM person;","D. SHOW TABLES;"],"right_answer":"B","explain":"DESCRIBE person 查看表的字段定义；SHOW TABLES 只列表名。\n**记忆点**：看表结构用 DESCRIBE（可简写 DESC），看有哪些表用 SHOW TABLES\n**英文**：DESCRIBE 描述；schema 模式（字段定义）；SHOW TABLES 列出所有表\n**例子**：DESCRIBE person; 输出 Field/Type/Null/Key/Default/Extra 六列\n**延伸**：SHOW CREATE TABLE（看建表语句）、SHOW DATABASES、information_schema.COLUMNS","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"36","no":"36","orig_no":"36","type":"(单选题, 1 分)","title":"MapReduce 词频统计中，Reducer 按什么对 Mapper 输出的记录分组?（  ）","options":["A. 输入文件名","B. 输入行号","C. 单词","D. 每行单词总数"],"right_answer":"C","explain":"Reducer 按 Mapper 输出的键（单词）分组，同一单词的值归到一组。\n**记忆点**：Reducer 收到的已经是「按 key 分好组」的，分组依据就是 Mapper 输出的键（单词）\n**英文**：group 分组；key 键；shuffle 洗牌（按 key 分组的阶段）\n**例子**：Mapper 输出 (Hadoop,1)(Spark,1)(Hadoop,1) → shuffle 后 Hadoop 组含两个 1\n**延伸**：Combiner、Partitioner（决定去哪个 Reduce）、二次排序（复合键）","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"37","no":"37","orig_no":"37","type":"(单选题, 1 分)","title":"Hive 的 INSERT OVERWRITE TABLE 对目标表执行哪种写入?（  ）","options":["A. 用查询结果替换原数据","B. 把查询结果追加到表尾","C. 只创建表结构","D. 只显示查询结果"],"right_answer":"A","explain":"INSERT OVERWRITE 先用查询结果清空并替换目标表数据。\n**记忆点**：OVERWRITE 是「先清空再写」，INTO 是「追加」——差一个词，结果天差地别\n**英文**：OVERWRITE 覆盖写；INSERT INTO 追加；table 表\n**例子**：INSERT OVERWRITE TABLE t SELECT * FROM s; 原数据被整表替换\n**延伸**：INSERT INTO（Hive 2.x 起支持追加）、动态分区覆盖、TRUNCATE TABLE","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"38","no":"38","orig_no":"38","type":"(单选题, 1 分)","title":"Hive 中只想保留两表连接键匹配的记录，应使用哪种连接?（  ）","options":["A. 左外连接","B. 右外连接","C. 全外连接","D. 内连接"],"right_answer":"D","explain":"内连接只保留两表连接键匹配的记录。\n**记忆点**：只留匹配＝内连接（JOIN）；要保留左表全部用 LEFT OUTER JOIN\n**英文**：inner join 内连接；join key 连接键；outer 外部的\n**例子**：SELECT * FROM a JOIN b ON a.id=b.id; 只出两边都能对上的行\n**延伸**：LEFT/RIGHT/FULL OUTER JOIN、CROSS JOIN（笛卡尔积）、LEFT SEMI JOIN（Hive 特有）","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"39","no":"39","orig_no":"39","type":"(单选题, 1 分)","title":"Spark Shell 中，以下哪个对象是自动创建的 SparkSession?（  ）","options":["A. sc","B. lineWithSpark","C. spark","D. textFile"],"right_answer":"C","explain":"spark-shell 中自动创建的 SparkSession 变量名是 spark。\n**记忆点**：spark-shell 里 spark 是 SparkSession（写 SQL），sc 是 SparkContext（玩 RDD）\n**英文**：SparkSession 会话入口（2.0+）；SparkContext 上下文；builder 建造者\n**例子**：spark.sql(\"select 1\")；spark.read.csv(...) 都走 spark 这个对象\n**延伸**：sc.textFile、spark.sql、spark.read、spark.stop()","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"40","no":"40","orig_no":"40","type":"(单选题, 1 分)","title":"Flink 本地集群启动后，要查看已提交作业的状态，可通过哪个入口?（  ）","options":["A. Redis Shell","B. JobManager 的 Web 界面","C. MySQL 客户端","D. HBase Shell"],"right_answer":"B","explain":"Flink 作业状态在 JobManager 的 Web 界面查看。\n**记忆点**：作业跑没跑、跑到哪，看 JobManager 的 Web（8081）——Flink 的状态面板只有一个入口\n**英文**：JobManager 作业管理器；Web UI 网页监控界面；Running/Finished Jobs 运行中/已完成作业\n**例子**：浏览器打开 http://localhost:8081 → Running Jobs 里能看到 wc.jar 的作业和 TaskManager 数\n**延伸**：TaskManager 工作节点、JobID、flink list 命令查作业、flink cancel 取消","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"41","no":"41","orig_no":"41","type":"(单选题, 1 分)","title":"启动伪分布式 HDFS 后，jps 中哪个进程负责管理文件系统命名空间?（  ）","options":["A. DataNode","B. TaskManagerRunner","C. Jps","D. NameNode"],"right_answer":"D","explain":"NameNode 负责管理文件系统命名空间和块映射。\n**记忆点**：NameNode 管账本（命名空间 + 块映射），DataNode 管货（数据块）\n**英文**：NameNode 名称节点（元数据主节点）；namespace 命名空间；block mapping 块映射\n**例子**：jps 里看到 NameNode、DataNode、SecondaryNameNode 三个进程就说明 HDFS 起来了\n**延伸**：SecondaryNameNode（合并 fsimage 与 edits，不是备份）、jps 查 Java 进程、9870 Web UI","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"42","no":"42","orig_no":"42","type":"(单选题, 1 分)","title":"要在终端直接查看 HDFS 文本 /data/a.txt 的内容，应使用哪个子命令?（  ）","options":["A. -cat","B. -put","C. -mkdir","D. -ls"],"right_answer":"A","explain":"-cat 直接在终端输出 HDFS 文本文件内容。\n**记忆点**：看内容用 -cat，和 Linux cat 一致；别用 -text（那是看压缩/序列文件）绕远路\n**英文**：cat 显示文件内容；hdfs dfs -cat 直接把 HDFS 文件打印到终端\n**例子**：hdfs dfs -cat /data/a.txt 直接输出文本；文件大时配 | head -20\n**延伸**：-tail 看末尾、-text 支持压缩格式、-get 下载后本地 cat","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"43","no":"43","orig_no":"43","type":"(单选题, 1 分)","title":"HBase Shell 中，要创建一个名为 teacher、列族为 info 的表，应使用哪条命令?（  ）","options":["A. scan 'teacher'","B. create 'teacher','info'","C. get 'teacher','info'","D. describe 'teacher'"],"right_answer":"B","explain":"create 'teacher','info' 创建表 teacher 并指定列族 info。\n**记忆点**：create 后面先表名再列族：create 'teacher','info'——列族必须建表时给\n**英文**：create 创建；列族 column family；HBase Shell 的字符串用单引号\n**例子**：create 'teacher','info' 建表 teacher，列族 info；再 put 'teacher','1001','info:name','Li'\n**延伸**：list 列出所有表、describe 'teacher' 看结构、alter 加列族、drop 删表（先 disable）","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"44","no":"44","orig_no":"44","type":"(单选题, 1 分)","title":"MongoDB 中，哪项操作会列出当前数据库中的集合?（  ）","options":["A. show dbs","B. use school","C. show collections","D. db.student.find(        )"],"right_answer":"C","explain":"show collections 列出当前数据库中的集合。\n**记忆点**：collections 是集合（表）这一层：show collections 列集合，show dbs 列数据库\n**英文**：collection 集合（相当于表）；database 数据库；show 显示\n**例子**：use school; db.createCollection(\"student\"); show collections → 输出 student\n**延伸**：show dbs、db.dropDatabase()、db.student.drop()、db.getCollectionNames()","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"45","no":"45","orig_no":"45","type":"(单选题, 1 分)","title":"MySQL 表 person 的 id 自增，填写 xm 即可插入。哪条 SQL 能完成插入?（  ）","options":["A. SELECT id, xm FROM person;","B. UPDATE person SET xm='Li';","C. CREATE DATABASE school;","D. INSERT INTO person(xm) VALUES ('Li');"],"right_answer":"D","explain":"id 自增时可只插入 xm：INSERT INTO person(xm) VALUES ('Li')。\n**记忆点**：自增列不用写：INSERT INTO person(xm) VALUES('Li')，id 由 MySQL 自己补\n**英文**：AUTO_INCREMENT 自增；INSERT INTO 插入；VALUES 值\n**例子**：INSERT INTO person(xm) VALUES('Li'); 若写 id 反而可能撞主键\n**延伸**：LAST_INSERT_ID()、UPDATE、PRIMARY KEY、DEFAULT 默认值","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"46","no":"46","orig_no":"46","type":"(单选题, 1 分)","title":"对输入行 Flink Flink，标准词频 Mapper 输出几条 (Flink, 1)?（  ）","options":["A. 0 条","B. 1 条","C. 2 条","D. 3 条"],"right_answer":"C","explain":"一行里出现两个 Flink，Mapper 就输出两条 (Flink, 1)。\n**记忆点**：Mapper 按「出现次数」输出：一行两个 Flink 就是两条 (Flink,1)\n**英文**：word count 词频统计；occurrence 出现次数；emit 发出（输出）\n**例子**：输入行 \"Flink Flink\" → (Flink,1) 和 (Flink,1)，Reducer 汇总成 (Flink,2)\n**延伸**：flatMap 拆行成词、tuple2 二元组、sum(1) 聚合、并行度会影响局部结果条数","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"47","no":"47","orig_no":"47","type":"(单选题, 1 分)","title":"按实验 07 的配置，MySQL 中的 Hive 元数据库主要保存什么?（  ）","options":["A. Hive 的表结构等元数据","B. 所有 Hive 表的原始数据","C. Spark 作业日志","D. HDFS 数据块"],"right_answer":"A","explain":"Hive 元数据库保存表结构、分区等元数据，原始数据仍在 HDFS。\n**记忆点**：MySQL 里存的是「表长什么样」（元数据），数据本身在 HDFS——这就是 Hive 的 metastore\n**英文**：metastore 元数据存储；metadata 元数据；schema 表结构\n**例子**：建表后 MySQL 的 metastore 库里多出 TBLS、COLUMNS_V2 等记录，但 /user/hive/warehouse 才有数据\n**延伸**：Derby（默认内嵌库，仅单会话）、MySQL/PostgreSQL 作为 metastore、hive-site.xml 配置连接","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"48","no":"48","orig_no":"48","type":"(单选题, 1 分)","title":"Hive 建表时，声明 city 为分区列应使用哪个子句?（  ）","options":["A. GROUP BY","B. PARTITIONED BY","C. ORDER BY","D. CLUSTER BY"],"right_answer":"B","explain":"PARTITIONED BY 声明分区列，Hive 按分区组织数据目录。\n**记忆点**：分区列用 PARTITIONED BY 声明，且分区列不能出现在建表字段里（重复会报错）\n**英文**：PARTITIONED BY 按…分区；partition 分区（HDFS 上表现为目录 city=Daqing）\n**例子**：CREATE TABLE t(id int, name string) PARTITIONED BY (city string) 目录成 /t/city=Daqing\n**延伸**：动态分区（INSERT 时自动建目录）、分区裁剪 partition pruning、CLUSTERED BY 分桶","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"49","no":"49","orig_no":"49","type":"(单选题, 1 分)","title":"对整数 RDD nums 执行 nums.map(_ * 2)，其作用是什么?（  ）","options":["A. 按值排序","B. 统计元素个数","C. 保留偶数元素","D. 将每个元素乘以 2"],"right_answer":"D","explain":"map(_ * 2) 对 RDD 中每个元素做乘 2 变换。\n**记忆点**：map 是「一对一变形」：有几个元素就出几个，_ * 2 就是每个乘 2\n**英文**：map 映射；underscore _ 在 Scala 里表示当前元素；RDD 弹性分布式数据集\n**例子**：sc.parallelize(List(1,2,3)).map(_*2).collect → Array(2,4,6)\n**延伸**：flatMap（一对多）、filter（筛选）、reduce（聚合）、惰性求值","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"50","no":"50","orig_no":"50","type":"(单选题, 1 分)","title":"按实验 09 的 Java 程序，哪种工具用于将 Flink 应用打包成 JAR?（  ）","options":["A. Maven","B. Redis","C. HBase Shell","D. MySQL"],"right_answer":"A","explain":"Flink 的 Java 项目通常用 Maven 打包成 JAR。\n**记忆点**：Java 项目打包认 Maven：mvn package 出 JAR，Flink 作业也是这么打的\n**英文**：Maven 项目构建工具；package 打包；JAR Java 归档\n**例子**：mvn clean package 生成 target/wc.jar，再用 flink run -c lab.WordCount wc.jar 提交\n**延伸**：pom.xml 依赖、shade 插件打胖包（带依赖）、Gradle、sbt（Scala）","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"51","no":"51","orig_no":"51","type":"(单选题, 1 分)","title":"要验证本机 SSH 免密登录配置是否生效，应执行哪条命令并观察提示?（  ）","options":["A. ssh localhost","B. pwd","C. jps","D. java -version"],"right_answer":"A","explain":"ssh localhost 能免密登录即说明 SSH 免密配置生效。\n**记忆点**：免密成不成，敲 ssh localhost 看要不要密码——不问密码就是成了\n**英文**：SSH 安全外壳协议；public key 公钥；authorized_keys 授权公钥文件\n**例子**：ssh localhost 直接进 shell 即成功；失败则重做 ssh-keygen 与 ssh-copy-id\n**延伸**：~/.ssh/id_rsa（私钥）、~/.ssh/id_rsa.pub（公钥）、known_hosts、Hadoop 启动依赖 SSH","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"52","no":"52","orig_no":"52","type":"(单选题, 1 分)","title":"要把 HDFS 文件 /data/a.txt 改名为 /data/b.txt，应使用哪个 hdfs dfs 子命令?（  ）","options":["A. -cp","B. -put","C. -mv","D. -get"],"right_answer":"C","explain":"-mv 在 HDFS 内移动或重命名文件。\n**记忆点**：HDFS 内部改名/移动都是 -mv，跨文件系统才用 -cp/-get\n**英文**：mv = move 移动（同文件系统内即改名）；rename 重命名\n**例子**：hdfs dfs -mv /data/a.txt /data/b.txt 改名后 -ls 只剩 b.txt\n**延伸**：-cp 复制、-rm 删除、-rm -r 递归、-mv 也可移动整个目录","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"53","no":"53","orig_no":"53","type":"(单选题, 1 分)","title":"HBase 同一行同一列保留多个版本时，主要用什么区分这些版本?（  ）","options":["A. 行键","B. 时间戳","C. 列族名","D. 列限定符"],"right_answer":"B","explain":"HBase 靠时间戳区分同一单元格的多个版本。\n**记忆点**：同一单元格多版本靠时间戳排序，默认读最新版——HBase 本质是「带时间轴的稀疏表」\n**英文**：timestamp 时间戳；version 版本；cell 单元格（行键+列族+限定符）\n**例子**：put 'student','95001','info:name','Li' 连写两次，get 只显示最新，get 加 {VERSIONS=>2} 看两条\n**延伸**：VERSIONS 建表时的版本数上限、TTL 过期时间、delete 的版本删除","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"54","no":"54","orig_no":"54","type":"(单选题, 1 分)","title":"MongoDB 中，要更新所有匹配查询条件的文档，应使用哪个方法?（  ）","options":["A. find","B. updateOne","C. insertOne","D. updateMany"],"right_answer":"D","explain":"updateMany 更新所有匹配查询条件的文档。\n**记忆点**：Many 结尾就是「全改」：updateMany 改所有命中，updateOne 只改第一条\n**英文**：update 更新；Many 多个；filter 过滤条件；$set 设置字段\n**例子**：db.student.updateMany({dept:\"CS\"}, {$set:{dept:\"CS01\"}}) 一次改完所有 CS\n**延伸**：updateOne、replaceOne、$inc 自增、$unset 删字段、upsert:true","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"55","no":"55","orig_no":"55","type":"(单选题, 1 分)","title":"MySQL 的 person 表有 id 和 xm 字段。哪条 SQL 只把 id=7 的姓名改为 Li?（  ）","options":["A. SELECT xm FROM person WHERE id=7;","B. UPDATE person SET xm='Li';","C. UPDATE person SET xm='Li' WHERE id=7;","D. INSERT INTO person(xm) VALUES ('Li');"],"right_answer":"C","explain":"UPDATE 加 WHERE id=7 才只改指定行。\n**记忆点**：不带 WHERE 就是全表改——改错一行和改错全表只差一个 WHERE\n**英文**：WHERE 条件子句；UPDATE 更新；id=7 定位单行\n**例子**：UPDATE person SET xm='Li' WHERE id=7; 少了 WHERE 会把所有人的姓名改成 Li\n**延伸**：LIMIT（MySQL 支持 UPDATE ... LIMIT）、事务、DELETE 同样要 WHERE","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"56","no":"56","orig_no":"56","type":"(单选题, 1 分)","title":"MapReduce 合并并排序整数时，要让 2 排在 10 前面，应使用哪种排序键?（  ）","options":["A. 整数键，按数值升序","B. 字符串键，按字典序","C. 文件名作为键","D. 每行的字符数作为键"],"right_answer":"A","explain":"用整数键按数值升序，2 才会排在 10 前面。\n**记忆点**：排序键是整数就按数值比：2 < 10；用字符串比才出现 \"10\" < \"2\"\n**英文**：sort key 排序键；integer 整数；ascending 升序；lexicographic 字典序\n**例子**：键用 IntWritable 时 2 在 10 前；用 TextWritable 时 \"10\" 排在 \"2\" 前\n**延伸**：二次排序（复合键 + 分组比较器）、TotalOrderPartitioner、Hive 的 sort by/distribute by","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"57","no":"57","orig_no":"57","type":"(单选题, 1 分)","title":"HiveQL 的 CASE WHEN score >= 60 THEN 'pass' ELSE 'fail' END 对 60 返回什么?（  ）","options":["A. 60","B. pass","C. fail","D. NULL"],"right_answer":"B","explain":"score=60 满足 >=60，CASE WHEN 返回 pass。\n**记忆点**：条件从前往后撞：score=60 命中 >=60，返回 pass，后面的分支不再看\n**英文**：CASE WHEN 条件表达式（相当于 if-else）；THEN 那么；ELSE 否则；END 结束\n**例子**：CASE WHEN score>=90 THEN 'A' WHEN score>=60 THEN 'pass' ELSE 'fail' END 对 60 给 pass\n**延伸**：IF(cond,a,b)、COALESCE、NULLIF、WHERE 里也可用 CASE","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"58","no":"58","orig_no":"58","type":"(单选题, 1 分)","title":"Hive 的 CREATE TABLE t2 LIKE t1 对 t1 的数据记录做什么?（  ）","options":["A. 把记录复制到 t2","B. 将记录追加到 t2","C. 删除 t1 的记录","D. 创建空表 t2，不复制记录"],"right_answer":"D","explain":"CREATE TABLE LIKE 只复制表结构，不复制数据。\n**记忆点**：LIKE 只抄「结构」不抄「数据」——想要数据得再 INSERT ... SELECT\n**英文**：LIKE 像…一样；structure 结构；clone 克隆\n**例子**：CREATE TABLE t2 LIKE t1; 之后 SELECT COUNT(*) FROM t2 结果为 0\n**延伸**：CREATE TABLE AS SELECT（CTAS，带数据）、INSERT OVERWRITE ... SELECT、SHOW CREATE TABLE","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"59","no":"59","orig_no":"59","type":"(单选题, 1 分)","title":"Spark Shell 中，sc.textFile 成功读取文本文件后返回的是什么?（  ）","options":["A. 单个字符串","B. 每行一个元素的 RDD","C. 文件字节数","D. DataFrame"],"right_answer":"B","explain":"textFile 返回 RDD，每个元素是文件的一行。\n**记忆点**：textFile 读出来的就是 RDD，元素是「一行一个字符串」\n**英文**：RDD 弹性分布式数据集；textFile 文本文件读取方法；element 元素\n**例子**：sc.textFile(\"file:///tmp/a.txt\").count() 返回行数 3\n**延伸**：wholeTextFiles（按文件整体读）、map 拆分、collect 回收到 Driver","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"60","no":"60","orig_no":"60","type":"(单选题, 1 分)","title":"Flink 批处理词频实验中，已给定输入路径但省略输出路径，程序将结果写到哪里?（  ）","options":["A. HDFS 的 /output","B. MySQL 表","C. 控制台","D. 输入文件本身"],"right_answer":"C","explain":"省略输出路径时 Flink 程序默认把结果打印到控制台。\n**记忆点**：没给输出路径就 print 到控制台——示例程序的默认兜底行为\n**英文**：standard output 标准输出（控制台）；print 打印；DataStream/DataSet 的 print()\n**例子**：省略 --output 时终端里直接看到 (red,2)、(blue,2) 的汇总结果\n**延伸**：--output 指定路径走 TextOutputFormat、writeAsText、setParallelism 影响输出文件数","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"61","no":"61","orig_no":"61","type":"(简答题, 1 分)","title":"同一个 Hadoop MapReduce 作业第二次提交时，报错提示输出目录已存在。说明原因，并写出一种保留旧结果的重跑办法。","options":[],"right_answer":"默认文件输出格式要求提交时的目标输出目录尚不存在（3 分）。改用一个不存在的新输出路径，例如 /out2（2 分）。","explain":"输出目录必须事先不存在；重跑时换一个不存在的路径（如 /out2）即可保留旧结果。\n**记忆点**：MapReduce 的输出目录必须「事先不存在」，重跑就换路径（/out2），别删旧结果\n**英文**：output directory 输出目录；commit 提交；FileAlreadyExistsException 目录已存在异常\n**例子**：第一次 -output /out，第二次改 -output /out2，两份结果都留着；想覆盖就先 -rm -r /out\n**延伸**：_SUCCESS 成功标记文件、part-r-00000 结果文件、推测执行、作业重试","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"62","no":"62","orig_no":"62","type":"(简答题, 1 分)","title":"HBase 中已有 student 表和 course 列族。写出将行 95001 的数学成绩设为 86、读取该行，以及查看全表的三条 Shell 命令。","options":[],"right_answer":"（1）put 'student','95001','course:math','86'（2 分） （2）get 'student','95001'（2 分），scan 'student'（1 分）。","explain":"写入用 put 'student','95001','course:math','86'，读取用 get 'student','95001'，全表用 scan 'student'。\n**记忆点**：三条命令一套动作：put 写、get 读一行、scan 看全表\n**英文**：put 写入；get 取单行；scan 扫描全表；column family 列族\n**例子**：put 'student','95001','course:math','86'；get 'student','95001'；scan 'student'\n**延伸**：delete 删单元格、count 行数、describe 表结构、limit 限制 scan 行数","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"63","no":"63","orig_no":"63","type":"(简答题, 1 分)","title":"Spark 的 RDD lines 有三行 Spark is fast、Hadoop、Spark Spark。写出统计包含 Spark 的行数的 Scala 表达式，并给出结果。","options":[],"right_answer":"lines.filter(_.contains(\"Spark\")).count(        )。筛选匹配行（2 分），统计行数（2 分），结果为 2（1 分）。","explain":"表达式为 lines.filter(_.contains(\"Spark\")).count()，前两行含 Spark，结果为 2。\n**记忆点**：先筛后数：filter(_.contains(\"Spark\")).count()；三行里前两行含 Spark，所以是 2\n**英文**：filter 过滤；contains 包含；count 计数——count 是行动操作，触发计算\n**例子**：lines.filter(_.contains(\"Spark\")).count() → 2\n**延伸**：map+reduce、take(1)、collect 后 size、Spark SQL 里 WHERE line LIKE '%Spark%'","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"64","no":"64","orig_no":"64","type":"(简答题, 1 分)","title":"Flink 批处理词频程序中，一行文本由空格分隔，可能有多个单词。说明为什么分词使用 flatMap，以及每个非空单词输出什么。","options":[],"right_answer":"一条输入行可能对应零条、一条或多条输出（3 分）。每个非空单词输出一个 (word, 1)（2 分）。","explain":"flatMap 允许一行拆出零到多个单词，每个非空单词输出一个 (word, 1)。\n**记忆点**：一行可变 0~N 个词，只有 flatMap 能做到；map 只能一对一\n**英文**：flatMap 扁平映射（一对多）；tokenize 分词；empty line 空行\n**例子**：输入 \"Flink Hadoop\" 输出两条；空行输出零条——这就是 flatMap 与 map 的区别\n**延伸**：split 切分、filter(_.nonEmpty) 去空词、map 一对一的场景（如转大写）","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"65","no":"65","orig_no":"65","type":"(简答题, 1 分)","title":"（实验操作）HDFS 已启动，/exam/a/input 为空，/exam/a/out 不存在。当前 Linux 目录下有 a.txt、b.txt 和已配置主类的 WordCount.jar，程序接收输入、输出两个参数。依次写出命令，上传两个文件、列出输入目录、提交作业、查看 part-* 的内容。","options":[],"right_answer":"（1）hdfs dfs -put a.txt b.txt /exam/a/input/（4 分） （2）hdfs dfs -ls /exam/a/input（3 分） （3）hadoop jar WordCount.jar /exam/a/input /exam/a/out（5 分） （4）hdfs dfs -cat '/exam/a/out/part-*'（3 分）","explain":"依次执行：put 两个文件到输入目录、ls 检查、hadoop jar 提交、-cat 查看 part-* 内容。\n**记忆点**：实验题按「上传 → 检查 → 提交 → 看结果」四步写，命令顺序就是得分顺序\n**英文**：put 上传；hadoop jar 提交作业；-cat 查看结果；part-r-* 结果分片\n**例子**：hdfs dfs -put a.txt b.txt /exam/a/input；hadoop jar wc.jar WordCount /exam/a/input /exam/a/out；hdfs dfs -cat /exam/a/out/part-r-*\n**延伸**：-ls 确认上传成功、输出目录须不存在、WordCount 主类名写全","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"66","no":"66","orig_no":"66","type":"(简答题, 1 分)","title":"（实验操作）Hive 当前库有 stu(id,name) 和 course(cid,sid)。stu 为空，待导入的本地文件 /tmp/stu.tsv 与表格式一致，含 (1, Li)、(2, Wang)。course 仅有 (10, 1)。写出导入语句，再查询所有学生的 id、name、cid，保留没有课程的学生。写出结果，行序不限。","options":[],"right_answer":"（1）LOAD DATA LOCAL INPATH '/tmp/stu.tsv' INTO TABLE stu;（5 分） （2）SELECT s.id, s.name, c.cid FROM stu s LEFT OUTER JOIN course c ON s.id = c.sid;（左外连接 3 分，连接条件 2 分，投影列 2 分） （3）(1, Li, 10)、(2, Wang, NULL)（3 分，两行各 1 分，缺失值正确 1 分）。","explain":"LOAD DATA LOCAL INPATH 导入 stu，再用 LEFT OUTER JOIN 保留没有课程的学生。\n**记忆点**：导入用 LOAD DATA LOCAL INPATH（本地文件加 LOCAL）；要「没有课程的学生」用左外连接判空\n**英文**：LOAD DATA 加载数据；LOCAL 本地文件系统；LEFT OUTER JOIN 左外连接；NULL 空值\n**例子**：LOAD DATA LOCAL INPATH '/tmp/stu.tsv' INTO TABLE stu; SELECT s.* FROM stu s LEFT OUTER JOIN course c ON s.id=c.sid WHERE c.sid IS NULL\n**延伸**：INTO TABLE、OVERWRITE 覆盖导入、INSERT ... SELECT、IS NULL 过滤","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"67","no":"67","orig_no":"67","type":"(简答题, 1 分)","title":"按实验 01，伪分布式 HDFS 中 NameNode 和 DataNode 分别负责什么?启动后可用什么命令检查两种 Java 进程是否出现?","options":[],"right_answer":"NameNode 管理命名空间、文件与块的映射等元数据（2 分）。DataNode 存放并读写数据块（2 分）。用 jps 检查（1 分）。","explain":"NameNode 管理命名空间与块映射等元数据，DataNode 存放数据块，用 jps 查看进程。\n**记忆点**：NameNode 管元数据（命名空间 + 块映射），DataNode 存块；查进程一律 jps\n**英文**：NameNode 名称节点；DataNode 数据节点；metadata 元数据；jps Java 进程查看工具\n**例子**：jps 输出 NameNode、DataNode、SecondaryNameNode 即伪分布式启动成功\n**延伸**：SecondaryNameNode、JournalNode（HA）、sbin/start-dfs.sh 启动脚本","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"68","no":"68","orig_no":"68","type":"(简答题, 1 分)","title":"用 HDFS Java API 把已知的两个 HDFS 文件按 a.txt、b.txt 的顺序拼接为一个新文件。说明打开、复制和关闭流的步骤，可写伪代码。","options":[],"right_answer":"用 FileSystem.create 创建一个输出流（1 分）。按顺序用 open 读取两个输入文件（1 分），把字节依次复制到同一输出流（2 分），关闭各输入流和输出流（1 分）。","explain":"用 create 建输出流，按序 open 两个输入文件并复制字节到同一输出流，最后关闭所有流。\n**记忆点**：拼接就是「一个输出流 + 两个输入流」：create 建出，open 逐个读，读完都 close\n**英文**：create 创建（输出流）；open 打开（输入流）；stream 流；IOUtils.copyBytes 复制字节\n**例子**：FSDataOutputStream out = fs.create(new Path(\"/data/ab.txt\")); 依序 open a.txt、b.txt 后 copyBytes 到 out\n**延伸**：append（追加写，HDFS 需开启）、copyFromLocalFile、close 释放租约（lease）","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"69","no":"69","orig_no":"69","type":"(简答题, 1 分)","title":"实验 06 的文件合并去重以完整文本行为比较单位。请说明 Mapper 的输出键应是什么，以及 Reducer 如何保证每种内容只输出一行。","options":[],"right_answer":"Mapper 用完整文本行作键，值可为占位符（2 分）。相同行被分到同一组（1 分），Reducer 每个键只输出一次，不逐值输出（2 分）。","explain":"Mapper 以完整文本行为键；Reducer 对每个键只输出一次，从而去重。\n**记忆点**：去重靠「键＝整行」：键相同必进同一 Reducer，Reducer 每组只吐一行\n**英文**：duplicate 重复；distinct 去重；key 键；Reducer 归约器\n**例子**：Mapper 输出 (整行文本, null)，Reducer 对每个键输出一次 → 每种内容只剩一行\n**延伸**：Spark 的 distinct/groupByKey、Hive 的 DISTINCT、Combiner 也能顺手去重","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"70","no":"70","orig_no":"70","type":"(简答题, 1 分)","title":"（实验操作）HBase Java 客户端已有指向 student 表的 Table table 对象，score 列族已建好。写出关键代码或伪代码，把行键 R1 的 score:math 改为字符串 86，再读取并打印该值。可省略导包及连接管理。","options":[],"right_answer":"（1）Put p = new Put(Bytes.toBytes(\"R1\"));（创建 Put 并指定行键 3 分） （2）byte[        ] cf = Bytes.toBytes(\"score\"), q = Bytes.toBytes(\"math\"); （3）p.addColumn(cf, q, Bytes.toBytes(\"86\"));（列族、限定符和值 3 分） （4）table.put(p);（写入 2 分） （5）Result r = table.get(new Get(Bytes.toBytes(\"R1\")));（按行键读取 3 分） （6）System.out.println(Bytes.toString(r.getValue(cf, q)));（取指定列并打印 4 分）","explain":"new Put 指定行键 R1，addColumn 写入 score:math，table.put 提交，Get 读回后打印。\n**记忆点**：HBase 写一行三步：new Put(行键) → addColumn(列族,列,值) → table.put\n**英文**：Put 写入对象；addColumn 添加列；Get 读取对象；Result 结果\n**例子**：Put p=new Put(Bytes.toBytes(\"R1\")); p.addColumn(Bytes.toBytes(\"score\"),Bytes.toBytes(\"math\"),Bytes.toBytes(\"86\")); table.put(p);\n**延伸**：table.get(new Get(...)) 读回、Bytes.toBytes 类型转换、table.close() 释放","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"71","no":"71","orig_no":"71","type":"(简答题, 1 分)","title":"（实验操作）单机 Flink 集群已启动，当前目录有 wc.jar，主类是 lab.WordCount。本地文件 /tmp/words.txt 有两行 red blue red 和 blue green。程序沿用实验 09 的 --input 参数和 DataSet 二元组，按空格分词。写出提交命令、分组聚合的表达式（设 pairs 为分词后的二元组数据集），并列出三项词频，顺序不限。","options":[],"right_answer":"（1）flink run --class lab.WordCount wc.jar --input file:///tmp/words.txt（子命令与 JAR 2 分，主类 2 分，输入参数与路径 2 分） （2）pairs.groupBy(0).sum(1)（按第 0 个字段分组 3 分，对第 1 个字段求和 3 分） （3）(red, 2)、(blue, 2)、(green, 1)（各 1 分）。","explain":"提交命令为 flink run --class lab.WordCount wc.jar --input file:///tmp/words.txt，聚合用 pairs.groupBy(0).sum(1)，结果为 (red,2)、(blue,2)、(green,1)。\n**记忆点**：Flink 提交三件套：flink run + --class 主类 + jar；聚合 groupBy(0).sum(1)\n**英文**：flink run 提交命令；--class 指定主类；groupBy 分组；sum 求和\n**例子**：flink run --class lab.WordCount wc.jar --input file:///tmp/words.txt → (red,2)(blue,2)(green,1)\n**延伸**：--output 输出到文件、DataSet API（批）、DataStream API（流）、setParallelism","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"72","no":"72","orig_no":"72","type":"(简答题, 1 分)","title":"伪分布式 HDFS 已经初始化并存有实验数据。正常关机后要重新启动 HDFS，应运行哪个脚本?为什么此时不应再次格式化 NameNode?","options":[],"right_answer":"在 Hadoop 安装目录运行 sbin/start-dfs.sh（2 分）。已有命名空间应继续使用，重新格式化会重建元数据，可能导致已有数据无法访问（3 分）。","explain":"启动用 sbin/start-dfs.sh；已有命名空间，重新 format 会重建元数据导致旧数据不可用。\n**记忆点**：启动只跑 start-dfs.sh；只要数据还在就绝不再 format——format 等于把账本烧了重写\n**英文**：format 格式化（初始化 NameNode 元数据）；start-dfs.sh 启动 HDFS 脚本；sbin 服务脚本目录\n**例子**：sbin/start-dfs.sh 启动；重复 hdfs namenode -format 会让旧块变成孤儿数据（clusterID 不匹配）\n**延伸**：start-all.sh（含 YARN）、stop-dfs.sh、dfs.namenode.name.dir、VERSION 文件","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"73","no":"73","orig_no":"73","type":"(简答题, 1 分)","title":"用 HDFS Java API 把 /data/in 目录下所有 .txt 普通文件下载到本地目录 /tmp/lab。用伪代码或文字说明如何列举、筛选和复制，忽略子目录。","options":[],"right_answer":"用 listStatus 列出直接子项（1 分），保留普通文件且文件名以 .txt 结尾的条目（各 1 分），逐个用 copyToLocalFile 或流复制到本地目录（2 分）。","explain":"用 listStatus 列出直接子项，筛普通文件且以 .txt 结尾，再逐个 copyToLocalFile 到本地目录。\n**记忆点**：两步：listStatus 列直接子项挑 .txt，再 copyToLocalFile 逐个拉；子目录要跳过\n**英文**：listStatus 列出目录状态（子项数组）；copyToLocalFile 复制到本地；isDirectory 判断目录\n**例子**：对每个 FileStatus s：if(!s.isDirectory() && s.getPath().getName().endsWith(\".txt\")) fs.copyToLocalFile(s.getPath(), new Path(\"/tmp/lab\"));\n**延伸**：listFiles（递归）、globStatus 通配、getFileStatus、FileSystem.get(conf)","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"74","no":"74","orig_no":"74","type":"(简答题, 1 分)","title":"MongoDB 的 student 集合中，sid: 7 唯一标识一名学生。写出语句，仅把该生嵌套字段 score.English 改为 92，保留其他字段。","options":[],"right_answer":"db.student.updateOne({sid: 7}, {$set: {\"score.English\": 92}})。定位学生（2 分），用 $set（1 分），点路径和新值正确（各 1 分）。","explain":"updateOne({sid:7}, {$set:{\"score.English\":92}}) 只改嵌套字段并保留其他字段。\n**记忆点**：只改嵌套字段用 $set + 点路径 \"score.English\"，其他字段自动保留\n**英文**：$set 设置（部分更新）；nested field 嵌套字段；dot notation 点号路径\n**例子**：db.student.updateOne({sid:7},{$set:{\"score.English\":92}})；写成 {score:{English:92}} 会把整个 score 覆盖掉\n**延伸**：$unset 删字段、$inc 自增、replaceOne（整条替换）、arrayFilters（数组元素）","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"75","no":"75","orig_no":"75","type":"(简答题, 1 分)","title":"实验 06 用 (孩子, 父母) 表示关系。已有 (小林, 小梅) 和 (小梅, 老周)，要得到 (孙辈, 祖辈)。写出两条记录应匹配的字段，并给出结果。","options":[],"right_answer":"第一条的父母字段与第二条的孩子字段匹配（各 2 分），输出 (小林, 老周)（1 分）。","explain":"第一条记录的“父母”与第二条记录的“孩子”匹配，得到 (小林, 老周)。\n**记忆点**：祖孙关系＝「右边当父母」：第一条的父母对上第二条的孩子，就接出祖辈\n**英文**：self-join 自连接；parent 父母；child 孩子；grandparent 祖辈\n**例子**：(小林,小梅) 与 (小梅,老周)：小梅相同 → 输出 (小林,老周)\n**延伸**：自连接写法（同一份数据 join 两次）、传递闭包、迭代 MapReduce、图计算","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"76","no":"76","orig_no":"76","type":"(简答题, 1 分)","title":"（实验操作）在本地模式的 Spark Shell 中，sc 已可用。本地文件 /tmp/a.txt 有三行 aa、bb、aa，/tmp/b.txt 有两行 bb、cc。用 Scala RDD 表达式或伪代码分别读取两文件、合并后按整行去重，并将结果写到尚不存在的本地目录 /tmp/unique。写出三条结果，顺序不限。","options":[],"right_answer":"（1）val a = sc.textFile(\"file:///tmp/a.txt\") （2）val b = sc.textFile(\"file:///tmp/b.txt\")（读入两文件，各 2 分） （3）val unique = a.union(b).distinct(        )（合并 2 分，整体去重 3 分） （4）unique.saveAsTextFile(\"file:///tmp/unique\")（3 分） （5）aa、bb、cc（各 1 分）。","explain":"分别 textFile 读入，union 合并后 distinct 去重，saveAsTextFile 输出；结果为 aa、bb、cc。\n**记忆点**：合并去重四步：读两次 → union → distinct → 写出；结果是三个不同行\n**英文**：union 并集（不去重）；distinct 去重；saveAsTextFile 存成文本目录\n**例子**：textFile(a).union(textFile(b)).distinct().saveAsTextFile(\"file:///tmp/out\") → aa、bb、cc\n**延伸**：intersection 交集、subtract 差集、repartition 重分区、coalesce 减少分区","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"77","no":"77","orig_no":"77","type":"(简答题, 1 分)","title":"（实验操作）Hive 表 scores(name, dept, score) 每人一条记录，数据如下。(Li, CS, 80)、(Wu, CS, 90)、(Zhou, IS, 70)、(He, IS, 60)、(Sun, MA, 100)。按部门查询人数和平均分，只保留人数至少为 2 的部门。写出 HiveQL 和结果，行序不限。","options":[],"right_answer":"（1）SELECT dept, COUNT(*) AS n, AVG(score) AS avg_score FROM scores GROUP BY dept HAVING COUNT(*) >= 2; （2）查询列与聚合正确（5 分），按部门分组（3 分），正确筛选分组（3 分）。 （3）(CS, 2, 85)、(IS, 2, 65)（各 2 分）。","explain":"SELECT dept,COUNT(*),AVG(score) ... GROUP BY dept HAVING COUNT(*)>=2，结果为 (CS,2,85)、(IS,2,65)。\n**记忆点**：分组统计 + 组内筛选：GROUP BY 出结果，HAVING 再按组条件筛（不用 WHERE）\n**英文**：GROUP BY 分组；HAVING 组级过滤；COUNT 计数；AVG 平均\n**例子**：SELECT dept,COUNT(*) n,AVG(score) FROM scores GROUP BY dept HAVING COUNT(*)>=2 → (CS,2,85)(IS,2,65)\n**延伸**：WHERE 行级过滤先执行、ORDER BY 排序、ROUND 保留小数、COUNT(DISTINCT)","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"},{"number":"78","no":"78","orig_no":"78","type":"(简答题, 1 分)","title":"MongoDB 中已有 student 集合，字段为 name、score。写出查询 name 为 Li 的文档、只显示 score 且隐藏 ____id 的语句。","options":[],"right_answer":"(1) db.student.find({name: \"Li\"}, {score: 1, _id: 0})。集合名正确（1 分），查询条件（2 分），包含 score、排除 _id（各 1 分）。","explain":"find({name:\"Li\"},{score:1,_id:0}) 只显示 score 并隐藏 _id。\n**记忆点**：只显示某字段就写「字段:1」；要藏 _id 必须显式写 _id:0（默认总是带）\n**英文**：projection 投影（指定返回字段）；_id 默认主键；find 查询\n**例子**：db.student.find({name:\"Li\"},{score:1,_id:0}) 只回 score\n**延伸**：findOne 单条、$gt/$lt 比较运算符、sort/limit/skip、索引 createIndex","imgs":[],"math":false,"src":"大数据原理实验原理题库（question_bank.json）"}];
+
+// ========== 工具 ==========
+const TYPE_RE = /^[（(]([^,，]+)/;
+function qtype(q){ const m = TYPE_RE.exec(q.type || ''); return m ? m[1].trim() : String(q.type || '').trim(); }
+function scoreOf(q){ const m = /,\s*([\d.]+)\s*分/.exec(q.type || ''); return m ? parseFloat(m[1]) : 1; }
+function esc(v){ return String(v==null?'':v).replace(/[&<>"']/g, c=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function optBody(o){ return String(o).replace(/^\s*[A-Z][.．、]\s*/, '').replace(/^\s+/, ''); }
+// 解析是 markdown 写的，做个轻量渲染（先转义，再换标记）
+// 填空题答案常写成「(1)\nxxx;(2)\nyyy」，显示时排成一行
+// ========== 选择题选项乱序 ==========
+// 内部作答记录一律存原卷字母，只在展示层映射；解析里的选项字母引用同步换算。
+const SHUF_PREF_KEY = "opt_shuffle_v2";
+let OPT_SHUFFLE = true;
+try { OPT_SHUFFLE = localStorage.getItem(SHUF_PREF_KEY) !== "0"; } catch(e){}
+const OPT_PERM = new Map();
+// 题面本身拿 A/B/C/D 当对象名（CDMA 站点、主机 A/主机 B、A 班/B 班）的题：
+// 这些题的选项与解析里字母天然有歧义，不参与乱序、解析也不换算。
+const OPT_LOCK_RES = [
+  /站点A、B、C通过CDMA共享链路/,
+  /主机 A 的 IP 地址为 192\.168\.1\.1/,
+  /若 A 的 ARP 缓存中没有 B 的映射/,
+  /主机 A 向主机 B 连续发送两个 TCP 报文段/,
+  /ARP 协议的作用是/,
+  /B的成绩更为优秀/
+];
+const OPT_LOCK_CACHE = new Map();
+function optLocked(q){
+  const k = String(q.number) + "|" + (q.options || []).join("|");
+  let v = OPT_LOCK_CACHE.get(k);
+  if (v === undefined){
+    const sig = k + "|" + String(q.title || "");
+    v = OPT_LOCK_RES.some(re => re.test(sig));
+    OPT_LOCK_CACHE.set(k, v);
+  }
+  return v;
+}
+function isChoiceQ(q){ const t = qtype(q); return (t === "单选题" || t === "多选题") && !optLocked(q); }
+function optPerm(q){
+  const n = ((q && q.options) || []).length;
+  if (n < 2) return null;
+  const key = String(q.number) + "|" + q.options.join("\u0001");
+  let p = OPT_PERM.get(key);
+  if (!p){
+    const id = Array.from({length:n}, (_, i) => i);
+    let tries = 0;
+    do {
+      p = id.slice();
+      for (let i = n - 1; i > 0; i--){
+        const j = Math.floor(Math.random() * (i + 1));
+        [p[i], p[j]] = [p[j], p[i]];
+      }
+      tries++;
+    } while (tries < 20 && p.every((x, i) => x === i));
+    OPT_PERM.set(key, p);
+  }
+  return p;
+}
+function optRows(q){
+  const opts = (q && q.options) || [];
+  const perm = (isChoiceQ(q) && OPT_SHUFFLE) ? optPerm(q) : null;
+  const order = perm || opts.map((_, i) => i);
+  return order.map((oi, k) => {
+    const o = opts[oi];
+    return { L: String.fromCharCode(65 + k), orig: optLetter(o), body: optBody(o) };
+  });
+}
+function origToShow(q){
+  if (!(isChoiceQ(q) && OPT_SHUFFLE)) return null;
+  const m = {};
+  optRows(q).forEach(r => { if (r.orig) m[r.orig] = r.L; });
+  return Object.keys(m).length ? m : null;
+}
+function showMine(q, v){
+  const s = Array.isArray(v) ? v.join("") : (v || "");
+  if (!isChoiceQ(q) || !OPT_SHUFFLE) return s;
+  const m = origToShow(q);
+  return m ? String(s).split("").map(c => m[c] || c).join("") : s;
+}
+function shownAnswer(q){
+  if (!isChoiceQ(q) || !OPT_SHUFFLE) return prettyAnswer(q);
+  const m = origToShow(q);
+  if (!m) return prettyAnswer(q);
+  const a = String(q.right_answer || "").trim().replace(/\s+/g, "").toUpperCase();
+  return a.split("").map(c => m[c] || c).join("");
+}
+// 答案册的答案行：简答题保留原换行，其余走 shownAnswer（判断题仍是「A. 对」）
+function bookAnsShown(q){
+  const t = qtype(q);
+  if (t === "简答题" || t === "综合论述题") return String(q.right_answer || "").trim();
+  return shownAnswer(q);
+}
+// 解析中 A—D 非选项含义的题（整题跳过换算）：Gram 矩阵通道数 C、YOLO 框数 B、
+// SVM 惩罚参数 C、MDP 动作 A、约束法事件 A/B、HMM 参数 A/B 等
+const OPT_PLAIN_RE = /^(?:Gram 矩阵为|YOLO 输出 7×7|SVM 性能取决于|C 权衡分类|MDP 由状态|基于约束的方法通过|HMM 三个基本问题是)/;
+const OPT_KEEP_RES = [
+  /\[\[[^\]]+\]\]/g,                       // 公式占位 / data URI
+  /```[\s\S]*?```/g,                       // 代码块
+  /`[^`\n]*`/g,                            // 行内代码
+  /「A, B, C, D, （A）」/g,                 // 389 题源卷原件说明
+  /'[A-D]'/g,                              // SQL 字面量 'A'
+  /\d+(?:\.\d+)?\s*B(?![A-Za-z])/g,        // 字节单位 58 B、500B
+  /C\+\+/g,
+  /C#/g,
+  /(?<![A-Za-z0-9_])[A-D]\s*类(?:地址|首位|前)/g,  // A 类地址 / B 类前 2 位
+  /（A\s*记录）/g,                          // DNS A 记录
+  /(?<![A-Za-z0-9_])[A-D]\s*库/g,           // A 库 / B 库（数据源）
+  /(?<![A-Za-z0-9_])C\s*库/g,               // C 库（C 语言库）
+  /(?<![A-Za-z0-9_])[A-D]\s*扩展/g,         // 基于 C 扩展（C 语言）
+  /血型\s*[A-D]\/[A-D]\/O/g,
+  /模糊\s*C\s*均值/g,
+  /C\s*\(\s*(?:\d+|[nNkK])\s*,/g,          // 组合数 C(4,3)、C(n,3)
+  /C\s*×/g,                                // C×C
+  /B\s*个框/g,
+  /C\s*指/g,
+  /比\s*C\s*(?:慢|快)/g,                      // 数据采集 #62「比 C 慢一个量级」（C 语言）
+  /(?<![A-Za-z0-9_])C\s*语言/g,               // C 语言（不是选项 C）
+  /proximity\s*\(Ci,\s*C\)/g,
+  /C\s*的邻近/g,
+  /A\s*→\s*B/g,                            // 关联规则 lift=A→B
+  /买\s*[A-D](?![A-Za-z])/g,
+  /[A-D]\s*的支持度/g,
+  /(?<![A-Za-z0-9_])C\s*=/g,               // 奈氏准则 C = 2W·log2(V)
+  /[A-D]\s*→\s*R\d/g,
+  /R\d\s*→\s*[A-D](?![A-Za-z])/g,
+  /A\s*与\s*B\s*是否独立/g,
+  /\(\s*S,\s*A,\s*P,\s*R,\s*γ\s*\)/g,
+  /A\s*动作/g,
+  /A、B、π/g
+];
+function remapExplain(q, text){
+  let t = String(text == null ? "" : text);
+  if (!(isChoiceQ(q) && OPT_SHUFFLE)) return t;
+  if (OPT_PLAIN_RE.test(t)) return t;
+  const m = origToShow(q);
+  if (!m) return t;
+  const keep = [];
+  const tok = s => { keep.push(s); return "\u0000" + (keep.length - 1) + "\u0001"; };
+  for (const re of OPT_KEEP_RES) t = t.replace(re, tok);
+  // 连续字母答案（如「答案 ABCE」）：仅当每个字母都是该题原卷选项字母时才整体换算，
+  // 避免误改 CSMA/CD、EM 等含字母的缩写（其中有不属于映射的字母就不动）
+  t = t.replace(/((?:正确答案|答案|选)\s*[：:]?\s*)([A-F]{2,8})(?![A-Za-z0-9_])/g, (all, pre, run) => {
+    const cs = run.split("");
+    return cs.every(c => m[c]) ? pre + cs.map(c => m[c]).join("") : all;
+  });
+  t = t.replace(/(?<![A-Za-z0-9_])[A-F](?![A-Za-z0-9_])/g, c => m[c] || c);
+  return t.replace(/\u0000(\d+)\u0001/g, (_, i) => keep[+i]);
+}
+(function initOptShuffle(){
+  const el = document.getElementById("shuffleOpt");
+  if (!el) return;
+  el.checked = OPT_SHUFFLE;
+  el.addEventListener("change", ()=>{
+    OPT_SHUFFLE = el.checked;
+    try { localStorage.setItem(SHUF_PREF_KEY, OPT_SHUFFLE ? "1" : "0"); } catch(e){}
+    location.reload();
+  });
+})();
+
+function prettyAnswer(q){
+  const a = String(q.right_answer || '').trim();
+  if (!a) return '';
+  if (qtype(q) === '判断题' && /^[AB]$/.test(a)){
+    const o = (q.options || []).find(x => optLetter(x) === a);
+    if (o) return a + '. ' + optBody(o).trim();
+  }
+  if (/[（(]\s*\d+\s*[)）]/.test(a)){
+    const seg = a.split(/[（(]\s*(\d+)\s*[)）]/);
+    const out = [];
+    for (let i = 1; i < seg.length; i += 2){
+      const v = (seg[i+1] || '').trim().replace(/\s*\n+\s*/g, '；').replace(/[;；]+$/, '');
+      if (v) out.push('（' + seg[i] + '）' + v);
+    }
+    if (out.length) return out.join('　');
+  }
+  return a;
+}
+
+function md(t){
+  let h = esc(t == null ? '' : t);
+  h = h.replace(/```[a-zA-Z]*\n([\s\S]*?)```/g, function(m, x){
+    return '<pre class="mdc">' + x.replace(/\n+$/, '') + '</pre>';
+  });
+  h = h.replace(/(^[ \t]*\|.*\|[ \t]*\n[ \t]*\|[ \t]*:?-{2,}:?[ \t]*(\|[ \t]*:?-{2,}:?[ \t]*)*\|[ \t]*\n(?:[ \t]*\|.*\|[ \t]*(?:\n|$))+)/gm, mdTable);
+  h = h.replace(/\[\[img:([^\]]+)\]\]/g, '<img class="qimg" src="$1" alt="解析配图">');
+  // 公式：构建时已把 \\( ... \\) 换成 [[img:svg]] 或 [[gm:α]]，
+  // 图片带 eq 类（深色主题靠 CSS 反色），单字符走斜体文本
+  h = h.replace(/\[\[gm:([^\]]+)\]\]/g, '<i class="gm">$1</i>');
+  h = h.replace(/\[\[eqimg:([^\]]+)\]\]/g, '<img class="eq" alt="" src="$1">');
+  h = h.replace(/\[\[tex:([^\]]+)\]\]/g, '<code class="tex">$1</code>');
+  h = h.replace(/^#{1,4}\s*(.+)$/gm, '<b>$1</b>');
+  h = h.replace(/\*\*(英文|例子|辨析|延伸|记忆点)\*\*/g, '<span class="xtag">$1</span>');
+  h = h.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  h = h.replace(/`([^`]+)`/g, '<code>$1</code>');
+  return h;
+}
+function mdTable(m){
+  const rows = m.replace(/\n+$/, '').split('\n').map(function(r){
+    return r.replace(/^\s*\|/, '').replace(/\|\s*$/, '').split('|').map(function(c){ return c.trim(); });
+  });
+  const head = rows[0], body = rows.slice(2);
+  let s = '<table class="mdt"><thead><tr>' + head.map(function(c){ return '<th>' + c + '</th>'; }).join('') + '</tr></thead><tbody>';
+  s += body.map(function(r){ return '<tr>' + r.map(function(c){ return '<td>' + c + '</td>'; }).join('') + '</tr>'; }).join('');
+  return s + '</tbody></table>';
+}
+function optLetter(o){ const m = /^\s*([A-Z])[.．、]/.exec(String(o)); return m ? m[1] : ''; }
+function normAnswer(q){
+  const t = qtype(q), a = String(q.right_answer||'').trim();
+  if (t === '判断题') return a === '对' ? 'A' : (a === '错' ? 'B' : a);
+  return a.replace(/\s+/g, '').toUpperCase();
+}
+function normText(v){
+  let t = String(v||'').replace(/\s+/g, '');
+  t = t.replace(/（/g,'(').replace(/）/g,')');
+  t = t.replace(/，|、/g,',').replace(/；/g,';').replace(/：/g,':');
+  return t.toLowerCase();
+}
+
+// ========== 全题与全题答案 ==========
+const BOOK_SEC = ["单选题", "多选题", "判断题", "填空题", "计算题", "简答题", "综合论述题"];
+const BOOK_CN = ["一", "二", "三", "四", "五", "六", "七", "八"];
+function bookAns(q){
+  // 简答题答案本身是分点长文，prettyAnswer 会把它压成一整段（点号用全角空格接续），
+  // 在答案册里这样不好读；简答题保留原换行，其余题型仍走紧凑格式
+  if (qtype(q) === "简答题" || qtype(q) === "综合论述题") return String(q.right_answer || "").trim();
+  return prettyAnswer(q);
+}
+function bookItemHTML(q){
+  const t = qtype(q), key = normAnswer(q);
+  const opts = optRows(q).map(r=>{
+    const ok = r.orig && key && String(key).indexOf(r.orig) >= 0;
+    return `<div class="ab-opt${ok?" ok":""}">${r.orig?`<b>${esc(r.L)}.</b> `:""}${md(r.body)}</div>`;
+  }).join("");
+  const ex = String(q.explain||"").trim();
+  return `<div class="ab-item" id="ab-${esc(q.number)}">
+  <div class="ab-head"><span class="ab-no">题 ${esc(q.number)}</span><span class="badge">${esc(t)}</span>${q.chapter?`<span class="orig">${esc(q.chapter)}</span>`:""}${ex?`<button class="ab-exp-btn" type="button">解析</button>`:""}</div>
+  <div class="ab-q">${md(q.title)}</div>
+  ${(q.imgs||[]).map(s=>`<img class="qimg" src="${s}" alt="题目配图">`).join("")}${q.math?`<div class="mathwarn">⚠ 本题原文含 Word 公式，符号可能显示不全</div>`:""}
+  ${opts?`<div class="ab-opts">${opts}</div>`:""}
+  <div class="ab-ans"><b>答案</b>　${md(bookAnsShown(q))||"（题库未给答案）"}</div>
+  ${(q.ans_imgs||[]).map(s=>`<img class="qimg ai" src="${s}" alt="答案配图">`).join("")}
+  ${ex?`<div class="ab-explain" hidden>${md(remapExplain(q, ex))}</div>`:""}
+</div>`;
+}
+function renderBook(){
+  const wrap = document.getElementById("bookWrap"); if (!wrap) return;
+  const kwEl = document.getElementById("bookSearch"), tyEl = document.getElementById("bookType");
+  const kw = normText(kwEl ? kwEl.value : "");
+  const isNo = /^\d+$/.test(kw);
+  const ty = tyEl ? tyEl.value : "all";
+  const src = (typeof bank !== "undefined" && bank) ? bank : [];
+  const hit = src.filter(q=>{
+    if (ty !== "all" && qtype(q) !== ty) return false;
+    if (!kw) return true;
+    if (isNo && String(q.number) === kw) return true;
+    const blob = normText([q.title, (q.options||[]).join(" "), q.right_answer, q.explain].join(" "));
+    return blob.indexOf(kw) >= 0;
+  });
+  const groups = [];
+  // 分节顺序：默认跟随题库里题型首次出现的顺序（题号连续、读起来顺）；
+  // BOOK_SEC_FIRST 打开时（多门课合成一册）强制按标准题序，避免甲课没有的题型把乙课的节挤乱
+  const order = [];
+  if (typeof BOOK_SEC_FIRST !== "undefined" && BOOK_SEC_FIRST) BOOK_SEC.forEach(t=>order.push(t));
+  src.forEach(q=>{ const t = qtype(q); if (order.indexOf(t) < 0) order.push(t); });
+  BOOK_SEC.forEach(t=>{ if (order.indexOf(t) < 0) order.push(t); });
+  order.forEach(t=>{ const arr = hit.filter(q=>qtype(q)===t); if (arr.length) groups.push([t, arr]); });
+  const statEl = document.getElementById("bookStat");
+  if (statEl) statEl.textContent = `共 ${src.length} 题` +
+    (hit.length === src.length ? "" : ` · 筛出 ${hit.length} 题`);
+  if (!hit.length){ wrap.innerHTML = '<p class="ab-empty">没有匹配的题目，换个关键词或切回「全部题型」。</p>'; return; }
+  wrap.innerHTML = groups.map(([t, arr], i)=>
+    `<div class="ab-sec">${BOOK_CN[i]||""}、${esc(t)}<span class="ab-count">${arr.length} 题 · 点击折叠</span></div>
+<div class="ab-jump">${arr.map(q=>`<span data-goto="${esc(q.number)}">${esc(q.number)}</span>`).join("")}</div>
+<div class="ab-body">${arr.map(q=>bookItemHTML(q)).join("")}</div>`
+  ).join("");
+  bookBind(wrap);
+  const raw = kwEl ? kwEl.value.trim().toLowerCase() : "";
+  bookHighlight(wrap, raw);
+  if (wrap.classList.contains("masked"))
+    wrap.querySelectorAll(".ab-item.revealed").forEach(x=>x.classList.remove("revealed"));
+}
+function bookBind(wrap){
+  wrap.querySelectorAll(".ab-sec").forEach(h=>{
+    h.onclick = ()=>{
+      const jump = h.nextElementSibling, body = jump.nextElementSibling;
+      const folded = body.style.display === "none";
+      body.style.display = folded ? "" : "none";
+      jump.style.display = folded ? "" : "none";
+      h.classList.toggle("folded", !folded);
+    };
+  });
+  wrap.querySelectorAll("[data-goto]").forEach(el=>{
+    el.onclick = (e)=>{
+      e.stopPropagation();
+      const it = document.getElementById("ab-" + el.dataset.goto);
+      if (it) it.scrollIntoView({block:"center", behavior:"smooth"});
+    };
+  });
+  wrap.querySelectorAll(".ab-exp-btn").forEach(btn=>{
+    btn.onclick = (e)=>{
+      e.stopPropagation();
+      const it = btn.closest(".ab-item"), ex = it.querySelector(".ab-explain");
+      if (!ex) return;
+      ex.hidden = !ex.hidden;
+      btn.textContent = ex.hidden ? "解析" : "收起";
+      btn.classList.toggle("on", !ex.hidden);
+    };
+  });
+  wrap.querySelectorAll(".ab-item").forEach(it=>{
+    it.onclick = (e)=>{
+      if (!wrap.classList.contains("masked")) return;
+      if (e.target.closest("button, a, .ab-jump")) return;
+      it.classList.toggle("revealed");
+    };
+  });
+}
+// 搜索命中词标黄：只在文本节点上替换，不碰已生成的标签（题干里的表格、代码块不受影响）
+function bookHighlight(root, kw){
+  if (!kw || kw.length < 2 || /^\d+$/.test(kw)) return;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode(n){
+      if (!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+      if (n.parentElement && n.parentElement.closest("button, .ab-sec, .ab-jump")) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(n=>{
+    const v = n.nodeValue, low = v.toLowerCase();
+    if (low.indexOf(kw) < 0) return;
+    let i = low.indexOf(kw), last = 0;
+    const holder = document.createElement("span");
+    while (i >= 0){
+      holder.appendChild(document.createTextNode(v.slice(last, i)));
+      const m = document.createElement("mark");
+      m.textContent = v.slice(i, i + kw.length);
+      holder.appendChild(m);
+      last = i + kw.length;
+      i = low.indexOf(kw, last);
+    }
+    holder.appendChild(document.createTextNode(v.slice(last)));
+    n.replaceWith(...holder.childNodes);
+  });
+}
+function bookSetExp(open){
+  document.querySelectorAll("#bookWrap .ab-item").forEach(it=>{
+    const ex = it.querySelector(".ab-explain"), btn = it.querySelector(".ab-exp-btn");
+    if (!ex) return;
+    ex.hidden = !open;
+    if (btn){ btn.textContent = open ? "收起" : "解析"; btn.classList.toggle("on", open); }
+  });
+}
+function bookSetMask(on){
+  const wrap = document.getElementById("bookWrap");
+  wrap.classList.toggle("masked", on);
+  if (on) wrap.querySelectorAll(".ab-item.revealed").forEach(x=>x.classList.remove("revealed"));
+  const mk = document.getElementById("bookMask");
+  if (mk) mk.checked = on;
+}
+(function initBook(){
+  const sel = document.getElementById("bookType"); if (!sel) return;
+  const cnt = {};
+  (bank||[]).forEach(q=>{ const t = qtype(q); cnt[t] = (cnt[t]||0) + 1; });
+  BOOK_SEC.forEach(t=>{
+    if (!cnt[t]) return;
+    const o = document.createElement("option");
+    o.value = t; o.textContent = t + "（" + cnt[t] + "）";
+    sel.appendChild(o);
+  });
+  const inp = document.getElementById("bookSearch");
+  if (inp){
+    // 每次按键都全量重建最多 550 张卡太浪费：120ms 防抖，回车立即生效，Esc 清空
+    let timer = 0;
+    inp.oninput = ()=>{ clearTimeout(timer); timer = setTimeout(renderBook, 120); };
+    inp.addEventListener("keydown", e=>{
+      if (e.key === "Enter"){ clearTimeout(timer); renderBook(); }
+      else if (e.key === "Escape" && inp.value){ e.stopPropagation(); inp.value = ""; clearTimeout(timer); renderBook(); }
+    });
+  }
+  sel.onchange = renderBook;
+  const eb = document.getElementById("bookExpandBtn");
+  if (eb) eb.onclick = ()=>bookSetExp(true);
+  const fb = document.getElementById("bookFoldBtn");
+  if (fb) fb.onclick = ()=>bookSetExp(false);
+  const mk = document.getElementById("bookMask");
+  if (mk) mk.onchange = ()=>bookSetMask(mk.checked);
+  const pb = document.getElementById("bookPrintBtn");
+  if (pb) pb.onclick = ()=>{
+    if (!OPT_SHUFFLE){ window.print(); return; }
+    OPT_SHUFFLE = false; renderBook(); window.print(); OPT_SHUFFLE = true; renderBook();
+  };
+  const tb = document.getElementById("bookTopBtn");
+  if (tb){
+    const syncTop = ()=>{
+      const on = document.getElementById("panel-book").classList.contains("active") && window.scrollY > 400;
+      tb.style.display = on ? "block" : "none";
+    };
+    window.addEventListener("scroll", syncTop, {passive:true});
+    document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click", ()=>setTimeout(syncTop, 20)));
+    tb.onclick = ()=>{ window.scrollTo({top:0, behavior:"smooth"}); };
+    syncTop();
+  }
+  renderBook();
+})();
+
+// ========== 明暗主题 ==========
+(function initTheme(){
+  const KEY = "theme_v1", btn = document.getElementById("themeBtn");
+  const set = t=>{
+    document.documentElement.dataset.theme = t;
+    try{ localStorage.setItem(KEY, t); }catch(e){}
+    if (btn) btn.textContent = t === "light" ? "🌙 暗色" : "☀ 浅色";
+  };
+  let cur = "dark";
+  try{ cur = localStorage.getItem(KEY) || "dark"; }catch(e){}
+  set(cur);
+  if (btn) btn.onclick = ()=>set(document.documentElement.dataset.theme === "light" ? "dark" : "light");
+})();
+
+// ========== 标签页 ==========
+const TAB_KEY = "soilscope_tab_v1_6ce63b64";
+const tabBtns = document.querySelectorAll(".tab");
+const panels = document.querySelectorAll(".panel");
+function switchTab(name, keep){
+  tabBtns.forEach(b=>b.classList.toggle("active", b.dataset.tab===name));
+  panels.forEach(p=>p.classList.remove("active"));
+  document.getElementById("panel-"+name).classList.add("active");
+  if (!keep){ try{ localStorage.setItem(TAB_KEY, name); }catch(e){} }
+}
+function restoreTab(){
+  let t = "";
+  try{ t = localStorage.getItem(TAB_KEY) || ""; }catch(e){}
+  if (!t) return;
+  if (document.querySelector('.tab[data-tab="' + t + '"]')) switchTab(t, true);
+}
+tabBtns.forEach(btn=>{ btn.onclick = ()=>switchTab(btn.dataset.tab); });
+document.getElementById("bankInfo").innerText = `✅ 大数据原理实验原理题库 载入成功，共 ${bank.length} 题`;
+
+// ========== 卡片（查询 / 顺序刷题共用，显示答案） ==========
+function hasWrong(num){ return Object.prototype.hasOwnProperty.call(wrongBook || {}, String(num)); }
+function renderCard(item, showAnswer){
+  const t = qtype(item);
+  let optHtml = "";
+  if (item.options && item.options.length){
+    optHtml = optRows(item).map(r=>`<div class="opt"><b>${esc(r.L)}.</b> ${md(r.body)}</div>`).join("");
+  }
+  return `<div class="card">
+    <div class="q-num">${esc(item.number)} · ${esc(t)} ${item.chapter?`<span class="orig">${esc(item.chapter)}</span>`:""} ${hasWrong(item.number)?"<span class='badge manual'>⚠ 错题</span>":""}</div>
+    <div class="q-title">${md(item.title)}</div>${(item.imgs||[]).map(s=>`<img class="qimg" src="${s}" alt="题目配图">`).join("")}${item.math?`<div class="mathwarn">⚠ 本题原文含 Word 公式，符号可能显示不全</div>`:""}
+    ${optHtml}
+    ${showAnswer ? `<div class="ans">✅ 标准答案：${esc(shownAnswer(item))||"（无）"}</div>
+      <div class="explain">📖 解析：
+${md(remapExplain(item, item.explain||"暂无解析"))}</div>` : ""}
+  </div>`;
+}
+
+// ========== 顺序刷题 ==========
+const PRACTICE_KEY = "soilscope_practice_v1_6ce63b64";
+let practiceIdx = 0, practiceShow = false;
+const practiceInfo=document.getElementById("practiceInfo"), practiceCard=document.getElementById("practiceCard");
+function savePracticePos(){
+  try{ localStorage.setItem(PRACTICE_KEY, String((bank[practiceIdx] || {}).number || "")); }catch(e){}
+}
+function restorePracticePos(){
+  let num = "";
+  try{ num = localStorage.getItem(PRACTICE_KEY) || ""; }catch(e){}
+  if (!num || !bank.length) return;
+  const i = bank.findIndex(q=>String(q.number) === num);
+  practiceIdx = i >= 0 ? i : 0;
+}
+function goPractice(idx){
+  if (!bank.length) return;
+  practiceIdx = Math.max(0, Math.min(bank.length - 1, idx));
+  practiceShow = false;
+  renderPractice();
+}
+function renderPractice(){
+  const it = bank[practiceIdx]; if (!it) return;
+  practiceInfo.innerText = `第 ${practiceIdx+1} / ${bank.length} 题 · 题号 ${it.number}`;
+  const tb = document.getElementById("toggleAnsBtn");
+  if (tb){
+    tb.textContent = practiceShow ? "隐藏答案 & 解析" : "显示答案 & 解析";
+    tb.setAttribute("aria-pressed", practiceShow ? "true" : "false");
+  }
+  const mb = document.getElementById("markWrongBtn");
+  if (mb){
+    const w = hasWrong(it.number);
+    mb.textContent = w ? "取消错题标记" : "标记错题";
+    mb.classList.toggle("on", w);
+    mb.setAttribute("aria-pressed", w ? "true" : "false");
+  }
+  practiceCard.innerHTML = renderCard(it, practiceShow);
+  savePracticePos();
+}
+document.getElementById("prevBtn").onclick=()=>{ goPractice(practiceIdx-1); };
+document.getElementById("nextBtn").onclick=()=>{ goPractice(practiceIdx+1); };
+document.getElementById("toggleAnsBtn").onclick=()=>{ practiceShow=!practiceShow; renderPractice(); };
+document.getElementById("markWrongBtn").onclick=()=>{
+  const it = bank[practiceIdx]; if (!it) return;
+  if (hasWrong(it.number)) removeWrong(it.number); else addWrong(it, "");
+  renderPractice();
+};
+const catalogModal=document.getElementById("catalogModal"), catalogBody=document.getElementById("catalogBody");
+document.getElementById("openCatalogBtn").onclick=()=>{
+  catalogBody.innerHTML = bank.map((it,idx)=>
+    `<span class="item-link${hasWrong(it.number)?" wrong":""}" data-idx="${idx}">${esc(it.number)}</span>`).join("");
+  catalogBody.querySelectorAll(".item-link").forEach(el=>{
+    el.onclick=()=>{ goPractice(Number(el.dataset.idx)); catalogModal.style.display="none"; };
+  });
+  catalogModal.style.display="flex";
+};
+document.getElementById("closeCatalogBtn").onclick=()=>{ catalogModal.style.display="none"; };
+catalogModal.addEventListener("click", e=>{ if (e.target === catalogModal) catalogModal.style.display = "none"; });
+document.getElementById("jumpBtn").onclick=()=>{
+  const raw=document.getElementById("jumpInput").value.trim();
+  if(!raw) return;
+  let idx = bank.findIndex(x=>String(x.number)===raw);
+  if(idx===-1){ const n=parseInt(raw,10); if(n>=1&&n<=bank.length) idx=n-1; }
+  if(idx>=0){ goPractice(idx); document.getElementById("jumpInput").blur(); }
+  else alert("找不到该题目");
+};
+document.getElementById("jumpInput").addEventListener("keydown", e=>{ if(e.key==="Enter") document.getElementById("jumpBtn").click(); });
+
+// 键盘快捷键：← → 切题、S 答案、W 错题、/ 聚焦搜索、Esc 关目录
+document.addEventListener("keydown", e=>{
+  if (e.key === "Escape" && catalogModal.style.display === "flex"){ catalogModal.style.display = "none"; return; }
+  const tag = (e.target && e.target.tagName) || "";
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag) || e.ctrlKey || e.metaKey || e.altKey) return;
+  const active = document.querySelector(".tab.active");
+  const tab = active ? active.dataset.tab : "";
+  if (e.key === "/"){
+    const box = tab === "practice" ? document.getElementById("jumpInput")
+              : (tab === "book" ? document.getElementById("bookSearch") : document.getElementById("jumpInput"));
+    if (box){ e.preventDefault(); box.focus(); if (box.select) box.select(); }
+    return;
+  }
+  if (tab !== "practice") return;
+  if (e.key === "ArrowLeft"){ e.preventDefault(); goPractice(practiceIdx-1); }
+  else if (e.key === "ArrowRight"){ e.preventDefault(); goPractice(practiceIdx+1); }
+  else if (e.key === "s" || e.key === "S"){ e.preventDefault(); practiceShow = !practiceShow; renderPractice(); }
+  else if (e.key === "w" || e.key === "W"){ e.preventDefault(); document.getElementById("markWrongBtn").click(); }
+});
+
+// ========== 全卷作答 ==========
+const STORE_KEY = "soilscope_paper_answers_v2_6ce63b64";
+let paperAns = {};
+try { paperAns = JSON.parse(localStorage.getItem(STORE_KEY)||"{}") || {}; } catch(e){ paperAns = {}; }
+let paperSubmitted = false;
+let paperStatus = {};       // idx -> right | wrong | manual | blank
+
+const paperWrap = document.getElementById("paperWrap");
+const paperStat = document.getElementById("paperStat");
+const paperNav  = document.getElementById("paperNav");
+
+function isObjective(q){ const t=qtype(q); return t==='单选题'||t==='多选题'||t==='判断题'; }
+
+function buildPaper(){
+  const parts = [];
+  bank.forEach((q, idx)=>{
+    const t = qtype(q);
+    const num = q.number;
+    const v = paperAns[num];
+    let body = "";
+    if (q.options && q.options.length){
+      const inputType = (t === '多选题') ? 'checkbox' : 'radio';
+      body = optRows(q).map(r=>{
+        const picked = Array.isArray(v) ? v.includes(r.orig) : (v === r.orig);
+        return `<label class="opt-line${picked?" picked":""}">
+          <input type="${inputType}" name="q${idx}" value="${esc(r.orig)}" data-idx="${idx}" data-num="${esc(num)}" ${picked?"checked":""}>
+          <b>${esc(r.L)}.</b> ${md(r.body)}</label>`;
+      }).join("");
+    } else {
+      const isShort = (t === '简答题' || t === '计算题' || t === '综合论述题');
+      const val = Array.isArray(v) ? v.join('') : (v || '');
+      body = `<textarea class="${isShort?'short-input':'blank-input'}" data-idx="${idx}" data-num="${esc(num)}"
+        placeholder="${isShort?'在此作答':'填写答案，多个空用分号隔开'}">${esc(val)}</textarea>`;
+    }
+    parts.push(`<div class="card q-card" id="pq-${idx}" data-idx="${idx}">
+      <div class="q-num"><span>${esc(num)}</span><span class="badge">${esc(t)}</span>${q.chapter?`<span class="orig">${esc(q.chapter)}</span>`:""}
+        <span class="badge js-badge" data-idx="${idx}"></span></div>
+      <div class="q-title">${md(q.title)}</div>${(q.imgs||[]).map(s=>`<img class="qimg" src="${s}" alt="题目配图">`).join("")}${q.math?`<div class="mathwarn">⚠ 本题原文含 Word 公式，符号可能显示不全</div>`:""}
+      <div class="opts">${body}</div>
+      <div class="after hidden" data-idx="${idx}"></div>
+    </div>`);
+  });
+  paperWrap.innerHTML = parts.join("");
+}
+
+function buildNav(){
+  paperNav.innerHTML = bank.map((q,idx)=>
+    `<span data-idx="${idx}">${esc(q.number)}</span>`).join("");
+  paperNav.querySelectorAll("span").forEach(el=>{
+    el.onclick=()=>{
+      if (paperSubmitted) applyFilter("all", true);   // 被筛掉时先放开
+      const target=document.getElementById("pq-"+el.dataset.idx);
+      if(target) target.scrollIntoView({behavior:"smooth",block:"start"});
+    };
+  });
+}
+
+// ---------- 交卷后筛选：一键看对在哪、错在哪 ----------
+const paperFilter = document.getElementById("paperFilter");
+let curFilter = "all";
+
+function countsNow(){
+  const c = {right:0, wrong:0, manual:0, blank:0};
+  Object.values(paperStatus).forEach(s=>{ if(c[s]!==undefined) c[s]++; });
+  return c;
+}
+
+function applyFilter(kind, silent){
+  curFilter = kind;
+  bank.forEach((q, idx)=>{
+    const card = document.getElementById("pq-"+idx);
+    if (!card) return;
+    const st = paperStatus[idx] || "blank";
+    const show = (kind === "all") || (kind === st);
+    card.classList.toggle("hidden", !show);
+  });
+  paperFilter.querySelectorAll(".chip").forEach(ch=>
+    ch.classList.toggle("on", ch.dataset.f === kind));
+  if (!silent){
+    const first = bank.findIndex((q,idx)=> kind==="all" || paperStatus[idx]===kind);
+    if (first >= 0 && kind !== "all"){
+      document.getElementById("pq-"+first).scrollIntoView({behavior:"smooth", block:"start"});
+    } else {
+      window.scrollTo({top:0, behavior:"smooth"});
+    }
+  }
+}
+
+function renderFilter(){
+  const c = countsNow();
+  paperFilter.innerHTML =
+    `<button class="chip" data-f="all">全部 ${bank.length}</button>
+     <button class="chip" data-f="wrong">❌ 错误 ${c.wrong}</button>
+     <button class="chip" data-f="blank">⬜ 未作答 ${c.blank}</button>
+     <button class="chip" data-f="manual">🟡 待自评 ${c.manual}</button>
+     <button class="chip" data-f="right">✅ 正确 ${c.right}</button>`;
+  paperFilter.querySelectorAll(".chip").forEach(ch=>{
+    ch.onclick = ()=>{
+      // 再点一次同一个 = 取消筛选
+      applyFilter(ch.dataset.f === curFilter ? "all" : ch.dataset.f);
+    };
+  });
+  paperFilter.classList.remove("hidden");
+}
+
+function answeredCount(){
+  let n=0;
+  bank.forEach(q=>{
+    const v = paperAns[q.number];
+    if (Array.isArray(v) ? v.length>0 : (v!==undefined && String(v).trim()!=="")) n++;
+  });
+  return n;
+}
+function updateStat(){
+  paperStat.innerText = `已答 ${answeredCount()} / ${bank.length}`;
+  paperNav.querySelectorAll("span").forEach(el=>{
+    const n = bank[Number(el.dataset.idx)].number;
+    const v = paperAns[n];
+    const done = Array.isArray(v) ? v.length>0 : (v!==undefined && String(v).trim()!=="");
+    el.classList.toggle("done", done && !paperSubmitted);
+  });
+}
+
+function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(paperAns)); }catch(e){} }
+
+paperWrap.addEventListener("change", e=>{
+  const el = e.target;
+  if (paperSubmitted) return;
+  if (el.type === "checkbox"){
+    const idx = el.dataset.idx;
+    const checked = [...paperWrap.querySelectorAll(`input[type=checkbox][data-idx="${idx}"]:checked`)]
+      .map(x=>x.value).sort();
+    paperAns[el.dataset.num] = checked;
+    el.closest(".opt-line").classList.toggle("picked", el.checked);
+  } else if (el.type === "radio"){
+    paperAns[el.dataset.num] = el.value;
+    paperWrap.querySelectorAll(`input[type=radio][data-idx="${el.dataset.idx}"]`)
+      .forEach(x=>x.closest(".opt-line").classList.toggle("picked", x.checked));
+  } else {
+    paperAns[el.dataset.num] = el.value;
+  }
+  save(); updateStat();
+});
+paperWrap.addEventListener("input", e=>{
+  const el=e.target;
+  if (paperSubmitted) return;
+  if (el.tagName==="TEXTAREA"){ paperAns[el.dataset.num]=el.value; save(); updateStat(); }
+});
+
+function judgeValue(q, v){
+  const t = qtype(q);
+  if (v===undefined || (Array.isArray(v)?v.length===0:String(v).trim()==="")) return {st:"blank"};
+  if (!String(q.right_answer||"").trim()) return {st:"manual"};   // 题库没给答案，交给自己对照
+  if (t === '单选题' || t === '判断题'){
+    return {st: v === normAnswer(q) ? "right" : "wrong"};
+  }
+  if (t === '多选题'){
+    const mine = Array.isArray(v) ? [...v].sort().join("") : String(v);
+    return {st: mine === normAnswer(q) ? "right" : "wrong"};
+  }
+  // 填空 / 简答：只做宽松比对，对不上就交给自评
+  const u = normText(Array.isArray(v)?v.join(''):v);
+  const ref = String(q.right_answer||"");
+  if (!u) return {st:"blank"};
+  if (ref){
+    const variants = ref.split(/[;；]|\n(?=\(\d+\))/).map(s=>normText(s).replace(/^\(\d+\)/,"")).filter(Boolean);
+    if (q.multi_blank && variants.length>1 && !variants.every(x=>u.includes(x))) return {st:"manual"};
+    if (variants.length>1 && variants.every(x=>u.includes(x))) return {st:"right"};
+    if (variants.some(x=>x===u || (x.length>=2 && (u.includes(x)||x.includes(u))))) return {st:"right"};
+  }
+  return {st:"manual"};
+}
+
+function judgeOne(q){ return judgeValue(q, paperAns[q.number]); }
+
+function submitPaper(){
+  if (paperSubmitted) return;
+  const missing = bank.length - answeredCount();
+  if (missing > 0 && !confirm(`还有 ${missing} 题没作答，确定交卷吗？`)) return;
+  paperSubmitted = true;
+
+  let right=0, wrong=0, manual=0, blank=0, gotScore=0, objScore=0;
+  bank.forEach((q, idx)=>{
+    const r = judgeOne(q);
+    const badge = paperWrap.querySelector(`.js-badge[data-idx="${idx}"]`);
+    const after = paperWrap.querySelector(`.after[data-idx="${idx}"]`);
+    const card  = document.getElementById("pq-"+idx);
+    const t = qtype(q);
+    const mine = Array.isArray(paperAns[q.number]) ? paperAns[q.number].join("") : (paperAns[q.number]||"");
+    const mineShow = showMine(q, mine);
+    const label = {right:"✅ 正确", wrong:"❌ 错误", manual:"🟡 对照参考", blank:"⬜ 未作答"}[r.st];
+    badge.textContent = label;
+    badge.className = "badge js-badge " + (r.st==="blank"?"":r.st);
+    card.classList.toggle("disabled-look", true);
+    card.querySelectorAll("input,textarea").forEach(x=>x.disabled=true);
+    after.classList.remove("hidden");
+    after.innerHTML = `
+      <div class="result-line">你的作答：<span class="mine">${esc(mineShow)||"未作答"}</span></div>
+      <div class="ans">✅ 标准答案：${esc(shownAnswer(q))||"（题库未给答案）"}</div>
+      <div class="explain">📖 解析：
+${md(remapExplain(q, q.explain||"暂无解析"))}</div>`;
+    paperStatus[idx] = r.st;
+    // 错题本：做错才收；做对了就从本里划掉
+    if (r.st === "wrong") wrongBook[String(q.number)] = String(mine || "");
+    else if (r.st === "right") delete wrongBook[String(q.number)];
+    if (isObjective(q)){ objScore += scoreOf(q); if (r.st==="right") gotScore += scoreOf(q); }
+    if (r.st==="right") right++; else if (r.st==="wrong") wrong++;
+    else if (r.st==="manual") manual++; else blank++;
+  });
+
+  const nav = paperNav.querySelectorAll("span");
+  bank.forEach((q,idx)=>{
+    const st = paperStatus[idx];
+    nav[idx].classList.remove("done");
+    if (st && st!=="blank") nav[idx].classList.add(st);
+  });
+  paperStat.innerHTML = `得分 ${gotScore.toFixed(1)} / ${objScore.toFixed(1)}（客观题）`;
+  const head = document.getElementById("paperSummary");
+  head.classList.remove("hidden");
+  head.innerHTML = `<b>交卷完成</b>　客观题：正确 ${right} / 错误 ${wrong}
+    　主观题：${manual+blank} 题请对照参考答案自评
+    <span class="legend">（客观题按分值计分；填空/简答不做机器判分）</span>`;
+  saveWrongBook(); updateWrongBadge(); renderWrongList();
+  renderFilter();
+  const sb = document.getElementById("paperSubmitBtn");
+  sb.disabled = true; sb.textContent = "已交卷"; sb.classList.add("secondary");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+document.getElementById("paperSubmitBtn").onclick = submitPaper;
+document.getElementById("paperResetBtn").onclick = ()=>{
+  if(!confirm("清空所有作答记录，重新开始？")) return;
+  paperAns = {}; paperSubmitted = false; paperStatus = {}; curFilter = "all"; save();
+  buildPaper(); buildNav(); updateStat();
+  document.getElementById("paperSummary").classList.add("hidden");
+  paperFilter.classList.add("hidden");
+  const sb = document.getElementById("paperSubmitBtn");
+  sb.disabled = false; sb.textContent = "交卷"; sb.classList.remove("secondary");
+};
+document.getElementById("paperNavBtn").onclick = ()=>{
+  paperNav.classList.toggle("hidden");
+};
+document.getElementById("paperJumpBtn").onclick = ()=>{
+  const raw = document.getElementById("paperJump").value.trim();
+  if(!raw) return;
+  let idx = bank.findIndex(x=>String(x.number)===raw);
+  if(idx===-1){ const n=parseInt(raw,10); if(n>=1&&n<=bank.length) idx=n-1; }
+  if(idx>=0) document.getElementById("pq-"+idx).scrollIntoView({behavior:"smooth",block:"start"});
+  else alert("找不到该题目");
+};
+
+// ========== 错题本 ==========
+const WRONG_KEY = "soilscope_wrongbook_v1_6ce63b64";
+let wrongBook = {};          // 题号 -> 上次的作答
+try { wrongBook = JSON.parse(localStorage.getItem(WRONG_KEY) || "{}") || {}; } catch(e){ wrongBook = {}; }
+
+function saveWrongBook(){
+  try{ localStorage.setItem(WRONG_KEY, JSON.stringify(wrongBook)); }catch(e){}
+}
+function wrongNums(){
+  return Object.keys(wrongBook)
+    .filter(n => bank.some(q => String(q.number) === n))
+    .sort((a,b)=> Number(a) - Number(b));
+}
+function updateWrongBadge(){
+  const n = wrongNums().length;
+  const tab = document.getElementById("tabWrong");
+  if (tab) tab.textContent = n ? `❌ 错题本 (${n})` : "❌ 错题本";
+  const st = document.getElementById("wrongStat");
+  if (st) st.textContent = `错题本：${n} 题`;
+  const pb = document.getElementById("wrongPaperBtn");
+  if (pb) pb.disabled = n === 0;
+}
+function addWrong(q, mine){
+  wrongBook[String(q.number)] = String(mine || "");
+  saveWrongBook(); updateWrongBadge(); renderWrongList();
+}
+function removeWrong(num){
+  delete wrongBook[String(num)];
+  saveWrongBook(); updateWrongBadge(); renderWrongList();
+}
+
+function renderWrongList(){
+  const wrap = document.getElementById("wrongWrap");
+  if (!wrap) return;
+  const nums = wrongNums();
+  if (!nums.length){
+    wrap.innerHTML = '<p class="info-text">错题本是空的。做全卷或抽卷时答错的题会自动收进来。</p>';
+    return;
+  }
+  const byNum = new Map(bank.map(q => [String(q.number), q]));
+  wrap.innerHTML = nums.map(n=>{
+    const q = byNum.get(n);
+    const mine = wrongBook[n];
+    const opts = optRows(q).map(r =>
+      `<div class="opt"><b>${esc(r.L)}.</b> ${md(r.body)}</div>`).join("");
+    return `<div class="card">
+      <div class="q-num"><span>原题 ${esc(q.number)}</span>
+        <span class="badge">${esc(qtype(q))}</span>
+        <button class="mini" data-rm="${esc(q.number)}">移出错题本</button></div>
+      <div class="q-title">${md(q.title)}</div>${(q.imgs||[]).map(s=>`<img class="qimg" src="${s}" alt="题目配图">`).join("")}${q.math?`<div class="mathwarn">⚠ 本题原文含 Word 公式，符号可能显示不全</div>`:""}
+      ${opts}
+      <div class="result-line">你的作答：<span class="mine">${esc(showMine(q, mine)) || "未作答"}</span></div>
+      <div class="ans">✅ 标准答案：${esc(shownAnswer(q))}</div>
+      <div class="explain">📖 解析：
+${md(remapExplain(q, q.explain || "暂无解析"))}</div>
+    </div>`;
+  }).join("");
+  wrap.querySelectorAll("[data-rm]").forEach(b => {
+    b.onclick = ()=> removeWrong(b.dataset.rm);
+  });
+}
+
+// ========== 随机抽卷 ==========
+const EXAM_KEY = "soilscope_exam_v1_6ce63b64";
+const SEC_ORDER = ["单选题", "多选题", "判断题", "填空题", "计算题", "简答题", "综合论述题"];
+const SEC_CN = {单选题:"一", 多选题:"二", 判断题:"三", 填空题:"四", 计算题:"五", 简答题:"六", 综合论述题:"七"};
+
+let examMode = "random";  // random | wrong
+let examList = [];        // [{q, sec}]
+let examAns = {};         // 以题库原题号为键
+let examSubmitted = false;
+let examStatus = {};      // idx -> right|wrong|manual|blank
+let examFilterKind = "all";
+
+const examWrap = document.getElementById("examWrap");
+const examStat = document.getElementById("examStat");
+const examFilter = document.getElementById("examFilter");
+const examSummary = document.getElementById("examSummary");
+const examSubmitBtn = document.getElementById("examSubmitBtn");
+
+function shuffle(a){
+  for (let i=a.length-1; i>0; i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function examAnswered(){
+  let n = 0;
+  examList.forEach(({q})=>{
+    const v = examAns[q.number];
+    if (Array.isArray(v) ? v.length>0 : (v!==undefined && String(v).trim()!=="")) n++;
+  });
+  return n;
+}
+function updateExamStat(){
+  if (!examList.length) { examStat.textContent = "未抽卷"; return; }
+  examStat.textContent = `已答 ${examAnswered()} / ${examList.length}`;
+}
+function saveExam(){
+  try{
+    localStorage.setItem(EXAM_KEY, JSON.stringify({
+      n: examList.map(it=>it.q.number), a: examAns, s: examSubmitted, m: examMode
+    }));
+  }catch(e){}
+}
+
+function examCard(q, idx){
+  const t = qtype(q);
+  const v = examAns[q.number];
+  let body = "";
+  if (q.options && q.options.length){
+    const inputType = (t === '多选题') ? 'checkbox' : 'radio';
+    body = optRows(q).map(r=>{
+      const picked = Array.isArray(v) ? v.includes(r.orig) : (v === r.orig);
+      return `<label class="opt-line${picked?" picked":""}">
+        <input type="${inputType}" name="e${idx}" value="${esc(r.orig)}" data-idx="${idx}" data-num="${esc(q.number)}" ${picked?"checked":""}>
+        <b>${esc(r.L)}.</b> ${md(r.body)}</label>`;
+    }).join("");
+  } else {
+    const isShort = (t === '简答题' || t === '计算题' || t === '综合论述题');
+    const val = Array.isArray(v) ? v.join('') : (v || '');
+    body = `<textarea class="${isShort?'short-input':'blank-input'}" data-idx="${idx}" data-num="${esc(q.number)}"
+      placeholder="${isShort?'在此作答':''}">${esc(val)}</textarea>`;
+  }
+  return `<div class="card q-card" id="eq-${idx}" data-idx="${idx}">
+    <div class="q-num"><span>${idx+1}</span><span class="badge">${esc(t)}</span>${q.chapter?`<span class="orig">${esc(q.chapter)}</span>`:""}
+      <span class="badge js-ebadge" data-idx="${idx}"></span>
+      <span class="orig">题库原题 ${esc(q.number)}</span></div>
+    <div class="q-title">${md(q.title)}</div>${(q.imgs||[]).map(s=>`<img class="qimg" src="${s}" alt="题目配图">`).join("")}${q.math?`<div class="mathwarn">⚠ 本题原文含 Word 公式，符号可能显示不全</div>`:""}
+    <div class="opts">${body}</div>
+    <div class="after hidden" data-idx="${idx}"></div>
+  </div>`;
+}
+
+function renderExam(){
+  if (!examList.length){ examWrap.innerHTML = ""; return; }
+  const parts = [];
+  let i = 0;
+  SEC_ORDER.forEach(sec=>{
+    const items = [];
+    while (i < examList.length && examList[i].sec === sec){
+      items.push({q: examList[i].q, idx: i});
+      i++;
+    }
+    if (!items.length) return;
+    parts.push(`<div class="sec-title">${SEC_CN[sec]}、${sec}　共 ${items.length} 题</div>`);
+    items.forEach(it=>parts.push(examCard(it.q, it.idx)));
+  });
+  // 兜底：万一有未知题型
+  while (i < examList.length){ parts.push(examCard(examList[i].q, i)); i++; }
+  examWrap.innerHTML = parts.join("");
+}
+
+function examCounts(){
+  const c = {right:0, wrong:0, manual:0, blank:0};
+  Object.values(examStatus).forEach(s=>{ if(c[s]!==undefined) c[s]++; });
+  return c;
+}
+
+function examApplyFilter(kind){
+  examFilterKind = kind;
+  examList.forEach((it, idx)=>{
+    const card = document.getElementById("eq-"+idx);
+    if (!card) return;
+    const st = examStatus[idx] || "blank";
+    card.classList.toggle("hidden", !(kind === "all" || kind === st));
+  });
+  examFilter.querySelectorAll(".chip").forEach(ch=>
+    ch.classList.toggle("on", ch.dataset.f === kind));
+  const first = examList.findIndex((it, idx)=> kind==="all" || examStatus[idx]===kind);
+  if (kind !== "all" && first >= 0){
+    document.getElementById("eq-"+first).scrollIntoView({behavior:"smooth", block:"start"});
+  }
+}
+
+function examRenderFilter(){
+  const c = examCounts();
+  examFilter.innerHTML =
+    `<button class="chip" data-f="all">全部 ${examList.length}</button>
+     <button class="chip" data-f="wrong">❌ 错误 ${c.wrong}</button>
+     <button class="chip" data-f="blank">⬜ 未作答 ${c.blank}</button>
+     <button class="chip" data-f="manual">🟡 待自评 ${c.manual}</button>
+     <button class="chip" data-f="right">✅ 正确 ${c.right}</button>`;
+  examFilter.querySelectorAll(".chip").forEach(ch=>{
+    ch.onclick = ()=> examApplyFilter(ch.dataset.f === examFilterKind ? "all" : ch.dataset.f);
+  });
+  examFilter.classList.remove("hidden");
+}
+
+function drawExam(){
+  const quota = {
+    单选题: parseInt(document.getElementById("qSingle").value, 10) || 0,
+    多选题: parseInt(document.getElementById("qMulti").value, 10) || 0,
+    判断题: parseInt(document.getElementById("qJudge").value, 10) || 0,
+    填空题: parseInt(document.getElementById("qBlank").value, 10) || 0,
+    简答题: parseInt(document.getElementById("qShort").value, 10) || 0,
+    计算题: parseInt(document.getElementById("qCalc").value, 10) || 0,
+  };
+  const byType = {};
+  bank.forEach(q=>{ let t = qtype(q); if (t === "综合论述题") t = "简答题"; (byType[t] = byType[t] || []).push(q); });
+
+  const list = [], short = [];
+  SEC_ORDER.forEach(sec=>{
+    const pool = shuffle((byType[sec] || []).slice());
+    const want = Math.max(0, quota[sec] || 0);
+    if (want > pool.length) short.push(`${sec} 要 ${want} 道，题库只有 ${pool.length} 道`);
+    pool.slice(0, Math.min(want, pool.length)).forEach(q=>list.push({q, sec}));
+  });
+  if (!list.length){ alert("抽题数量为 0，请至少给一个题型填数量"); return; }
+  if (short.length) alert("题量不够，已按题库上限抽取：\n" + short.join("\n"));
+
+  examList = list;
+  examMode = "random";
+  document.getElementById("quotaRow").classList.remove("hidden");
+  examAns = {}; examSubmitted = false; examStatus = {}; examFilterKind = "all";
+  examFilter.classList.add("hidden");
+  examSummary.classList.add("hidden");
+  examSubmitBtn.disabled = false;
+  examSubmitBtn.textContent = "交卷";
+  examSubmitBtn.classList.remove("secondary");
+  renderExam();
+  updateExamStat();
+  saveExam();
+  examWrap.scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+// 用错题本组卷
+function drawWrongPaper(){
+  const nums = wrongNums();
+  if (!nums.length){ alert("错题本是空的，先去做几套卷子吧"); return; }
+  const byNum = new Map(bank.map(q => [String(q.number), q]));
+  const order = {单选题:0, 多选题:1, 判断题:2, 填空题:3, 计算题:4, 简答题:5, 综合论述题:6};
+  const list = nums.map(n => byNum.get(n)).filter(Boolean)
+    .map(q => ({q, sec: qtype(q)}))
+    .sort((a,b) => (order[a.sec] ?? 9) - (order[b.sec] ?? 9));
+
+  examList = list;
+  examMode = "wrong";
+  examAns = {}; examSubmitted = false; examStatus = {}; examFilterKind = "all";
+  examFilter.classList.add("hidden");
+  examSummary.classList.add("hidden");
+  document.getElementById("quotaRow").classList.add("hidden");
+  examSubmitBtn.disabled = false;
+  examSubmitBtn.textContent = "交卷";
+  examSubmitBtn.classList.remove("secondary");
+  renderExam();
+  updateExamStat();
+  saveExam();
+  switchTab("exam");
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function gradeExam(silent){
+  let right=0, wrong=0, manual=0, blank=0, got=0, total=0;
+  examList.forEach(({q}, idx)=>{
+    const r = judgeValue(q, examAns[q.number]);
+    examStatus[idx] = r.st;
+    const badge = examWrap.querySelector(`.js-ebadge[data-idx="${idx}"]`);
+    const after = examWrap.querySelector(`.after[data-idx="${idx}"]`);
+    const card  = document.getElementById("eq-"+idx);
+    const mine = Array.isArray(examAns[q.number]) ? examAns[q.number].join("") : (examAns[q.number] || "");
+    const mineShow = showMine(q, mine);
+    const label = {right:"✅ 正确", wrong:"❌ 错误", manual:"🟡 对照参考", blank:"⬜ 未作答"}[r.st];
+    if (badge){
+      badge.textContent = label;
+      badge.className = "badge js-ebadge " + (r.st === "blank" ? "" : r.st);
+    }
+    if (card){
+      card.querySelectorAll("input,textarea").forEach(x=>x.disabled=true);
+    }
+    if (after){
+      after.classList.remove("hidden");
+      after.innerHTML = `
+        <div class="result-line">你的作答：<span class="mine">${esc(mineShow)||"未作答"}</span></div>
+        <div class="ans">✅ 标准答案：${esc(shownAnswer(q))||"（题库未给答案）"}</div>
+        <div class="explain">📖 解析：
+${md(remapExplain(q, q.explain||"暂无解析"))}</div>`;
+    }
+    // 错题本：做错收进来，做对划掉
+    if (r.st === "wrong") wrongBook[String(q.number)] = String(mine || "");
+    else if (r.st === "right") delete wrongBook[String(q.number)];
+    if (isObjective(q)){ total += scoreOf(q); if (r.st==="right") got += scoreOf(q); }
+    if (r.st==="right") right++; else if (r.st==="wrong") wrong++;
+    else if (r.st==="manual") manual++; else blank++;
+  });
+  saveWrongBook(); updateWrongBadge(); renderWrongList();
+  examStat.innerHTML = `得分 ${got.toFixed(1)} / ${total.toFixed(1)}（客观题）`;
+  examSummary.classList.remove("hidden");
+  examSummary.innerHTML = `<b>交卷完成</b>　共 ${examList.length} 题　客观题：正确 ${right} / 错误 ${wrong}
+    　主观题：${manual + blank} 题请对照参考答案自评
+    <span class="legend">（客观题按分值计分；填空/简答不做机器判分）</span>`;
+  if (examMode === "wrong"){
+    examSummary.innerHTML += `<div class="legend">本卷来自错题本：答对的 ${right} 题已移出，错题本剩 ${wrongNums().length} 题。</div>`;
+  }
+  examRenderFilter();
+  examSubmitted = true;
+  examSubmitBtn.disabled = true;
+  examSubmitBtn.textContent = "已交卷";
+  examSubmitBtn.classList.add("secondary");
+  saveExam();
+  if (!silent) window.scrollTo({top:0, behavior:"smooth"});
+}
+
+examWrap.addEventListener("change", e=>{
+  const el = e.target;
+  if (examSubmitted) return;
+  if (el.type === "checkbox"){
+    const idx = el.dataset.idx;
+    examAns[el.dataset.num] = [...examWrap.querySelectorAll(`input[type=checkbox][data-idx="${idx}"]:checked`)]
+      .map(x=>x.value).sort();
+    el.closest(".opt-line").classList.toggle("picked", el.checked);
+  } else if (el.type === "radio"){
+    examAns[el.dataset.num] = el.value;
+    examWrap.querySelectorAll(`input[type=radio][data-idx="${el.dataset.idx}"]`)
+      .forEach(x=>x.closest(".opt-line").classList.toggle("picked", x.checked));
+  } else {
+    examAns[el.dataset.num] = el.value;
+  }
+  saveExam(); updateExamStat();
+});
+examWrap.addEventListener("input", e=>{
+  const el = e.target;
+  if (examSubmitted) return;
+  if (el.tagName === "TEXTAREA"){ examAns[el.dataset.num] = el.value; saveExam(); updateExamStat(); }
+});
+
+document.getElementById("examDrawBtn").onclick = ()=>{
+  if (examList.length && !examSubmitted && !confirm("当前试卷还没交，重新抽卷会丢掉作答，确定吗？")) return;
+  drawExam();
+};
+examSubmitBtn.onclick = ()=>{
+  if (!examList.length || examSubmitted) return;
+  const missing = examList.length - examAnswered();
+  if (missing > 0 && !confirm(`还有 ${missing} 题没作答，确定交卷吗？`)) return;
+  gradeExam(false);
+};
+
+function loadExam(){
+  let d = null;
+  try{ d = JSON.parse(localStorage.getItem(EXAM_KEY) || "null"); }catch(e){ d = null; }
+  if (!d || !Array.isArray(d.n) || !d.n.length) return;
+  const map = new Map(bank.map(q=>[String(q.number), q]));
+  examList = d.n.map(n=>map.get(String(n))).filter(Boolean).map(q=>({q, sec:qtype(q)}));
+  if (!examList.length) return;
+  examAns = d.a || {};
+  examMode = (d.m === "wrong") ? "wrong" : "random";
+  if (examMode === "wrong") document.getElementById("quotaRow").classList.add("hidden");
+  renderExam();
+  updateExamStat();
+  if (d.s){
+    examSubmitted = true;
+    gradeExam(true);
+  } else {
+    examSubmitBtn.disabled = false;
+    examSubmitBtn.textContent = "交卷";
+    examSubmitBtn.classList.remove("secondary");
+  }
+}
+
+// ========== 启动 ==========
+document.getElementById("wrongPaperBtn").onclick = drawWrongPaper;
+document.getElementById("wrongClearBtn").onclick = ()=>{
+  const n = wrongNums().length;
+  if (!n) return;
+  if (!confirm(`清空错题本（${n} 题）？清空后无法恢复`)) return;
+  wrongBook = {}; saveWrongBook(); updateWrongBadge(); renderWrongList();
+};
+
+renderPractice();
+buildPaper();
+buildNav();
+updateStat();
+renderWrongList();
+updateWrongBadge();
+loadExam();
+restoreTab();
+
+</script>
+</body>
+</html>

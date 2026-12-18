@@ -251,7 +251,7 @@ JS = '''
   });
   var s = document.getElementById('stats');
   if (s) s.innerHTML =
-    '<div class="stat"><b>' + cards.length + '</b><span>门课程</span></div>' +
+    '<div class="stat"><b>' + cards.length + '</b><span>个题库</span></div>' +
     '<div class="stat"><b>' + fmt(tot.total) + '</b><span>道题目</span></div>' +
     '<div class="stat"><b>' + fmt(tot.done) + '</b><span>已作答</span></div>' +
     '<div class="stat"><b>' + fmt(tot.wrong) + '</b><span>错题待清</span></div>';
@@ -343,7 +343,7 @@ def build(out=OUT):
 <link rel="icon" href="data:image/svg+xml,%%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%%3E%%3Ctext y='.9em' font-size='90'%%3E%%F0%%9F%%93%%9A%%3C/text%%3E%%3C/svg%%3E">
 <meta name="theme-color" content="#0f1419">
 <meta name="keywords" content="大数据专业复习资料,大三上复习科目,离线答题站,刷题,答案册">
-<meta name="description" content="大数据专业复习资料 · 大三上复习科目｜离线答题站：%d 门课程 · %d 道题，单文件离线刷题，含答案册、选项乱序、顺序刷题、全卷作答、随机抽卷与错题本。">
+<meta name="description" content="大数据专业复习资料 · 大三上复习科目｜离线答题站：%d 个题库 · %d 道题，单文件离线刷题，含答案册、选项乱序、顺序刷题、全卷作答、随机抽卷与错题本。">
 <title>离线答题站 · 大数据专业复习资料 · 大三上复习科目</title>
 <script>try{if(localStorage.getItem("theme_v1")==="light")document.documentElement.dataset.theme="light";}catch(e){}</script>
 <style>%s</style>
@@ -353,21 +353,21 @@ def build(out=OUT):
 <header>
   <div>
     <h1>📚 离线答题站</h1>
-    <p class="sub">%d 门课程 · %d 道题<span class="sub-x"> · 单文件离线，点卡片直接进入</span></p>
+    <p class="sub">%d 个题库 · %d 道题<span class="sub-x"> · 单文件离线，点卡片直接进入</span></p>
     <div class="tags" aria-label="内容标签"><span class="tag">大数据专业复习资料</span><span class="tag">大三上复习科目</span></div>
   </div>
   <button class="theme-btn" id="themeBtn">☀ 浅色</button>
 </header>
 <div class="stats" id="stats"></div>
 <div class="tools">
-  <input id="q" type="text" placeholder="过滤课程 / 题型（如 计算机网络、判断）">
+  <input id="q" type="text" placeholder="过滤题库 / 题型（如 计算机网络、理论考试、判断）">
   <span class="hint" id="hint"></span>
 </div>
 <div class="grid" id="grid">
 %s
 </div>
 <footer>
-  作答记录、错题本存在本机浏览器里，换浏览器或清缓存会丢；每门课的进度独立计数。<br>
+  作答记录、错题本存在本机浏览器里，换浏览器或清缓存会丢；每个题库的进度独立计数。<br>
   新增课程：把题库 JSON 放进 <code>builder/banks/</code> 并在 <code>builder/build_course_app.py</code> 的清单里登记，重跑后首页自动多一张卡。
 </footer>
 </div>
@@ -379,7 +379,7 @@ def build(out=OUT):
     print('首页已生成:', out)
     for c in courses:
         print('  %-14s %4d 题  %s' % (c['name'], c['total'], c['rel']))
-    print('  合计 %d 门 / %d 题，体积 %.1f KB' % (len(courses), total, os.path.getsize(out) / 1024))
+    print('  合计 %d 个题库 / %d 题，体积 %.1f KB' % (len(courses), total, os.path.getsize(out) / 1024))
     return len(courses)
 
 

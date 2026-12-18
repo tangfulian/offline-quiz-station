@@ -44,7 +44,8 @@ index.html              （课程卡片、总题量、各课已答/错题进度�
 4. `book=True` 时追加答案册 / 错题本 / 六种模式标签 / 主题切换等补丁，并加入 `../index.html` 回首页链接。
 5. 构建期公式处理 `prep_math`：`\(...\)` 中的单字符走 `[[gm:x]]` 斜体，其余查 `math_svg.json` 的内联 SVG data URI，查不到则保留源码提示；运行时不加载数学库。
 6. 按课程名计算 CRC32 后缀，重写 `localStorage` 键，保证多门课同源下互不覆盖；写入 `<title>`、`meta keywords` 与 `meta description`（均带内容标签「大数据专业复习资料 / 大三上复习科目」）；最后调用 `option_shuffle.apply_option_shuffle()` 注入选项乱序。
-7. 输出到 `courses/<ASCII 文件名>.html`，末尾自动调用 `build_index.build()` 重建首页。首页卡片按题量降序、显示文件体积而不是构建日期，因此产物与平台、时区、构建时间无关，可由 CI 用 `git diff --exit-code` 校验同步。
+7. 同一份合并题库可拆成多页：`build()` 支持 `pick`（筛选子集）、`renumber`（按页面从 1 重新编号）、`strip_fields`（去掉合并页范围用的字段）。大数据原理的 `banks/bigdata.json`（423 题）即由此生成 `bigdata-theory.html`（`set != 'lab'`，345 题，保留 11 章范围条）与 `bigdata-lab.html`（`set == 'lab'`，重编 1—78，去掉 `set` / `chapter`）。两页传入不同的课程键，因此 `localStorage` 键也彼此隔离。
+8. 输出到 `courses/<ASCII 文件名>.html`，末尾自动调用 `build_index.build()` 重建首页。首页卡片按题量降序、显示文件体积而不是构建日期，因此产物与平台、时区、构建时间无关，可由 CI 用 `git diff --exit-code` 校验同步。
 
 ## 4. 选项乱序的不变量
 
@@ -63,7 +64,7 @@ index.html              （课程卡片、总题量、各课已答/错题进度�
 - 判分：单选全等；多选集合全等才判对；判断题统一为 `对 / 错`；填空题宽松文本比对（含多空拆分）；简答 / 计算 / 综合论述为主观自评。
 - 渲染：`md()` 处理解析中的表格、围栏代码、行内代码、`[[img:...]]`、`[[gm:...]]`、`[[eqimg:...]]`；`esc()` 统一转义题干与选项。答案册搜索 120ms 防抖后再全量重建，回车立即执行、Esc 清空。
 - 可访问性与移动端：所有交互控件有 `:focus-visible` 轮廓；目录弹窗带 `role="dialog" aria-modal="true"` 并支持点遮罩关闭；`prefers-reduced-motion` 关闭过渡；600px 以下隐藏冗长提示、题量说明限两行、标签与范围条单行横滑，390px 宽度下无页面级横向滚动。
-- 状态：各模式通过 `localStorage` 独立键持久化，首页只读各课已答与错题数量展示进度条。
+- 状态：各模式通过 `localStorage` 独立键持久化，首页只读各题库已答与错题数量展示进度条。
 
 ## 6. 新增一门课
 
@@ -74,14 +75,14 @@ index.html              （课程卡片、总题量、各课已答/错题进度�
 
 ## 7. 数据与解析增强
 
-- 大数据原理 423 题的四段式解析增强源在 `builder/_bd_enrich/ch01…ch12.json`（键为题号，值 `{mem, en, eg, rel}`），由 `builder/bd_enrich_apply.py` 幂等合并进 `banks/bigdata.json`：先剥掉旧的 `**记**` 行与四块标记，再按「记忆点 → 英文 → 例子 → 延伸」追加；实验 78 题（`set=lab`）不参与。
+- 大数据原理 423 题的四段式解析增强源在 `builder/_bd_enrich/ch01…ch12.json`（键为题号，值 `{mem, en, eg, rel}`），由 `builder/bd_enrich_apply.py` 幂等合并进 `banks/bigdata.json`：先剥掉旧的 `**记**` 行与四块标记，再按「记忆点 → 英文 → 例子 → 延伸」追加；实验 78 题（`set=lab`）不参与（其四块解析来自原实验题库）。构建时理论 345 题与实验 78 题分别被 `pick` 拆到 `bigdata-theory.html` / `bigdata-lab.html`，实验题重编为 1—78。
 - `builder/_bd_explains/` 保存大数据原理理论题的重写解析源文件，供追溯与再生成使用。
 - 测试口径：`tests/smoke_check.py` 以通用标签 `**记忆点**`（兼容 `**记忆点**（口诀）`）统计四段解析覆盖。
 
 ## 8. 测试与持续集成
 
 - `tests/smoke_check.py`（标准库）：题量、字段完整、页面自包含（无外链脚本 / 样式 / 图片）、五种模式入口、回首页链接、`meta description` / `keywords` 与内容标签、答案册搜索与键盘提示标记、四段增强解析覆盖。
-- `tests/ui_check.py`（可选，Playwright + Chromium）：四页加载零报错、增强标签唯一且乱序换算不丢标签、大数据原理增强行换算前后不变、顺序刷题快捷键与刷新恢复、错题本联动、答案册搜索防抖与标黄、遮答案自测、主题持久化、首页 `/` 过滤、390px 无横向溢出。
+- `tests/ui_check.py`（可选，Playwright + Chromium）：五页加载零报错、增强标签唯一且乱序换算不丢标签、大数据原理两页增强行换算前后不变、顺序刷题快捷键与刷新恢复、错题本联动、答案册搜索防抖与标黄、遮答案自测、主题持久化、首页 `/` 过滤、390px 无横向溢出。
 - `.github/workflows/ci.yml`：checkout → Python 3.12 → `builder/build_course_app.py` → `tests/smoke_check.py` → `git diff --exit-code`。最后一步要求提交的生成页与题库 / 模板同步；改了源数据忘了重建，CI 会直接失败。
 
 `localStorage` 键（`<crc>` 为课程名 CRC32，防止同源下多门课互相覆盖）：

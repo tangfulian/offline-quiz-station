@@ -15,13 +15,15 @@ COURSES = os.path.join(ROOT, 'courses')
 
 EXPECTED = {
     'data-mining-ml.html': (391, '数据挖掘与机器学习'),
-    'bigdata.html': (423, '大数据原理实验与理论题库'),
+    'bigdata-theory.html': (345, '大数据原理理论考试题库'),
+    'bigdata-lab.html': (78, '大数据原理实验原理题库'),
     'data-collection.html': (315, '数据采集与预处理'),
     'computer-network.html': (550, '计算机网络'),
 }
 ENRICH_MIN = {
     'data-mining-ml.html': 391,
-    'bigdata.html': 423,
+    'bigdata-theory.html': 345,
+    'bigdata-lab.html': 78,
     'data-collection.html': 315,
     'computer-network.html': 4,
 }
@@ -119,7 +121,7 @@ def main():
         for f in fails[:30]:
             print('  -', f)
         return 1
-    print('\n全部通过：4 门课 / %d 题，页面自包含，关键入口齐全。' % sum(n for n, _ in EXPECTED.values()))
+    print('\n全部通过：%d 个题库 / %d 题，页面自包含，关键入口齐全。' % (len(EXPECTED), sum(n for n, _ in EXPECTED.values())))
     return 0
 
 

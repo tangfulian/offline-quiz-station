@@ -864,7 +864,8 @@ def prep_math(text):
     return EQ_RE.sub(rep, text)
 
 
-def build(course, json_path, out_name, sub=None, book=False, scopes=None, hint='', book_sec_first=False, label=None):
+def build(course, json_path, out_name, sub=None, book=False, scopes=None, hint='', book_sec_first=False, label=None,
+          pick=None, renumber=False, strip_fields=()):
     """生成一门课的刷题页。
 
     scopes：多套题合在一页时的范围定义，[(set 值, 范围名), ...]，第一项为缺省归属；
@@ -873,9 +874,22 @@ def build(course, json_path, out_name, sub=None, book=False, scopes=None, hint='
     存储键按 course 加后缀，避免同一浏览器里各课程共用一份作答记录、互相覆盖。
     label：页面显示名（h1 / title / 载入提示），默认同 course；改显示名又想保住
            已有作答记录时，course 用旧键名、label 给新显示名。
+    pick / renumber / strip_fields：把一份合并题库拆成多页时筛选子集（pick(q) 为真保留）、
+           按页面从 1 重新连续编号、去掉只服务于合并页范围条的 set / chapter 字段。
     """
     label = label or course
     qs = json.load(open(json_path, encoding='utf-8'))
+    if pick is not None:
+        qs = [q for q in qs if pick(q)]
+        if renumber:
+            for idx, q in enumerate(qs, 1):
+                old = q.get('number')
+                if 'orig_no' not in q and old not in (None, ''):
+                    q['orig_no'] = old
+                q['number'] = str(idx)
+        for field in strip_fields:
+            for q in qs:
+                q.pop(field, None)
     # 公式占位替换要在序列化进页面之前做：题库仍是 LaTeX，页面里是渲染好的 SVG
     for q in qs:
         if q.get('title'):
@@ -1035,25 +1049,30 @@ DMML_HINT = ('数据挖掘＝数据挖掘习题、试题一、单选三份 doc �
              '390「分类器设计阶段 3 个过程」、391「ID3 缺点」（后两题原先被串在第 122、123 题答案里，已拆成独立题）；'
              '全部追加在末尾以免移动旧题号；作答记录按题号保存，切范围不丢。')
 
-BIGDATA_SCOPES = [('lab', '实验原理'),
-                  ('ch01', '第1章 概述'), ('ch02', '第2章 Hadoop'), ('ch03', '第3章 HDFS'),
-                  ('ch04', '第4章 HBase'), ('ch05', '第5章 NoSQL'), ('ch06', '第6章 云数据库'),
-                  ('ch07', '第7章 MapReduce'), ('ch09', '第9章 Hive'), ('ch10', '第10章 Spark'),
-                  ('ch11', '第11章 流计算'), ('ch12', '第12章 Flink')]
-BIGDATA_HINT = ('大数据原理实验与理论题库 423 题 ＝ 实验原理 78 题（填空 30 + 单选 30 + 简答 18，题号 346—423）'
-                ' ＋ 理论考试 345 题（单选 133 + 多选 123 + 判断 8 + 填空 56 + 简答 25，题号 1—345）。'
-                '理论题按教材章节分 11 个范围（原卷没有第 8 章），题号与 大数据原理/dashuju.html 一致；'
-                '实验题统一归入「实验原理」范围、追加在末尾（原号见 orig_no），不移动理论题号。'
-                '每题解析为答案 + 解析 + 记忆点，题型统一判分，切换范围不丢已作答记录。')
+BIGDATA_THEORY_SCOPES = [('ch01', '第1章 概述'), ('ch02', '第2章 Hadoop'), ('ch03', '第3章 HDFS'),
+                          ('ch04', '第4章 HBase'), ('ch05', '第5章 NoSQL'), ('ch06', '第6章 云数据库'),
+                          ('ch07', '第7章 MapReduce'), ('ch09', '第9章 Hive'), ('ch10', '第10章 Spark'),
+                          ('ch11', '第11章 流计算'), ('ch12', '第12章 Flink')]
+BIGDATA_THEORY_HINT = ('大数据原理理论考试 345 题（单选 133 + 多选 123 + 判断 8 + 填空 56 + 简答 25）；'
+                       '按教材章节分 11 个范围（原卷没有第 8 章），题号与 大数据原理/dashuju.html 一致；'
+                       '每题解析为答案 + 解析 + 记忆点 / 英文 / 例子 / 延伸四块，题型统一判分，切换范围不丢已作答记录。'
+                       '实验原理 78 题已拆到独立页面《大数据原理实验原理题库》。')
 
 if __name__ == '__main__':
     banks = os.path.join(HERE, 'banks')
     build('数据挖掘与机器学习', os.path.join(banks, 'data-mining-ml.json'),
           'data-mining-ml.html', book=True,
           scopes=DMML_SCOPES, hint=DMML_HINT, book_sec_first=True)
-    build('大数据原理', os.path.join(banks, 'bigdata.json'),
-          'bigdata.html', book=True,
-          scopes=BIGDATA_SCOPES, hint=BIGDATA_HINT, label='大数据原理实验与理论题库')
+    build('大数据原理理论考试题库', os.path.join(banks, 'bigdata.json'),
+          'bigdata-theory.html', book=True,
+          scopes=BIGDATA_THEORY_SCOPES, hint=BIGDATA_THEORY_HINT,
+          label='大数据原理理论考试题库',
+          pick=lambda q: q.get('set') != 'lab')
+    build('大数据原理实验原理题库', os.path.join(banks, 'bigdata.json'),
+          'bigdata-lab.html', book=True,
+          label='大数据原理实验原理题库',
+          pick=lambda q: q.get('set') == 'lab', renumber=True,
+          strip_fields=('set', 'chapter'))
     build('计算机网络', os.path.join(banks, 'computer-network.json'),
           'computer-network.html', book=True,
           scopes=NET_SCOPES, hint=NET_HINT)

@@ -73,6 +73,7 @@ def check_course(fname, expect_n, expect_title, fails):
                   'data-tab="exam"', 'data-tab="wrong"', 'id="shuffleOpt"',
                   'href="../index.html"', 'id="bookSearch"', 'id="bookMask"',
                   'class="info-text kbd-hint"', 'meta name="description"',
+                  'meta name="keywords"', '大数据专业复习资料', '大三上复习科目',
                   'role="dialog"'):
         if token not in src:
             fails.append('%s 缺少功能标记 %s' % (fname, token))
@@ -99,6 +100,11 @@ def check_index(fails):
             fails.append('首页缺少课程名「%s」' % title)
     if str(total) not in src.replace(',', ''):
         fails.append('首页未显示总题量 %d' % total)
+    for tag in ('大数据专业复习资料', '大三上复习科目'):
+        if tag not in src:
+            fails.append('首页缺少内容标签「%s」' % tag)
+    if 'meta name="keywords"' not in src:
+        fails.append('首页缺少 keywords 元信息')
 
 
 def main():

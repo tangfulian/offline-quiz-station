@@ -523,6 +523,10 @@ header{position:relative}
 .home-link{display:inline-block;margin-bottom:4px;font-size:13px;color:#93a1b3;
   text-decoration:none;border-bottom:1px solid transparent}
 .home-link:hover{color:#7fb2ff;border-bottom-color:#2d6cdf}
+.course-tags{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px}
+.tag{font-size:12px;line-height:1.5;padding:2px 10px;border-radius:999px;
+  background:#1c2a44;color:#a9c7ff;border:1px solid #2b4470;white-space:nowrap}
+@media print{.course-tags{display:none}}
 </style>"""
 
 # 各课程页回首页的入口：从 index.html 点进来后能一跳回去换课
@@ -532,6 +536,7 @@ HOME_LINK = ('<header>\n<h1>',
 LIGHT_CSS = """<style id="light">
 html[data-theme="light"]{color-scheme:light}
 html[data-theme="light"] .xtag{color:#a3611a}
+html[data-theme="light"] .tag{background:#eef4ff;color:#1d4ed8;border-color:#bfd4fb}
 html[data-theme="light"] body{background:#f4f6f8;color:#1f2937}
 html[data-theme="light"] header h1{color:#111827}
 html[data-theme="light"] .info-text,html[data-theme="light"] .legend{color:#4b5563}
@@ -976,8 +981,10 @@ def build(course, json_path, out_name, sub=None, book=False, scopes=None, hint='
         out = re.sub(r'(id="%s" type="number" value=")\d+(")' % qid,
                      lambda m: m.group(1) + str(val) + m.group(2), out, count=1)
     out = out.replace('<title>超星离线题库 · 全卷作答版</title>',
-                      '<title>%s · 刷题</title>\n<meta name="description" content="%s｜%d 道题在线刷题：答案册、选项乱序、顺序刷题、全卷作答、随机抽卷、错题本，单文件离线可用。">'
-                      % (label, label, len(qs)))
+                      '<title>%s · 大数据专业复习资料 · 大三上复习科目</title>\n'
+                      '<meta name="keywords" content="大数据专业复习资料,大三上复习科目,%s,离线刷题,刷题网站">\n'
+                      '<meta name="description" content="%s｜大数据专业复习资料 · 大三上复习科目｜%d 道题在线刷题：答案册、选项乱序、顺序刷题、全卷作答、随机抽卷、错题本，单文件离线可用。">'
+                      % (label, label, label, len(qs)))
     # 作答 / 错题 / 抽卷的存储键按课程分家：file:// 下所有本地页面共用一个 localStorage，
     # 沿用同一个键会让 A 课第 5 题的作答显示在 B 课第 5 题上
     ns = '%08x' % zlib.crc32(course.encode('utf-8'))

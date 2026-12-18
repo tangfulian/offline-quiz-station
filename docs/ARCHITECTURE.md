@@ -43,7 +43,7 @@ index.html              （课程卡片、总题量、各课已答/错题进度�
 3. 题库带 `set` 字段时，把 `bank` 改为 `ALL` 并在页面注入范围切换条与初始化 JS（范围键按课程哈希隔离）。
 4. `book=True` 时追加答案册 / 错题本 / 六种模式标签 / 主题切换等补丁，并加入 `../index.html` 回首页链接。
 5. 构建期公式处理 `prep_math`：`\(...\)` 中的单字符走 `[[gm:x]]` 斜体，其余查 `math_svg.json` 的内联 SVG data URI，查不到则保留源码提示；运行时不加载数学库。
-6. 按课程名计算 CRC32 后缀，重写 `localStorage` 键，保证多门课同源下互不覆盖；写入 `<title>` 与 `meta description`；最后调用 `option_shuffle.apply_option_shuffle()` 注入选项乱序。
+6. 按课程名计算 CRC32 后缀，重写 `localStorage` 键，保证多门课同源下互不覆盖；写入 `<title>`、`meta keywords` 与 `meta description`（均带内容标签「大数据专业复习资料 / 大三上复习科目」）；最后调用 `option_shuffle.apply_option_shuffle()` 注入选项乱序。
 7. 输出到 `courses/<ASCII 文件名>.html`，末尾自动调用 `build_index.build()` 重建首页。首页卡片按题量降序、显示文件体积而不是构建日期，因此产物与平台、时区、构建时间无关，可由 CI 用 `git diff --exit-code` 校验同步。
 
 ## 4. 选项乱序的不变量
@@ -80,7 +80,7 @@ index.html              （课程卡片、总题量、各课已答/错题进度�
 
 ## 8. 测试与持续集成
 
-- `tests/smoke_check.py`（标准库）：题量、字段完整、页面自包含（无外链脚本 / 样式 / 图片）、五种模式入口、回首页链接、`meta description`、答案册搜索与键盘提示标记、四段增强解析覆盖。
+- `tests/smoke_check.py`（标准库）：题量、字段完整、页面自包含（无外链脚本 / 样式 / 图片）、五种模式入口、回首页链接、`meta description` / `keywords` 与内容标签、答案册搜索与键盘提示标记、四段增强解析覆盖。
 - `tests/ui_check.py`（可选，Playwright + Chromium）：四页加载零报错、增强标签唯一且乱序换算不丢标签、大数据原理增强行换算前后不变、顺序刷题快捷键与刷新恢复、错题本联动、答案册搜索防抖与标黄、遮答案自测、主题持久化、首页 `/` 过滤、390px 无横向溢出。
 - `.github/workflows/ci.yml`：checkout → Python 3.12 → `builder/build_course_app.py` → `tests/smoke_check.py` → `git diff --exit-code`。最后一步要求提交的生成页与题库 / 模板同步；改了源数据忘了重建，CI 会直接失败。
 

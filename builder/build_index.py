@@ -135,6 +135,9 @@ body{margin:0;padding:24px 20px 48px;background:#0f1419;color:#e3e9f0;
 header{position:relative;padding-right:92px;margin-bottom:6px}
 h1{margin:0;font-size:26px;letter-spacing:.5px;color:#e3e9f0}
 .sub{margin:6px 0 0;color:#93a1b3;font-size:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.tag{font-size:12px;line-height:1.5;padding:3px 10px;border-radius:999px;
+  background:#1c2a44;color:#a9c7ff;border:1px solid #2b4470;white-space:nowrap}
 .theme-btn{position:absolute;right:0;top:2px;padding:6px 12px;font-size:13px;border-radius:8px;cursor:pointer;
   background:#1b2430;color:#c3cedb;border:1px solid #2a3441}
 .theme-btn:hover{background:#223042}
@@ -177,6 +180,7 @@ footer code{background:#161d26;border:1px solid #222c38;border-radius:5px;paddin
 html[data-theme="light"]{color-scheme:light}
 html[data-theme="light"] body{background:#f4f6f8;color:#1f2937}
 html[data-theme="light"] h1{color:#111827}
+html[data-theme="light"] .tag{background:#eef4ff;color:#1d4ed8;border-color:#bfd4fb}
 html[data-theme="light"] .sub,html[data-theme="light"] .hint,html[data-theme="light"] .scopes,
 html[data-theme="light"] .ptxt,html[data-theme="light"] footer{color:#4b5563}
 html[data-theme="light"] .theme-btn{background:#fff;color:#374151;border-color:#d1d5db}
@@ -338,8 +342,9 @@ def build(out=OUT):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%%3E%%3Ctext y='.9em' font-size='90'%%3E%%F0%%9F%%93%%9A%%3C/text%%3E%%3C/svg%%3E">
 <meta name="theme-color" content="#0f1419">
-<meta name="description" content="离线答题站：%d 门课程 · %d 道题，单文件离线刷题，含答案册、选项乱序、顺序刷题、全卷作答、随机抽卷与错题本。">
-<title>离线答题站 · 全部课程</title>
+<meta name="keywords" content="大数据专业复习资料,大三上复习科目,离线答题站,刷题,答案册">
+<meta name="description" content="大数据专业复习资料 · 大三上复习科目｜离线答题站：%d 门课程 · %d 道题，单文件离线刷题，含答案册、选项乱序、顺序刷题、全卷作答、随机抽卷与错题本。">
+<title>离线答题站 · 大数据专业复习资料 · 大三上复习科目</title>
 <script>try{if(localStorage.getItem("theme_v1")==="light")document.documentElement.dataset.theme="light";}catch(e){}</script>
 <style>%s</style>
 </head>
@@ -349,6 +354,7 @@ def build(out=OUT):
   <div>
     <h1>📚 离线答题站</h1>
     <p class="sub">%d 门课程 · %d 道题<span class="sub-x"> · 单文件离线，点卡片直接进入</span></p>
+    <div class="tags" aria-label="内容标签"><span class="tag">大数据专业复习资料</span><span class="tag">大三上复习科目</span></div>
   </div>
   <button class="theme-btn" id="themeBtn">☀ 浅色</button>
 </header>

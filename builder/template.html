@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#0f1419">
 <title>超星离线题库 · 全卷作答版</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
@@ -175,6 +177,7 @@ td{border-bottom-color:#222c38}
 <button id="jumpBtn">跳转</button>
 </div>
 <div class="info-text" id="practiceInfo"></div>
+<div class="info-text kbd-hint">快捷键：← → 切题 · S 显示/隐藏答案 · W 标记错题 · / 聚焦跳转框 · Enter 跳转</div>
 <div id="practiceCard"></div>
 </div>
 
@@ -222,7 +225,7 @@ td{border-bottom-color:#222c38}
 
 <!-- 目录弹窗 -->
 <div class="modal-wrap" id="catalogModal">
-    <div class="modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="题库目录">
         <div class="modal-head">
             <span>题库目录</span>
             <button id="closeCatalogBtn" class="danger">关闭</button>
@@ -279,18 +282,26 @@ function normText(v){
 }
 
 // ========== 标签页 ==========
+const TAB_KEY = "soilscope_tab_v1";
 const tabBtns = document.querySelectorAll(".tab");
 const panels = document.querySelectorAll(".panel");
-function switchTab(name){
+function switchTab(name, keep){
   tabBtns.forEach(b=>b.classList.toggle("active", b.dataset.tab===name));
   panels.forEach(p=>p.classList.remove("active"));
   document.getElementById("panel-"+name).classList.add("active");
+  if (!keep){ try{ localStorage.setItem(TAB_KEY, name); }catch(e){} }
+}
+function restoreTab(){
+  let t = "";
+  try{ t = localStorage.getItem(TAB_KEY) || ""; }catch(e){}
+  if (!t) return;
+  if (document.querySelector('.tab[data-tab="' + t + '"]')) switchTab(t, true);
 }
 tabBtns.forEach(btn=>{ btn.onclick = ()=>switchTab(btn.dataset.tab); });
 document.getElementById("bankInfo").innerText = `✅ 题库载入成功，共 ${bank.length} 题`;
 
 // ========== 卡片（查询 / 顺序刷题共用，显示答案） ==========
-const wrongList = new Set();
+function hasWrong(num){ return Object.prototype.hasOwnProperty.call(wrongBook || {}, String(num)); }
 function renderCard(item, showAnswer){
   const t = qtype(item);
   let optHtml = "";
@@ -298,7 +309,7 @@ function renderCard(item, showAnswer){
     optHtml = item.options.map(o=>`<div class="opt"><b>${esc(optLetter(o))}.</b> ${esc(optBody(o))}</div>`).join("");
   }
   return `<div class="card">
-    <div class="q-num">${esc(item.number)} · ${esc(t)} ${wrongList.has(item.number)?"<span class='badge manual'>⚠ 错题</span>":""}</div>
+    <div class="q-num">${esc(item.number)} · ${esc(t)} ${hasWrong(item.number)?"<span class='badge manual'>⚠ 错题</span>":""}</div>
     <div class="q-title">${esc(item.title)}</div>
     ${optHtml}
     ${showAnswer ? `<div class="ans">✅ 标准答案：${esc(prettyAnswer(item))||"（无）"}</div>
@@ -324,39 +335,91 @@ searchBtn.onclick = doSearch;
 searchInput.addEventListener("keydown", e=>{ if(e.key==="Enter") doSearch(); });
 
 // ========== 顺序刷题 ==========
+const PRACTICE_KEY = "soilscope_practice_v1";
 let practiceIdx = 0, practiceShow = false;
 const practiceInfo=document.getElementById("practiceInfo"), practiceCard=document.getElementById("practiceCard");
-function renderPractice(){
-  const it = bank[practiceIdx];
-  practiceInfo.innerText = `第 ${practiceIdx+1} / ${bank.length} 题`;
-  practiceCard.innerHTML = renderCard(it, practiceShow);
+function savePracticePos(){
+  try{ localStorage.setItem(PRACTICE_KEY, String((bank[practiceIdx] || {}).number || "")); }catch(e){}
 }
-document.getElementById("prevBtn").onclick=()=>{ if(practiceIdx>0){practiceIdx--;practiceShow=false;renderPractice();} };
-document.getElementById("nextBtn").onclick=()=>{ if(practiceIdx<bank.length-1){practiceIdx++;practiceShow=false;renderPractice();} };
+function restorePracticePos(){
+  let num = "";
+  try{ num = localStorage.getItem(PRACTICE_KEY) || ""; }catch(e){}
+  if (!num || !bank.length) return;
+  const i = bank.findIndex(q=>String(q.number) === num);
+  practiceIdx = i >= 0 ? i : 0;
+}
+function goPractice(idx){
+  if (!bank.length) return;
+  practiceIdx = Math.max(0, Math.min(bank.length - 1, idx));
+  practiceShow = false;
+  renderPractice();
+}
+function renderPractice(){
+  const it = bank[practiceIdx]; if (!it) return;
+  practiceInfo.innerText = `第 ${practiceIdx+1} / ${bank.length} 题 · 题号 ${it.number}`;
+  const tb = document.getElementById("toggleAnsBtn");
+  if (tb){
+    tb.textContent = practiceShow ? "隐藏答案 & 解析" : "显示答案 & 解析";
+    tb.setAttribute("aria-pressed", practiceShow ? "true" : "false");
+  }
+  const mb = document.getElementById("markWrongBtn");
+  if (mb){
+    const w = hasWrong(it.number);
+    mb.textContent = w ? "取消错题标记" : "标记错题";
+    mb.classList.toggle("on", w);
+    mb.setAttribute("aria-pressed", w ? "true" : "false");
+  }
+  practiceCard.innerHTML = renderCard(it, practiceShow);
+  savePracticePos();
+}
+document.getElementById("prevBtn").onclick=()=>{ goPractice(practiceIdx-1); };
+document.getElementById("nextBtn").onclick=()=>{ goPractice(practiceIdx+1); };
 document.getElementById("toggleAnsBtn").onclick=()=>{ practiceShow=!practiceShow; renderPractice(); };
 document.getElementById("markWrongBtn").onclick=()=>{
-  const n = bank[practiceIdx].number;
-  wrongList.has(n)?wrongList.delete(n):wrongList.add(n);
+  const it = bank[practiceIdx]; if (!it) return;
+  if (hasWrong(it.number)) removeWrong(it.number); else addWrong(it, "");
   renderPractice();
 };
 const catalogModal=document.getElementById("catalogModal"), catalogBody=document.getElementById("catalogBody");
 document.getElementById("openCatalogBtn").onclick=()=>{
   catalogBody.innerHTML = bank.map((it,idx)=>
-    `<span class="item-link${wrongList.has(it.number)?" wrong":""}" data-idx="${idx}">${esc(it.number)}</span>`).join("");
+    `<span class="item-link${hasWrong(it.number)?" wrong":""}" data-idx="${idx}">${esc(it.number)}</span>`).join("");
   catalogBody.querySelectorAll(".item-link").forEach(el=>{
-    el.onclick=()=>{ practiceIdx=Number(el.dataset.idx); practiceShow=false; renderPractice(); catalogModal.style.display="none"; };
+    el.onclick=()=>{ goPractice(Number(el.dataset.idx)); catalogModal.style.display="none"; };
   });
   catalogModal.style.display="flex";
 };
 document.getElementById("closeCatalogBtn").onclick=()=>{ catalogModal.style.display="none"; };
+catalogModal.addEventListener("click", e=>{ if (e.target === catalogModal) catalogModal.style.display = "none"; });
 document.getElementById("jumpBtn").onclick=()=>{
   const raw=document.getElementById("jumpInput").value.trim();
   if(!raw) return;
   let idx = bank.findIndex(x=>String(x.number)===raw);
   if(idx===-1){ const n=parseInt(raw,10); if(n>=1&&n<=bank.length) idx=n-1; }
-  if(idx>=0){ practiceIdx=idx; practiceShow=false; renderPractice(); }
+  if(idx>=0){ goPractice(idx); document.getElementById("jumpInput").blur(); }
   else alert("找不到该题目");
 };
+document.getElementById("jumpInput").addEventListener("keydown", e=>{ if(e.key==="Enter") document.getElementById("jumpBtn").click(); });
+
+// 键盘快捷键：← → 切题、S 答案、W 错题、/ 聚焦搜索、Esc 关目录
+document.addEventListener("keydown", e=>{
+  if (e.key === "Escape" && catalogModal.style.display === "flex"){ catalogModal.style.display = "none"; return; }
+  const tag = (e.target && e.target.tagName) || "";
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag) || e.ctrlKey || e.metaKey || e.altKey) return;
+  const active = document.querySelector(".tab.active");
+  const tab = active ? active.dataset.tab : "";
+  if (e.key === "/"){
+    const box = tab === "practice" ? document.getElementById("jumpInput")
+              : (tab === "book" ? document.getElementById("bookSearch") : document.getElementById("jumpInput"));
+    if (box){ e.preventDefault(); box.focus(); if (box.select) box.select(); }
+    return;
+  }
+  if (tab !== "practice") return;
+  if (e.key === "ArrowLeft"){ e.preventDefault(); goPractice(practiceIdx-1); }
+  else if (e.key === "ArrowRight"){ e.preventDefault(); goPractice(practiceIdx+1); }
+  else if (e.key === "s" || e.key === "S"){ e.preventDefault(); practiceShow = !practiceShow; renderPractice(); }
+  else if (e.key === "w" || e.key === "W"){ e.preventDefault(); document.getElementById("markWrongBtn").click(); }
+});
 
 // ========== 全卷作答 ==========
 const STORE_KEY = "soilscope_paper_answers_v2";
@@ -982,6 +1045,7 @@ updateStat();
 renderWrongList();
 updateWrongBadge();
 loadExam();
+restoreTab();
 
 </script>
 </body>

@@ -38,26 +38,31 @@ index.html              （课程卡片、总题量、各课已答/错题进度�
 
 ## 3. 生成器 `build_course_app.py`
 
-1. 读取 `template.html`，定位其中 `<script>` 里的 `const bank = [...]` 数组并整体替换为题目 JSON。
-2. 按顺序应用 `PATCHES`（功能补丁）：题型解析、多空填空判分、配图渲染、计算题与综合论述题支持、章节标签、解析 Markdown 渲染、查询增强等。
+1. 读取 `template.html`，定位其中 `<script>` 里的 `const bank = [...]` 数组并整体替换为题目 JSON；JSON 用紧凑序列化（无缩进换行），比缩进格式少 3%—8% 体积，`JSONDecoder.raw_decode` 解析不受影响。
+2. 按顺序应用 `PATCHES`（功能补丁）：题型解析、多空填空判分、配图渲染、计算题与综合论述题支持、章节标签、解析 Markdown 渲染等。
 3. 题库带 `set` 字段时，把 `bank` 改为 `ALL` 并在页面注入范围切换条与初始化 JS（范围键按课程哈希隔离）。
 4. `book=True` 时追加答案册 / 错题本 / 六种模式标签 / 主题切换等补丁，并加入 `../index.html` 回首页链接。
 5. 构建期公式处理 `prep_math`：`\(...\)` 中的单字符走 `[[gm:x]]` 斜体，其余查 `math_svg.json` 的内联 SVG data URI，查不到则保留源码提示；运行时不加载数学库。
-6. 按课程名计算 CRC32 后缀，重写 `localStorage` 键，保证多门课同源下互不覆盖；最后调用 `option_shuffle.apply_option_shuffle()` 注入选项乱序。
-7. 输出到 `courses/<ASCII 文件名>.html`，末尾自动调用 `build_index.build()` 重建首页。
+6. 按课程名计算 CRC32 后缀，重写 `localStorage` 键，保证多门课同源下互不覆盖；写入 `<title>` 与 `meta description`；最后调用 `option_shuffle.apply_option_shuffle()` 注入选项乱序。
+7. 输出到 `courses/<ASCII 文件名>.html`，末尾自动调用 `build_index.build()` 重建首页。首页卡片按题量降序、显示文件体积而不是构建日期，因此产物与平台、时区、构建时间无关，可由 CI 用 `git diff --exit-code` 校验同步。
 
 ## 4. 选项乱序的不变量
 
 - **存储层永远是原卷字母**：作答记录、错题本、抽卷答案按原卷字母保存；判分逻辑不变。
 - **渲染层映射**：`optRows(q)` 用 Fisher–Yates 生成排列（同一次页面会话内按题号 + 选项文本缓存，刷新后才换）；`origToShow(q)` 给出「原卷字母 → 展示字母」的双射。
-- **解析同步换算**：`remapExplain(q, text)` 把解析中独立的 A—F 选项引用换成展示字母；`OPT_KEEP_RES` 保护 `C++`、`C#`、`B 字节`、`A 类地址`、SQL 字面量 `'A'` 等非选项字母；`OPT_PLAIN_RE` 跳过整题字母都是变量的题目；`OPT_LOCK_RES` 锁定题面本身把 A/B/C/D 当对象名的题目（不参与乱序）。
+- **解析同步换算**：`remapExplain(q, text)` 把解析中独立的 A—F 选项引用换成展示字母；`OPT_KEEP_RES` 保护 `C++`、`C#`、`B 字节`、`A 类地址`、SQL 字面量 `'A'`、`C 语言 / 比 C 慢` 等非选项字母；`OPT_PLAIN_RE` 跳过整题字母都是变量的题目；`OPT_LOCK_RES` 锁定题面本身把 A/B/C/D 当对象名的题目（不参与乱序）。
+- **增强解析的写法边界**：大数据原理的 `_bd_enrich` 四块文字刻意不写独立选项字母（CAP 定理写中文全称、进程写甲乙丙），所以乱序前后整行不变；数据挖掘与机器学习的既有增强解析会引用选项字母（如「D 错」「B 说反了」），由 `remapExplain` 正常换算。
 - **打印还原**：答案册打印触发临时原序，打印结束恢复乱序展示。
 
 ## 5. 前端关键实现
 
 - 模式标签：`book`（全题与全题答案）、`practice`（顺序刷题）、`paper`（全卷作答）、`exam`（随机抽卷）、`wrong`（错题本）。
+- 标签与位置记忆：`switchTab` 把当前标签写入 `soilscope_tab_v1_<课程CRC>`；顺序刷题每次渲染把题号写入 `soilscope_practice_v1_<课程CRC>`，刷新或切回时按题号恢复（当前范围找不到该题则回第一题）。
+- 键盘快捷键：顺序刷题内 `← / →` 切题、`S` 切换答案与解析、`W` 切换错题标记；`/` 按当前标签聚焦答案册搜索框或跳题输入框；`Enter` 确认跳转或立即搜索；`Esc` 清空搜索或关闭目录弹窗。输入框、文本域获得焦点时不触发单键快捷键。
+- 错题本：顺序刷题的「标记错题」直接调用 `addWrong / removeWrong` 写入 `soilscope_wrongbook_v1_<课程CRC>`，与全卷作答、随机抽卷共用同一份数据与计数；旧版只在内存 Set 里标记、刷新即丢的问题已消除。
 - 判分：单选全等；多选集合全等才判对；判断题统一为 `对 / 错`；填空题宽松文本比对（含多空拆分）；简答 / 计算 / 综合论述为主观自评。
-- 渲染：`md()` 处理解析中的表格、围栏代码、行内代码、`[[img:...]]`、`[[gm:...]]`、`[[eqimg:...]]`；`esc()` 统一转义题干与选项。
+- 渲染：`md()` 处理解析中的表格、围栏代码、行内代码、`[[img:...]]`、`[[gm:...]]`、`[[eqimg:...]]`；`esc()` 统一转义题干与选项。答案册搜索 120ms 防抖后再全量重建，回车立即执行、Esc 清空。
+- 可访问性与移动端：所有交互控件有 `:focus-visible` 轮廓；目录弹窗带 `role="dialog" aria-modal="true"` 并支持点遮罩关闭；`prefers-reduced-motion` 关闭过渡；600px 以下隐藏冗长提示、题量说明限两行、标签与范围条单行横滑，390px 宽度下无页面级横向滚动。
 - 状态：各模式通过 `localStorage` 独立键持久化，首页只读各课已答与错题数量展示进度条。
 
 ## 6. 新增一门课
@@ -73,7 +78,25 @@ index.html              （课程卡片、总题量、各课已答/错题进度�
 - `builder/_bd_explains/` 保存大数据原理理论题的重写解析源文件，供追溯与再生成使用。
 - 测试口径：`tests/smoke_check.py` 以通用标签 `**记忆点**`（兼容 `**记忆点**（口诀）`）统计四段解析覆盖。
 
-## 8. 已知边界
+## 8. 测试与持续集成
+
+- `tests/smoke_check.py`（标准库）：题量、字段完整、页面自包含（无外链脚本 / 样式 / 图片）、五种模式入口、回首页链接、`meta description`、答案册搜索与键盘提示标记、四段增强解析覆盖。
+- `tests/ui_check.py`（可选，Playwright + Chromium）：四页加载零报错、增强标签唯一且乱序换算不丢标签、大数据原理增强行换算前后不变、顺序刷题快捷键与刷新恢复、错题本联动、答案册搜索防抖与标黄、遮答案自测、主题持久化、首页 `/` 过滤、390px 无横向溢出。
+- `.github/workflows/ci.yml`：checkout → Python 3.12 → `builder/build_course_app.py` → `tests/smoke_check.py` → `git diff --exit-code`。最后一步要求提交的生成页与题库 / 模板同步；改了源数据忘了重建，CI 会直接失败。
+
+`localStorage` 键（`<crc>` 为课程名 CRC32，防止同源下多门课互相覆盖）：
+
+| 键 | 内容 |
+| --- | --- |
+| `soilscope_paper_answers_v2_<crc>` | 全卷作答（题号 → 原卷字母或文本） |
+| `soilscope_wrongbook_v1_<crc>` | 错题本（题号 → 上次作答） |
+| `soilscope_exam_v1_<crc>` | 随机抽卷题目、作答与是否已交卷 |
+| `soilscope_practice_v1_<crc>` | 顺序刷题上次停留的题号 |
+| `soilscope_tab_v1_<crc>` | 上次激活的标签 |
+| `bank_scope_v1_<crc>` | 上次选择的刷题范围 |
+| `opt_shuffle_v2` / `theme_v1` | 选项乱序开关 / 明暗主题（全局共用） |
+
+## 9. 已知边界
 
 - 状态仅存在浏览器 `localStorage`，没有云同步；作答记录按 `file://` / 域名隔离。
 - 解析 Markdown 只实现项目用到的子集，不是完整 CommonMark；公式由构建期预渲染，题库原文仍保留 LaTeX。

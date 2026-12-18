@@ -15,7 +15,6 @@
 import json
 import os
 import re
-import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -119,14 +118,17 @@ def scan():
         info = scan_page(page, f[:-5])
         if info:
             found.append(info)
-    # 最近更新的排前面，同一天按题量降序
-    found.sort(key=lambda x: (-round(x['mtime']), -x['total']))
+    # 按题量降序（不用文件 mtime，保证任何机器、任何时间重建结果逐字节一致）
+    found.sort(key=lambda x: (-x['total'], x['name']))
     return found
 
 
 CSS = '''
 :root{color-scheme:dark}
 *{box-sizing:border-box}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #7fb2ff;outline-offset:2px}
+html[data-theme="light"] button:focus-visible,html[data-theme="light"] a:focus-visible,html[data-theme="light"] input:focus-visible{outline-color:#2563eb}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 body{margin:0;padding:24px 20px 48px;background:#0f1419;color:#e3e9f0;
   font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.6}
 .wrap{max-width:1120px;margin:0 auto}
@@ -259,7 +261,7 @@ JS = '''
       el.style.display = hit ? '' : 'none';
       if (hit) n++;
     });
-    if (hint) hint.textContent = kw ? ('匹配 ' + n + ' / ' + cards.length) : '';
+    if (hint) hint.textContent = kw ? ('匹配 ' + n + ' / ' + cards.length + ' 门') : '按 / 搜索课程';
     var grid = document.getElementById('grid');
     var old = document.getElementById('noHit');
     if (!n && !old) {
@@ -268,6 +270,21 @@ JS = '''
       grid.parentNode.insertBefore(p, grid.nextSibling);
     } else if (n && old) { old.remove(); }
   };
+  if (q){
+    q.addEventListener('keydown', function(e){
+      if (e.key === 'Escape'){ if (this.value){ this.value = ''; this.oninput(); } this.blur(); }
+      else if (e.key === 'Enter'){
+        var first = cards.filter(function(el){ return el.style.display !== 'none'; })[0];
+        if (first) first.click();
+      }
+    });
+  }
+  document.addEventListener('keydown', function(e){
+    if (e.key === '/' && q && document.activeElement !== q && !/^(INPUT|TEXTAREA)$/.test((e.target && e.target.tagName) || '')){
+      e.preventDefault(); q.focus(); q.select();
+    }
+  });
+  if (hint) hint.textContent = '按 / 搜索课程';
 
   var btn = document.getElementById('themeBtn');
   if (btn) btn.onclick = function(){
@@ -292,7 +309,6 @@ def card_html(c):
         sc = '<div class="scopes">范围：' + ' / '.join('<b>%s</b> %d' % (esc(n), v) for n, v in c['scopes']) + '</div>'
     else:
         sc = ''
-    t = time.localtime(c['mtime'])
     search = ' '.join([c['name'], c['rel']] + [t2 for t2, _ in c['types']]).lower()
     return '''<a class="course" href="%(rel)s" data-total="%(total)d" data-ans-key="%(ak)s"
    data-wrong-key="%(wk)s" data-search="%(search)s">
@@ -300,11 +316,11 @@ def card_html(c):
   <div class="chips">%(chips)s</div>
   %(sc)s
   <div class="prog"><div class="bar"><i></i></div><span class="ptxt">未开始</span></div>
-  <div class="cfoot"><span class="path">%(rel)s</span><span class="time">更新 %(md)s</span></div>
+  <div class="cfoot"><span class="path">%(rel)s</span><span class="time">%(kb)d KB</span></div>
 </a>''' % {
         'rel': esc(c['rel']), 'total': c['total'], 'ak': esc(c['ans_key']),
         'wk': esc(c['wrong_key']), 'search': esc(search), 'name': esc(c['name']),
-        'chips': chips, 'sc': sc, 'md': time.strftime('%m-%d', t),
+        'chips': chips, 'sc': sc, 'kb': max(1, round(c['size'] / 1024)),
     }
 
 
@@ -320,6 +336,9 @@ def build(out=OUT):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%%3E%%3Ctext y='.9em' font-size='90'%%3E%%F0%%9F%%93%%9A%%3C/text%%3E%%3C/svg%%3E">
+<meta name="theme-color" content="#0f1419">
+<meta name="description" content="离线答题站：%d 门课程 · %d 道题，单文件离线刷题，含答案册、选项乱序、顺序刷题、全卷作答、随机抽卷与错题本。">
 <title>离线答题站 · 全部课程</title>
 <script>try{if(localStorage.getItem("theme_v1")==="light")document.documentElement.dataset.theme="light";}catch(e){}</script>
 <style>%s</style>
@@ -343,13 +362,13 @@ def build(out=OUT):
 </div>
 <footer>
   作答记录、错题本存在本机浏览器里，换浏览器或清缓存会丢；每门课的进度独立计数。<br>
-  新增课程：把生成页按 <code>目录名/目录名题库.html</code> 放好，跑一次 <code>python builder/build_course_app.py</code>，首页会自动多一张卡。
+  新增课程：把题库 JSON 放进 <code>builder/banks/</code> 并在 <code>builder/build_course_app.py</code> 的清单里登记，重跑后首页自动多一张卡。
 </footer>
 </div>
 <script>%s</script>
 </body>
 </html>
-''' % (CSS, len(courses), total, cards, JS)
+''' % (len(courses), total, CSS, len(courses), total, cards, JS)
     open(out, 'w', encoding='utf-8').write(html)
     print('首页已生成:', out)
     for c in courses:

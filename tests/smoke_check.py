@@ -71,9 +71,13 @@ def check_course(fname, expect_n, expect_title, fails):
     # 关键能力入口
     for token in ('data-tab="book"', 'data-tab="practice"', 'data-tab="paper"',
                   'data-tab="exam"', 'data-tab="wrong"', 'id="shuffleOpt"',
-                  'href="../index.html"'):
+                  'href="../index.html"', 'id="bookSearch"', 'id="bookMask"',
+                  'class="info-text kbd-hint"', 'meta name="description"',
+                  'role="dialog"'):
         if token not in src:
             fails.append('%s 缺少功能标记 %s' % (fname, token))
+    if 'const ALL = [' not in src and 'const bank = [' not in src:
+        fails.append('%s 找不到内嵌题库数组' % fname)
 
     enriched = sum(1 for q in qs if all(l in str(q.get('explain') or '') for l in LABELS))
     if enriched < ENRICH_MIN[fname]:

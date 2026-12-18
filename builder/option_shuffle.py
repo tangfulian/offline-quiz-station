@@ -128,6 +128,8 @@ const OPT_KEEP_RES = [
   /C\s*×/g,                                // C×C
   /B\s*个框/g,
   /C\s*指/g,
+  /比\s*C\s*(?:慢|快)/g,                      // 数据采集 #62「比 C 慢一个量级」（C 语言）
+  /(?<![A-Za-z0-9_])C\s*语言/g,               // C 语言（不是选项 C）
   /proximity\s*\(Ci,\s*C\)/g,
   /C\s*的邻近/g,
   /A\s*→\s*B/g,                            // 关联规则 lift=A→B
@@ -185,7 +187,7 @@ CSS = '''<style id="optshuf">
 .opt-tip{font-size:12px;color:#6c7a8c;line-height:1.5;flex:1 1 220px}
 html[data-theme="light"] .opt-sw{background:#fff;border-color:#d1d5db;color:#374151}
 html[data-theme="light"] .opt-tip{color:#6b7280}
-@media (max-width:600px){.opt-bar{margin-bottom:10px}.opt-tip{flex-basis:100%}}
+@media (max-width:600px){.opt-bar{margin-bottom:10px}.opt-tip{display:none}.opt-sw{padding:6px 9px;font-size:13px}}
 </style>
 '''
 

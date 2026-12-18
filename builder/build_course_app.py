@@ -61,8 +61,8 @@ PATCHES = [
      '  bank.forEach(q=>{ let t = qtype(q); if (t === "综合论述题") t = "简答题";'
      ' (byType[t] = byType[t] || []).push(q); });'),
     # ---- 卡片上显示所属章节（题库带了 chapter 字段才显示）----
-    ('''    <div class="q-num">${esc(item.number)} · ${esc(t)} ${wrongList.has(item.number)?"<span class='badge manual'>⚠ 错题</span>":""}</div>''',
-     '''    <div class="q-num">${esc(item.number)} · ${esc(t)} ${item.chapter?`<span class="orig">${esc(item.chapter)}</span>`:""} ${wrongList.has(item.number)?"<span class='badge manual'>⚠ 错题</span>":""}</div>'''),
+    ('''    <div class="q-num">${esc(item.number)} · ${esc(t)} ${hasWrong(item.number)?"<span class='badge manual'>⚠ 错题</span>":""}</div>''',
+     '''    <div class="q-num">${esc(item.number)} · ${esc(t)} ${item.chapter?`<span class="orig">${esc(item.chapter)}</span>`:""} ${hasWrong(item.number)?"<span class='badge manual'>⚠ 错题</span>":""}</div>'''),
     ('''<div class="q-num"><span>${esc(num)}</span><span class="badge">${esc(t)}</span>
         <span class="badge js-badge" data-idx="${idx}"></span></div>''',
      '''<div class="q-num"><span>${esc(num)}</span><span class="badge">${esc(t)}</span>${q.chapter?`<span class="orig">${esc(q.chapter)}</span>`:""}
@@ -330,7 +330,15 @@ function bookSetMask(on){
     sel.appendChild(o);
   });
   const inp = document.getElementById("bookSearch");
-  if (inp) inp.oninput = renderBook;
+  if (inp){
+    // 每次按键都全量重建最多 550 张卡太浪费：120ms 防抖，回车立即生效，Esc 清空
+    let timer = 0;
+    inp.oninput = ()=>{ clearTimeout(timer); timer = setTimeout(renderBook, 120); };
+    inp.addEventListener("keydown", e=>{
+      if (e.key === "Enter"){ clearTimeout(timer); renderBook(); }
+      else if (e.key === "Escape" && inp.value){ e.stopPropagation(); inp.value = ""; clearTimeout(timer); renderBook(); }
+    });
+  }
   sel.onchange = renderBook;
   const eb = document.getElementById("bookExpandBtn");
   if (eb) eb.onclick = ()=>bookSetExp(true);
@@ -435,8 +443,13 @@ mark{background:#f2c14e;color:#1a1a1a;border-radius:3px;padding:0 2px}
 }
 /* 窄屏：标签单行横向滑动，工具栏收起次要按钮，首屏留给题目 */
 @media (max-width:600px){
-  .tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
-  .tab{flex:0 0 auto}
+  body{padding:12px}
+  header{margin-bottom:12px}
+  header h1{font-size:19px;margin-bottom:8px}
+  #bankInfo{font-size:12px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto;padding:8px 12px;font-size:14px}
   #panel-book .paper-bar{gap:6px;padding:10px}
   #panel-book .paper-bar .stat{flex:0 0 auto;font-size:14px;margin-right:0}
   #panel-book .paper-bar input{flex:1 1 100%;min-width:0}
@@ -633,8 +646,9 @@ function applyScope(){
   document.getElementById("paperFilter").classList.add("hidden");
   const sb = document.getElementById("paperSubmitBtn");
   sb.disabled = false; sb.textContent = "交卷"; sb.classList.remove("secondary");
-  // 顺序刷题：回到本范围第一题
+  // 顺序刷题：回到本范围第一题（若上次在该范围停过某题，按题号恢复）
   practiceIdx = 0; practiceShow = false;
+  if (typeof restorePracticePos === "function") restorePracticePos();
   // 随机抽卷：原卷可能横跨多个范围，直接作废
   examList = []; examAns = {}; examSubmitted = false; examStatus = {}; examFilterKind = "all";
   examWrap.innerHTML = ""; examStat.textContent = "未抽卷";
@@ -696,7 +710,8 @@ renderWrongList();
 updateWrongBadge();
 loadExam();''',
      '''applyScope();
-loadExam();'''),
+loadExam();
+restoreTab();'''),
 ]
 
 
@@ -781,6 +796,21 @@ img.eq{vertical-align:middle;margin:0 2px;max-height:2.8em;filter:invert(1)}
 html[data-theme="light"] img.eq{filter:none}
 @media print{img.eq{filter:none}}
 i.gm{font-family:"Cambria Math","Times New Roman",serif;font-style:italic;padding:0 1px}
+/* 键盘可达性与动效偏好 */
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,
+.tab:focus-visible,.scope-btn:focus-visible,.opt-line:focus-within{outline:2px solid #7fb2ff;outline-offset:2px}
+html[data-theme="light"] button:focus-visible,html[data-theme="light"] a:focus-visible,
+html[data-theme="light"] input:focus-visible,html[data-theme="light"] select:focus-visible,
+html[data-theme="light"] textarea:focus-visible,html[data-theme="light"] .tab:focus-visible,
+html[data-theme="light"] .scope-btn:focus-visible,html[data-theme="light"] .opt-line:focus-within{outline-color:#2563eb}
+#markWrongBtn.on{background:#7a4a12;color:#ffd48a}
+.kbd-hint{font-size:12px;color:#6c7a8c;margin:2px 0 10px}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+@media (max-width:600px){
+  .kbd-hint{display:none}
+}
 </style>'''
 
 
@@ -875,7 +905,8 @@ def build(course, json_path, out_name, sub=None, book=False, scopes=None, hint='
                 end = j + 1
                 break
 
-    bank_json = json.dumps(qs, ensure_ascii=False, indent=1)
+    # 题库数组紧凑序列化：页面直接内嵌 JSON，去掉换行缩进可省 3%—8% 体积，raw_decode 不受影响
+    bank_json = json.dumps(qs, ensure_ascii=False, separators=(',', ':'))
     out = tpl[:start] + bank_json + tpl[end:]
 
     # 题库带 set 字段（多套题合在一页）时：bank 变成 ALL 的当前范围切片，并插入范围切换条
@@ -945,11 +976,13 @@ def build(course, json_path, out_name, sub=None, book=False, scopes=None, hint='
         out = re.sub(r'(id="%s" type="number" value=")\d+(")' % qid,
                      lambda m: m.group(1) + str(val) + m.group(2), out, count=1)
     out = out.replace('<title>超星离线题库 · 全卷作答版</title>',
-                      '<title>%s · 刷题</title>' % label)
+                      '<title>%s · 刷题</title>\n<meta name="description" content="%s｜%d 道题在线刷题：答案册、选项乱序、顺序刷题、全卷作答、随机抽卷、错题本，单文件离线可用。">'
+                      % (label, label, len(qs)))
     # 作答 / 错题 / 抽卷的存储键按课程分家：file:// 下所有本地页面共用一个 localStorage，
     # 沿用同一个键会让 A 课第 5 题的作答显示在 B 课第 5 题上
     ns = '%08x' % zlib.crc32(course.encode('utf-8'))
-    for k in ('soilscope_paper_answers_v2', 'soilscope_wrongbook_v1', 'soilscope_exam_v1'):
+    for k in ('soilscope_paper_answers_v2', 'soilscope_wrongbook_v1', 'soilscope_exam_v1',
+              'soilscope_practice_v1', 'soilscope_tab_v1'):
         out = out.replace('"%s"' % k, '"%s_%s"' % (k, ns))
     out = out.replace('<h1>📚 离线题库</h1>', '<h1>📚 %s</h1>' % label)
     loaded = ('✅ %s 载入成功' % label) if label.endswith('题库') else ('✅ %s 题库载入成功' % label)

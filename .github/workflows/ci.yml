@@ -22,3 +22,17 @@ jobs:
         run: python tests/smoke_check.py
       - name: Generated pages must match source data
         run: git diff --exit-code
+
+  ui-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Playwright + Chromium
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: UI regression
+        run: python tests/ui_check.py

@@ -5,8 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E">
 <meta name="theme-color" content="#0f1419">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="keywords" content="大数据专业复习资料,大三上复习科目,离线答题站,刷题,答案册">
-<meta name="description" content="大数据专业复习资料 · 大三上复习科目｜离线答题站：5 个题库 · 1679 道题，单文件离线刷题，含答案册、选项乱序、顺序刷题、全卷作答、随机抽卷与错题本。">
+<meta name="description" content="大数据专业复习资料 · 大三上复习科目｜离线答题站：5 个题库 · 1679 道题，单文件离线刷题，含答案册、选项乱序、顺序刷题、全卷作答、随机抽卷、模拟考试、章节薄弱统计与错题本。">
 <title>离线答题站 · 大数据专业复习资料 · 大三上复习科目</title>
 <script>try{if(localStorage.getItem("theme_v1")==="light")document.documentElement.dataset.theme="light";}catch(e){}</script>
 <style>
@@ -56,6 +58,7 @@ input#q::placeholder{color:#6b7889}
 .bar i{display:block;height:100%;width:0;background:#2d6cdf;border-radius:999px;transition:width .4s}
 .ptxt{font-size:12.5px;color:#93a1b3;white-space:nowrap;font-variant-numeric:tabular-nums}
 .ptxt.done{color:#7ee2ac}
+.weak-line{margin:8px 0 0;font-size:12.5px;color:#f2c14e}
 .cfoot{display:flex;gap:10px;margin:12px 0 0;font-size:12px;color:#6c7a8c}
 .cfoot .path{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cfoot .time{white-space:nowrap}
@@ -84,6 +87,7 @@ html[data-theme="light"] .bar{background:#e2e8f0}
 html[data-theme="light"] .bar i{background:#2563eb}
 html[data-theme="light"] .course:hover{background:#f8fafc;border-color:#2563eb}
 html[data-theme="light"] .cfoot{color:#6b7280}
+html[data-theme="light"] .weak-line{color:#b45309}
 html[data-theme="light"] footer{border-top-color:#e2e8f0}
 html[data-theme="light"] footer code{background:#fff;border-color:#e2e8f0;color:#1d4ed8}
 @media (max-width:620px){
@@ -118,44 +122,49 @@ html[data-theme="light"] footer code{background:#fff;border-color:#e2e8f0;color:
 </div>
 <div class="grid" id="grid">
 <a class="course" href="courses/computer-network.html" data-total="550" data-ans-key="soilscope_paper_answers_v2_e255a10a"
-   data-wrong-key="soilscope_wrongbook_v1_e255a10a" data-search="计算机网络 courses/computer-network.html 单选题 判断题 填空题 计算题 简答题">
+   data-wrong-key="soilscope_wrongbook_v1_e255a10a" data-stats-key="soilscope_stats_v1_e255a10a" data-search="计算机网络 courses/computer-network.html 单选题 判断题 填空题 计算题 简答题">
   <div class="ctop"><span class="cname">计算机网络</span><span class="cnum">550<small>题</small></span></div>
   <div class="chips"><span class="chip">单选题 219</span><span class="chip">判断题 30</span><span class="chip">填空题 57</span><span class="chip">计算题 96</span><span class="chip">简答题 148</span></div>
   <div class="scopes">范围：<b>试卷真题</b> 15 / <b>计算机专业考试卷</b> 34 / <b>背诵册</b> 29 / <b>计算册</b> 35 / <b>真题复制</b> 36 / <b>408 题库</b> 401</div>
   <div class="prog"><div class="bar"><i></i></div><span class="ptxt">未开始</span></div>
-  <div class="cfoot"><span class="path">courses/computer-network.html</span><span class="time">893 KB</span></div>
+  <div class="weak-line" hidden></div>
+  <div class="cfoot"><span class="path">courses/computer-network.html</span><span class="time">917 KB</span></div>
 </a>
 <a class="course" href="courses/data-mining-ml.html" data-total="391" data-ans-key="soilscope_paper_answers_v2_64a6da68"
-   data-wrong-key="soilscope_wrongbook_v1_64a6da68" data-search="数据挖掘与机器学习 courses/data-mining-ml.html 单选题 多选题 判断题 填空题 简答题 综合论述题">
+   data-wrong-key="soilscope_wrongbook_v1_64a6da68" data-stats-key="soilscope_stats_v1_64a6da68" data-search="数据挖掘与机器学习 courses/data-mining-ml.html 单选题 多选题 判断题 填空题 简答题 综合论述题">
   <div class="ctop"><span class="cname">数据挖掘与机器学习</span><span class="cnum">391<small>题</small></span></div>
   <div class="chips"><span class="chip">单选题 167</span><span class="chip">多选题 63</span><span class="chip">判断题 77</span><span class="chip">填空题 42</span><span class="chip">简答题 38</span><span class="chip">综合论述题 4</span></div>
   <div class="scopes">范围：<b>数据挖掘</b> 146 / <b>机器学习</b> 225 / <b>随堂真题</b> 20</div>
   <div class="prog"><div class="bar"><i></i></div><span class="ptxt">未开始</span></div>
-  <div class="cfoot"><span class="path">courses/data-mining-ml.html</span><span class="time">1310 KB</span></div>
+  <div class="weak-line" hidden></div>
+  <div class="cfoot"><span class="path">courses/data-mining-ml.html</span><span class="time">1335 KB</span></div>
 </a>
 <a class="course" href="courses/bigdata-theory.html" data-total="345" data-ans-key="soilscope_paper_answers_v2_a73287fb"
-   data-wrong-key="soilscope_wrongbook_v1_a73287fb" data-search="大数据原理理论考试题库 courses/bigdata-theory.html 单选题 多选题 判断题 填空题 简答题">
+   data-wrong-key="soilscope_wrongbook_v1_a73287fb" data-stats-key="soilscope_stats_v1_a73287fb" data-search="大数据原理理论考试题库 courses/bigdata-theory.html 单选题 多选题 判断题 填空题 简答题">
   <div class="ctop"><span class="cname">大数据原理理论考试题库</span><span class="cnum">345<small>题</small></span></div>
   <div class="chips"><span class="chip">单选题 133</span><span class="chip">多选题 123</span><span class="chip">判断题 8</span><span class="chip">填空题 56</span><span class="chip">简答题 25</span></div>
   <div class="scopes">范围：<b>第1章 概述</b> 31 / <b>第2章 Hadoop</b> 31 / <b>第3章 HDFS</b> 38 / <b>第4章 HBase</b> 41 / <b>第5章 NoSQL</b> 31 / <b>第6章 云数据库</b> 25 / <b>第7章 MapReduce</b> 32 / <b>第9章 Hive</b> 28 / <b>第10章 Spark</b> 38 / <b>第11章 流计算</b> 33 / <b>第12章 Flink</b> 17</div>
   <div class="prog"><div class="bar"><i></i></div><span class="ptxt">未开始</span></div>
-  <div class="cfoot"><span class="path">courses/bigdata-theory.html</span><span class="time">554 KB</span></div>
+  <div class="weak-line" hidden></div>
+  <div class="cfoot"><span class="path">courses/bigdata-theory.html</span><span class="time">579 KB</span></div>
 </a>
 <a class="course" href="courses/data-collection.html" data-total="315" data-ans-key="soilscope_paper_answers_v2_5d795a0e"
-   data-wrong-key="soilscope_wrongbook_v1_5d795a0e" data-search="数据采集与预处理 courses/data-collection.html 单选题 多选题 判断题 填空题 简答题">
+   data-wrong-key="soilscope_wrongbook_v1_5d795a0e" data-stats-key="soilscope_stats_v1_5d795a0e" data-search="数据采集与预处理 courses/data-collection.html 单选题 多选题 判断题 填空题 简答题">
   <div class="ctop"><span class="cname">数据采集与预处理</span><span class="cnum">315<small>题</small></span></div>
   <div class="chips"><span class="chip">单选题 97</span><span class="chip">多选题 51</span><span class="chip">判断题 119</span><span class="chip">填空题 35</span><span class="chip">简答题 13</span></div>
   
   <div class="prog"><div class="bar"><i></i></div><span class="ptxt">未开始</span></div>
-  <div class="cfoot"><span class="path">courses/data-collection.html</span><span class="time">546 KB</span></div>
+  <div class="weak-line" hidden></div>
+  <div class="cfoot"><span class="path">courses/data-collection.html</span><span class="time">571 KB</span></div>
 </a>
 <a class="course" href="courses/bigdata-lab.html" data-total="78" data-ans-key="soilscope_paper_answers_v2_6ce63b64"
-   data-wrong-key="soilscope_wrongbook_v1_6ce63b64" data-search="大数据原理实验原理题库 courses/bigdata-lab.html 单选题 填空题 简答题">
+   data-wrong-key="soilscope_wrongbook_v1_6ce63b64" data-stats-key="soilscope_stats_v1_6ce63b64" data-search="大数据原理实验原理题库 courses/bigdata-lab.html 单选题 填空题 简答题">
   <div class="ctop"><span class="cname">大数据原理实验原理题库</span><span class="cnum">78<small>题</small></span></div>
   <div class="chips"><span class="chip">单选题 30</span><span class="chip">填空题 30</span><span class="chip">简答题 18</span></div>
   
   <div class="prog"><div class="bar"><i></i></div><span class="ptxt">未开始</span></div>
-  <div class="cfoot"><span class="path">courses/bigdata-lab.html</span><span class="time">153 KB</span></div>
+  <div class="weak-line" hidden></div>
+  <div class="cfoot"><span class="path">courses/bigdata-lab.html</span><span class="time">177 KB</span></div>
 </a>
 </div>
 <footer>
@@ -195,6 +204,25 @@ html[data-theme="light"] footer code{background:#fff;border-color:#e2e8f0;color:
       t.textContent = '已答 ' + fmt(done) + '/' + fmt(total) + ' · ' + pct + '%' +
         (wrong ? ' · 错题 ' + wrong : '');
       if (pct >= 100) t.classList.add('done');
+    }
+    var wk = el.querySelector('.weak-line');
+    if (wk && el.dataset.statsKey) {
+      try {
+        var st = JSON.parse(localStorage.getItem(el.dataset.statsKey) || 'null') || {};
+        var best = null;
+        Object.keys(st).forEach(function(k){
+          var o = st[k];
+          if (!o || !o.t) return;
+          var p = o.r / o.t;
+          if (!best || p < best.p || (p === best.p && o.t > best.t)) {
+            best = {name: o.name || k, p: p, r: o.r, t: o.t};
+          }
+        });
+        if (best) {
+          wk.hidden = false;
+          wk.textContent = '薄弱：' + best.name + ' · 正确率 ' + Math.round(best.p * 100) + '%（' + best.r + '/' + best.t + '）';
+        }
+      } catch(e){}
     }
   });
   var s = document.getElementById('stats');
@@ -246,6 +274,9 @@ html[data-theme="light"] footer code{background:#fff;border-color:#e2e8f0;color:
     btn.textContent = next === 'light' ? '🌙 深色' : '☀ 浅色';
   };
   if (btn) btn.textContent = document.documentElement.dataset.theme === 'light' ? '🌙 深色' : '☀ 浅色';
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    try { navigator.serviceWorker.register('./sw.js').catch(function(){}); } catch(e){}
+  }
 })();
 </script>
 </body>

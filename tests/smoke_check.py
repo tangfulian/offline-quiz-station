@@ -76,7 +76,9 @@ def check_course(fname, expect_n, expect_title, fails):
                   'href="../index.html"', 'id="bookSearch"', 'id="bookMask"',
                   'class="info-text kbd-hint"', 'meta name="description"',
                   'meta name="keywords"', '大数据专业复习资料', '大三上复习科目',
-                  'role="dialog"'):
+                  'role="dialog"', 'data-tab="mock"', 'id="mockWrap"',
+                  'class="ab-report-btn"', 'id="weakBox"', 'rel="manifest"',
+                  'const STATS_KEY', 'const MOCK_KEY'):
         if token not in src:
             fails.append('%s 缺少功能标记 %s' % (fname, token))
     if 'const ALL = [' not in src and 'const bank = [' not in src:
@@ -109,6 +111,28 @@ def check_index(fails):
         fails.append('首页缺少 keywords 元信息')
 
 
+def check_pwa(fails):
+    for rel in ('manifest.webmanifest', 'sw.js', 'icons/icon-192.png', 'icons/icon-512.png'):
+        if not os.path.isfile(os.path.join(ROOT, rel)):
+            fails.append('缺少 PWA 文件 %s' % rel)
+    mf = os.path.join(ROOT, 'manifest.webmanifest')
+    if os.path.isfile(mf):
+        try:
+            m = json.load(open(mf, encoding='utf-8'))
+            if m.get('start_url') != './index.html':
+                fails.append('manifest start_url 不对：%s' % m.get('start_url'))
+            if len(m.get('icons') or []) < 2:
+                fails.append('manifest 图标不足 2 个')
+        except Exception as e:
+            fails.append('manifest 解析失败：%s' % e)
+    idx = os.path.join(ROOT, 'index.html')
+    if os.path.isfile(idx):
+        s = open(idx, encoding='utf-8').read()
+        for tok in ('manifest.webmanifest', "./sw.js", 'data-stats-key'):
+            if tok not in s:
+                fails.append('首页缺少 PWA/薄弱点标记 %s' % tok)
+
+
 def main():
     fails = []
     print('离线刷题站冒烟检查：')
@@ -116,6 +140,7 @@ def main():
     for fname, (n, title) in EXPECTED.items():
         check_course(fname, n, title, fails)
     check_index(fails)
+    check_pwa(fails)
     if fails:
         print('\n失败 %d 项：' % len(fails))
         for f in fails[:30]:

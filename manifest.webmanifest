@@ -1,0 +1,15 @@
+{
+  "name": "离线答题站 · 大数据专业复习资料",
+  "short_name": "离线答题站",
+  "description": "大数据专业复习资料 · 大三上复习科目：单文件离线刷题站，答案册、选项乱序、顺序刷题、全卷作答、随机抽卷、模拟考试与错题本。",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f1419",
+  "theme_color": "#0f1419",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}

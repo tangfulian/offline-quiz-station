@@ -140,6 +140,49 @@ def main():
         check(not errs, '交互过程控制台报错：%s' % errs[:2])
         ctx.close()
 
+        # 2b) 新功能：模拟考试、题目纠错、章节薄弱统计
+        ctx = browser.new_context(viewport={'width': 1280, 'height': 900})
+        pg = ctx.new_page()
+        errs = []
+        pg.on('pageerror', lambda e: errs.append(str(e)))
+        pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
+        pg.on('dialog', lambda d: d.accept())
+        pg.goto((ROOT / 'courses' / 'computer-network.html').resolve().as_uri())
+        pg.wait_for_timeout(350)
+        pg.locator('.tab[data-tab="mock"]').click()
+        pg.locator('#mockStartBtn').click()
+        pg.wait_for_timeout(250)
+        check(pg.locator('#mockWrap .card').count() == 30, '模拟考试默认应有 30 题')
+        check(pg.locator('#mockTimer').is_visible() and '剩余时间' in pg.locator('#mockTimer').inner_text(), '模拟考试倒计时未显示')
+        pg.locator('#mockSubmitBtn').click()
+        pg.wait_for_timeout(300)
+        check('客观题正确' in pg.locator('#mockSummary').inner_text(), '模拟考试交卷后无得分报告')
+        pg.locator('.tab[data-tab="book"]').click()
+        pg.wait_for_timeout(150)
+        pg.evaluate("window.__opened=''; window.open=function(u){window.__opened=u; return null;};")
+        pg.locator('.ab-report-btn').first.click()
+        pg.wait_for_timeout(120)
+        u = pg.evaluate('window.__opened')
+        check('github.com' in u and 'issues/new' in u, '题目纠错未打开预填 Issue')
+        pg.evaluate('''() => {
+          paperAns = {}; paperSubmitted = false; paperStatus = {};
+          var all = (typeof ALL !== 'undefined') ? ALL : bank, n = 0;
+          all.forEach(function(q){
+            if (n >= 6 || !isObjective(q)) return;
+            var t = qtype(q);
+            if (t !== '单选题' && t !== '判断题') return;
+            var key = normAnswer(q);
+            paperAns[q.number] = (key === 'A') ? 'B' : 'A';
+            n++;
+          });
+          save();
+        }''')
+        pg.wait_for_timeout(150)
+        check('章节正确率' in pg.locator('#weakBox').inner_text() and pg.locator('#weakBox .weak-chip').count() > 0,
+              '章节薄弱统计未显示')
+        check(not errs, '新功能过程控制台报错：%s' % errs[:2])
+        ctx.close()
+
         # 3) 首页：4 张卡片、/ 过滤、Esc 还原、链接可进入
         ctx = browser.new_context(viewport={'width': 1280, 'height': 900})
         pg = ctx.new_page()

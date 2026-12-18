@@ -88,6 +88,7 @@ def scan_page(html_path, course):
 
     keys = re.search(r'const STORE_KEY = "([^"]+)"', src)
     wkey = re.search(r'const WRONG_KEY = "([^"]+)"', src)
+    skey = re.search(r'const STATS_KEY = "([^"]+)"', src)
 
     return {
         'name': title,
@@ -100,6 +101,7 @@ def scan_page(html_path, course):
         'scopes': scopes,
         'ans_key': keys.group(1) if keys else '',
         'wrong_key': wkey.group(1) if wkey else '',
+        'stats_key': skey.group(1) if skey else '',
         'has_book': 'data-tab="book"' in src,
         'has_scope': 'id="scopeBar"' in src,
     }
@@ -170,6 +172,7 @@ input#q::placeholder{color:#6b7889}
 .bar i{display:block;height:100%;width:0;background:#2d6cdf;border-radius:999px;transition:width .4s}
 .ptxt{font-size:12.5px;color:#93a1b3;white-space:nowrap;font-variant-numeric:tabular-nums}
 .ptxt.done{color:#7ee2ac}
+.weak-line{margin:8px 0 0;font-size:12.5px;color:#f2c14e}
 .cfoot{display:flex;gap:10px;margin:12px 0 0;font-size:12px;color:#6c7a8c}
 .cfoot .path{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cfoot .time{white-space:nowrap}
@@ -198,6 +201,7 @@ html[data-theme="light"] .bar{background:#e2e8f0}
 html[data-theme="light"] .bar i{background:#2563eb}
 html[data-theme="light"] .course:hover{background:#f8fafc;border-color:#2563eb}
 html[data-theme="light"] .cfoot{color:#6b7280}
+html[data-theme="light"] .weak-line{color:#b45309}
 html[data-theme="light"] footer{border-top-color:#e2e8f0}
 html[data-theme="light"] footer code{background:#fff;border-color:#e2e8f0;color:#1d4ed8}
 @media (max-width:620px){
@@ -247,6 +251,25 @@ JS = '''
       t.textContent = '已答 ' + fmt(done) + '/' + fmt(total) + ' · ' + pct + '%' +
         (wrong ? ' · 错题 ' + wrong : '');
       if (pct >= 100) t.classList.add('done');
+    }
+    var wk = el.querySelector('.weak-line');
+    if (wk && el.dataset.statsKey) {
+      try {
+        var st = JSON.parse(localStorage.getItem(el.dataset.statsKey) || 'null') || {};
+        var best = null;
+        Object.keys(st).forEach(function(k){
+          var o = st[k];
+          if (!o || !o.t) return;
+          var p = o.r / o.t;
+          if (!best || p < best.p || (p === best.p && o.t > best.t)) {
+            best = {name: o.name || k, p: p, r: o.r, t: o.t};
+          }
+        });
+        if (best) {
+          wk.hidden = false;
+          wk.textContent = '薄弱：' + best.name + ' · 正确率 ' + Math.round(best.p * 100) + '%（' + best.r + '/' + best.t + '）';
+        }
+      } catch(e){}
     }
   });
   var s = document.getElementById('stats');
@@ -298,6 +321,9 @@ JS = '''
     btn.textContent = next === 'light' ? '🌙 深色' : '☀ 浅色';
   };
   if (btn) btn.textContent = document.documentElement.dataset.theme === 'light' ? '🌙 深色' : '☀ 浅色';
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    try { navigator.serviceWorker.register('./sw.js').catch(function(){}); } catch(e){}
+  }
 })();
 '''
 
@@ -315,15 +341,17 @@ def card_html(c):
         sc = ''
     search = ' '.join([c['name'], c['rel']] + [t2 for t2, _ in c['types']]).lower()
     return '''<a class="course" href="%(rel)s" data-total="%(total)d" data-ans-key="%(ak)s"
-   data-wrong-key="%(wk)s" data-search="%(search)s">
+   data-wrong-key="%(wk)s" data-stats-key="%(sk)s" data-search="%(search)s">
   <div class="ctop"><span class="cname">%(name)s</span><span class="cnum">%(total)d<small>题</small></span></div>
   <div class="chips">%(chips)s</div>
   %(sc)s
   <div class="prog"><div class="bar"><i></i></div><span class="ptxt">未开始</span></div>
+  <div class="weak-line" hidden></div>
   <div class="cfoot"><span class="path">%(rel)s</span><span class="time">%(kb)d KB</span></div>
 </a>''' % {
         'rel': esc(c['rel']), 'total': c['total'], 'ak': esc(c['ans_key']),
-        'wk': esc(c['wrong_key']), 'search': esc(search), 'name': esc(c['name']),
+        'wk': esc(c['wrong_key']), 'sk': esc(c.get('stats_key', '')),
+        'search': esc(search), 'name': esc(c['name']),
         'chips': chips, 'sc': sc, 'kb': max(1, round(c['size'] / 1024)),
     }
 
@@ -342,8 +370,10 @@ def build(out=OUT):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%%3E%%3Ctext y='.9em' font-size='90'%%3E%%F0%%9F%%93%%9A%%3C/text%%3E%%3C/svg%%3E">
 <meta name="theme-color" content="#0f1419">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="keywords" content="大数据专业复习资料,大三上复习科目,离线答题站,刷题,答案册">
-<meta name="description" content="大数据专业复习资料 · 大三上复习科目｜离线答题站：%d 个题库 · %d 道题，单文件离线刷题，含答案册、选项乱序、顺序刷题、全卷作答、随机抽卷与错题本。">
+<meta name="description" content="大数据专业复习资料 · 大三上复习科目｜离线答题站：%d 个题库 · %d 道题，单文件离线刷题，含答案册、选项乱序、顺序刷题、全卷作答、随机抽卷、模拟考试、章节薄弱统计与错题本。">
 <title>离线答题站 · 大数据专业复习资料 · 大三上复习科目</title>
 <script>try{if(localStorage.getItem("theme_v1")==="light")document.documentElement.dataset.theme="light";}catch(e){}</script>
 <style>%s</style>

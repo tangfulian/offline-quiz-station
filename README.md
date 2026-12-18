@@ -23,6 +23,10 @@
 - **键盘操作**：顺序刷题里 `← / →` 切题、`S` 显示或隐藏答案、`W` 标记或取消错题；`/` 聚焦答案册搜索框或跳题输入框，`Enter` 确认，`Esc` 清空搜索或关闭目录弹窗；首页 `/` 聚焦课程过滤。
 - **错题本联动**：顺序刷题里标记的错题会写入持久化错题本，与全卷作答、随机抽卷自动收集的错题统一计数，可回到错题本标签查看或组卷重做。
 - **体验细节**：深 / 浅主题切换、移动端自适应（紧凑头部、横向滑动标签与范围条）、答案册打印还原原序、键盘焦点样式、`prefers-reduced-motion` 支持、单文件内联全部数据与样式，断网可用。
+- **模拟考试**：按范围随机组卷，可选题量（20 / 30 / 50 / 100）与时长（10～60 分钟）；倒计时结束自动交卷，交卷后给出客观题得分、各题型与各章节正确率，错题自动收进错题本；刷新页面可恢复未交的试卷。
+- **章节薄弱统计**：全卷作答后按章节统计正确率（单选题 / 多选题 / 判断题），课程页答案册顶部按薄弱程度排序展示，点章节可直接切到该范围去练；首页卡片显示最薄弱的章节。
+- **题目纠错**：答案册每题带「报错」按钮，点击打开 GitHub Issue 新建页并预填课程、题号、题干、标准答案（仓库名在 `builder/build_course_app.py` 的 `ISSUE_REPO` 里改）。
+- **手机离线 PWA**：`manifest.webmanifest` + `sw.js`，部署到 GitHub Pages（HTTPS）后手机可「添加到主屏幕」，首次访问后缓存全部页面，断网也能用。
 
 ## 课程与题量
 
@@ -51,7 +55,7 @@ python tests/ui_check.py             # 可选界面回归：需要 Playwright + 
 
 - `build_course_app.py` 与 `build_index.py` 只用标准库；产物与构建时间无关（不写日期、排序固定），同一份数据在任何机器重建结果逐字节一致。
 - `tests/ui_check.py` 覆盖冒烟检查测不到的行为：快捷键、刷新恢复标签与位置、错题本联动、答案册搜索与高亮、遮答案自测、主题持久化、首页过滤、390px 移动端无横向溢出、控制台零报错。没装 Playwright 时会打印提示并跳过。
-- `.github/workflows/ci.yml` 在每次 push / PR 时用 Python 3.12 重建页面、运行冒烟检查，并用 `git diff --exit-code` 确认提交的 `courses/*.html`、`index.html` 与源数据同步。
+- `.github/workflows/ci.yml` 在每次 push / PR 时用 Python 3.12 重建页面、运行冒烟检查，并用 `git diff --exit-code` 确认提交的 `courses/*.html`、`index.html` 与源数据同步；另有一个 `ui-check` 任务安装 Playwright + Chromium 跑界面回归。
 - 修改或新增题库：改 `builder/banks/*.json`，在 `builder/build_course_app.py` 末尾的构建清单里登记（题库路径、输出文件名、范围定义），重跑即可。
 - 大数据原理的 423 题合并在 `builder/banks/bigdata.json`，构建时用 `pick` 拆成两页：`bigdata-theory.html`（345 题，保留 1—345 题号与 11 章范围条）与 `bigdata-lab.html`（78 题，重编 1—78，去掉合并页用的 `set` / `chapter`）。两页使用独立存储键，进度互不干扰。
 - 大数据原理的四段解析增强内容在 `builder/_bd_enrich/ch*.json`，合并脚本为 `python builder/bd_enrich_apply.py`（幂等，可 `--dry` 预演）。
@@ -65,11 +69,16 @@ python tests/ui_check.py             # 可选界面回归：需要 Playwright + 
 
 仓库根目录已带 `.nojekyll`，跳过 Jekyll 处理，静态文件直接发布。
 
+部署后手机浏览器打开站点菜单「添加到主屏幕」即可离线使用（PWA 需要 HTTPS，GitHub Pages 默认支持）。如果换了仓库名，记得同步改 `builder/build_course_app.py` 里的 `ISSUE_REPO`（题目纠错按钮指向它）。
+
 ## 目录结构
 
 ```
 .
-├── index.html                 # 站点首页（课程卡片 / 总题量 / 各课进度）
+├── index.html                 # 站点首页（课程卡片 / 总题量 / 各课进度 / 薄弱章节）
+├── manifest.webmanifest       # PWA 清单
+├── sw.js                      # Service Worker（缓存全部页面，断网可用）
+├── icons/                     # PWA 图标 192 / 512
 ├── courses/
 │   ├── computer-network.html  # 计算机网络 550 题
 │   ├── bigdata-theory.html    # 大数据原理理论考试题库 345 题

@@ -41,7 +41,7 @@ index.html              （课程卡片、总题量、各课已答/错题进度�
 1. 读取 `template.html`，定位其中 `<script>` 里的 `const bank = [...]` 数组并整体替换为题目 JSON；JSON 用紧凑序列化（无缩进换行），比缩进格式少 3%—8% 体积，`JSONDecoder.raw_decode` 解析不受影响。
 2. 按顺序应用 `PATCHES`（功能补丁）：题型解析、多空填空判分、配图渲染、计算题与综合论述题支持、章节标签、解析 Markdown 渲染等。
 3. 题库带 `set` 字段时，把 `bank` 改为 `ALL` 并在页面注入范围切换条与初始化 JS（范围键按课程哈希隔离）。
-4. `book=True` 时追加答案册 / 错题本 / 六种模式标签 / 主题切换等补丁，并加入 `../index.html` 回首页链接。
+4. `book=True` 时追加答案册 / 错题本 / 五种模式标签 / 主题切换等补丁，并加入 `../index.html` 回首页链接。
 5. 构建期公式处理 `prep_math`：`\(...\)` 中的单字符走 `[[gm:x]]` 斜体，其余查 `math_svg.json` 的内联 SVG data URI，查不到则保留源码提示；运行时不加载数学库。
 6. 按课程名计算 CRC32 后缀，重写 `localStorage` 键，保证多门课同源下互不覆盖；写入 `<title>`、`meta keywords` 与 `meta description`（均带内容标签「大数据专业复习资料 / 大三上复习科目」）；最后调用 `option_shuffle.apply_option_shuffle()` 注入选项乱序。
 7. 同一份合并题库可拆成多页：`build()` 支持 `pick`（筛选子集）、`renumber`（按页面从 1 重新编号）、`strip_fields`（去掉合并页范围用的字段）。大数据原理的 `banks/bigdata.json`（423 题）即由此生成 `bigdata-theory.html`（`set != 'lab'`，345 题，保留 11 章范围条）与 `bigdata-lab.html`（`set == 'lab'`，重编 1—78，去掉 `set` / `chapter`）。两页传入不同的课程键，因此 `localStorage` 键也彼此隔离。
@@ -66,6 +66,14 @@ index.html              （课程卡片、总题量、各课已答/错题进度�
 - 可访问性与移动端：所有交互控件有 `:focus-visible` 轮廓；目录弹窗带 `role="dialog" aria-modal="true"` 并支持点遮罩关闭；`prefers-reduced-motion` 关闭过渡；600px 以下隐藏冗长提示、题量说明限两行、标签与范围条单行横滑，390px 宽度下无页面级横向滚动。
 - 状态：各模式通过 `localStorage` 独立键持久化，首页只读各题库已答与错题数量展示进度条。
 
+## 5.1 功能扩展（模拟考试 / 薄弱统计 / 纠错 / PWA）
+
+- 扩展代码集中在 `builder/build_course_app.py` 的 `FEATURE_PATCHES`、`FEATURE_JS`、`FEATURE_CSS`，在 `book=True` 时注入每个课程页；新页面同样自动带上。
+- **模拟考试**：独立的 `mock` 标签，按当前选择的范围随机抽题（可按题量 / 时长配置），倒计时存绝对截止时间 `end`（刷新可恢复），超时自动调用 `gradeMock(true)`；交卷后按题型与 `set` 章节统计正确率，错题走现有 `wrongBook`。
+- **章节薄弱统计**：`computeStats()` 基于 `paperAns` 与 `judgeValue()` 计算每个 `set` 的客观题正确 / 错误数，写入 `soilscope_stats_v1_<crc>` 并渲染答案册顶部的 `#weakBox`（按正确率升序，点章节调用 `setScope`）；首页 `build_index.py` 读取该摘要显示最薄弱章节。
+- **题目纠错**：答案册每题 `.ab-report-btn` 调用 `openReport(q)`，打开 `https://github.com/<ISSUE_REPO>/issues/new` 并预填标题与正文；仓库名在 `ISSUE_REPO` 常量修改。
+- **PWA**：`manifest.webmanifest`、`sw.js`、`icons/` 位于仓库根；页面注入 `manifest` 链接并在 http/https 下注册 `../sw.js`（首页为 `./sw.js`）。Service Worker 采用网络优先 + 缓存回退，首次访问后离线可打开五个课程页与首页；`file://` 下不注册，不影响单文件离线用法。
+
 ## 6. 新增一门课
 
 1. 准备符合上述字段的题库 JSON，放到 `builder/banks/`。
@@ -81,9 +89,9 @@ index.html              （课程卡片、总题量、各课已答/错题进度�
 
 ## 8. 测试与持续集成
 
-- `tests/smoke_check.py`（标准库）：题量、字段完整、页面自包含（无外链脚本 / 样式 / 图片）、五种模式入口、回首页链接、`meta description` / `keywords` 与内容标签、答案册搜索与键盘提示标记、四段增强解析覆盖。
-- `tests/ui_check.py`（可选，Playwright + Chromium）：五页加载零报错、增强标签唯一且乱序换算不丢标签、大数据原理两页增强行换算前后不变、顺序刷题快捷键与刷新恢复、错题本联动、答案册搜索防抖与标黄、遮答案自测、主题持久化、首页 `/` 过滤、390px 无横向溢出。
-- `.github/workflows/ci.yml`：checkout → Python 3.12 → `builder/build_course_app.py` → `tests/smoke_check.py` → `git diff --exit-code`。最后一步要求提交的生成页与题库 / 模板同步；改了源数据忘了重建，CI 会直接失败。
+- `tests/smoke_check.py`（标准库）：题量、字段完整、页面自包含（无外链脚本 / 样式 / 图片）、五种模式入口与模拟考试 / 纠错 / 薄弱统计标记、回首页链接、`meta description` / `keywords` 与内容标签、答案册搜索与键盘提示标记、四段增强解析覆盖、PWA 文件与 manifest 检查。
+- `tests/ui_check.py`（可选，Playwright + Chromium）：五页加载零报错、增强标签唯一且乱序换算不丢标签、大数据原理两页增强行换算前后不变、顺序刷题快捷键与刷新恢复、错题本联动、答案册搜索防抖与标黄、遮答案自测、主题持久化、首页 `/` 过滤、模拟考试交卷报告、题目纠错链接、章节薄弱统计、390px 无横向溢出。
+- `.github/workflows/ci.yml`：`build-and-check` 任务 checkout → Python 3.12 → `builder/build_course_app.py` → `tests/smoke_check.py` → `git diff --exit-code`；`ui-check` 任务安装 Playwright + Chromium 后运行 `tests/ui_check.py`。最后一步要求提交的生成页与题库 / 模板同步；改了源数据忘了重建，CI 会直接失败。
 
 `localStorage` 键（`<crc>` 为课程名 CRC32，防止同源下多门课互相覆盖）：
 
@@ -94,6 +102,8 @@ index.html              （课程卡片、总题量、各课已答/错题进度�
 | `soilscope_exam_v1_<crc>` | 随机抽卷题目、作答与是否已交卷 |
 | `soilscope_practice_v1_<crc>` | 顺序刷题上次停留的题号 |
 | `soilscope_tab_v1_<crc>` | 上次激活的标签 |
+| `soilscope_mock_v1_<crc>` | 模拟考试题目、作答、倒计时结束时间与交卷报告 |
+| `soilscope_stats_v1_<crc>` | 各章节/范围的客观题正确率摘要（首页读它显示薄弱章节） |
 | `bank_scope_v1_<crc>` | 上次选择的刷题范围 |
 | `opt_shuffle_v2` / `theme_v1` | 选项乱序开关 / 明暗主题（全局共用） |
 
